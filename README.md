@@ -1,12 +1,13 @@
-# Liquid density, vapor pressure, heat capacity, heat of vaporization and viscosity calculators
+# Perry's liquid property calculators
 
-Five calculators for inorganic and organic liquids, using constants from Perry's Chemical Engineers' Handbook.
+Six calculators for inorganic and organic liquids, using constants from Perry's Chemical Engineers' Handbook.
 
 - `index.html`: density of 345 liquids in kg/m³, g/cm³, mol/dm³ and lb/ft³, with a volume and weight converter and a float test
 - `vapor-pressure.html`: vapor pressure of 340 liquids in kPa, bar, atm, mmHg and psi, with the boiling point at any pressure the constants cover
 - `heat-capacity.html`: heat capacity of 343 liquids in kJ/(kg·K), J/(mol·K), kcal/(kg·°C) and Btu/(lb·°F), with the energy needed to heat or cool a chosen amount
 - `heat-of-vaporization.html`: heat of vaporization of 344 liquids in kJ/kg, kJ/mol, kcal/kg and Btu/lb, with the energy and time needed to evaporate a chosen amount
 - `viscosity.html`: viscosity of 337 liquids in mPa·s, cP, Pa·s, lb/(ft·s) and mm²/s, with the Reynolds number and pressure loss in a pipe
+- `thermal-conductivity.html`: thermal conductivity of 340 liquids in W/(m·K), Btu/(h·ft·°F) and kcal/(h·m·°C), with the Prandtl number, thermal diffusivity and heat flow through a still layer
 
 ## Use them
 
@@ -44,9 +45,13 @@ The heat needed is Cp added up over the temperature change, for the liquid only.
 
 The pipe section uses Re = density × speed × diameter / μ. Flow is treated as laminar below 2,100 and turbulent above 4,000. Pressure loss uses f = 64/Re for laminar flow and the Haaland equation for a smooth pipe in turbulent flow. Density comes from the density table.
 
+**Thermal conductivity:** k = C1 + C2·T + C3·T² + C4·T³ + C5·T⁴, with T in K and k in W/(m·K)
+
+The Prandtl number is Cp·μ/k and thermal diffusivity is k/(density × Cp), using the other tables. Heat flow through a layer is area ÷ thickness × k added up over the temperature difference, for conduction only. The settling time is 0.5 × thickness² ÷ diffusivity, when the layer is within about 1% of steady flow.
+
 ## Data
 
-The constants follow the 8th edition (Table 2-32 for density, Table 2-8 for vapor pressure, Table 2-153 for heat capacity, Table 2-150 for heat of vaporization, Table 2-313 for viscosity), taken from the open-source [chemicals](https://github.com/CalebBell/chemicals) library, version 1.5.2 (see `THIRD_PARTY_LICENSES.txt`). Other editions may differ slightly.
+The constants follow the 8th edition (Table 2-32 for density, Table 2-8 for vapor pressure, Table 2-153 for heat capacity, Table 2-150 for heat of vaporization, Table 2-313 for viscosity, Table 2-315 for thermal conductivity), taken from the open-source [chemicals](https://github.com/CalebBell/chemicals) library, version 1.5.2 (see `THIRD_PARTY_LICENSES.txt`). Other editions may differ slightly.
 
 **Density checks**
 
@@ -76,6 +81,11 @@ The constants follow the 8th edition (Table 2-32 for density, Table 2-8 for vapo
 - 213 substances were compared with up to three separately published datasets (VDI, Viswanath and Natarajan, Dutt and Prasad). The page shows a warning for 21 that differ by more than 10%, where no other source near that temperature supports the value. The remaining 124 had only basic checks.
 - Where the datasets disagree with each other, a warning is left out if one of them is within 10% of Perry's value. Hydrogen's comparison value was ignored because it is in the wrong units.
 - Missing because the library does not include them: terephthalic acid, oxalic acid, methyl isocyanate, methylsilane, dimethylsilane, deuterium, nitrogen trifluoride and silicon tetrafluoride. Glycerol is also not in the table.
+
+**Thermal conductivity checks**
+
+- 170 substances were compared with VDI at one or two temperatures each, and 164 agreed within 5%. The page shows a warning for the other 6. The remaining 170 had only basic checks.
+- Missing because the library does not include them: terephthalic acid, deuterium, nitrogen trifluoride, silicon tetrafluoride and nitrous oxide.
 
 **Other values**
 
