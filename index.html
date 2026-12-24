@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Liquid density calculator</title>
-<meta name="claude:search" content="Calculator for the density of 345 inorganic and organic liquids from Perry's Handbook constants. Search a substance or tap a common liquid, set a temperature in °C, K or °F, and read density in kg/m³, g/cm³, mol/dm³ and lb/ft³, with the worked equation and a density-temperature curve. Also takes your own constants. Teal and white chemical engineering tool.">
+<meta name="claude:search" content="Calculator for the density of 345 inorganic and organic liquids from Perry's Handbook constants. Search a substance or tap a common liquid, set a temperature in °C, K or °F, and read density in kg/m³, g/cm³, mol/dm³ and lb/ft³, with the worked equation and a density-temperature curve. A tank converts between volume and weight and shows whether cork, oak, ice, aluminum or steel floats. Also takes your own constants. Teal and white chemical engineering tool.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#08191d);--ink:light-dark(#0c2226,#e9f4f4);--edge:light-dark(#7d9498,#6d8b91);--mute:light-dark(#4b6266,#9fb8bb);--line:light-dark(#c9d5d6,#28434a);--deep:light-dark(#005062,#00404f);--liq:light-dark(#14899c,#157f91);--hot:light-dark(#d6361a,#ff7a5c);--field:light-dark(#fff,#11303a);--soft:light-dark(#e8f3f4,#0c232a)}
@@ -57,7 +57,14 @@ header{position:relative;overflow:hidden}header h1,header p{position:relative}#c
 #still{width:auto;background:none;color:#fff;border-color:#8fc0c9;margin-top:12px}
 .still *{animation:none!important;transition:none!important}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#still{display:none}}
+#lab{background:var(--deep);color:#fff}.bench{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:center}
+#scene{height:auto;margin:0;cursor:default;max-width:400px;overflow:visible}#scene text{fill:#fff}
+#lab p{margin:12px 0 0;color:#d5ebee;max-width:52ch}#lab .temp{margin-top:0;max-width:340px}#lab input,#lab select{color:var(--ink);min-height:56px;font-size:18px;border-color:transparent}#lab select{width:112px;flex:none}#lab .fld{margin-top:24px}
+#lab #q1{font-size:clamp(40px,6vw,60px);font-weight:700;line-height:1.05;letter-spacing:-.02em;color:#fff;margin-top:28px}#lab #q2,#lab #q3{font-size:18px;color:#fff}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.pills button{width:auto;border-radius:24px;background:none;color:#fff;border-color:#ffffff80;transition:transform .15s,background-color .2s}.pills button:active{transform:scale(.96)}.pills button[aria-pressed=true]{background:#fff;border-color:#fff;color:#10222b;font-weight:700}#lab h3{margin:32px 0 0;font-size:20px}#lab :focus-visible{outline-color:#fff}
+#play{width:auto;margin-top:24px;padding-inline:28px;min-height:56px;border:0;border-radius:28px;background:#ffc94d;color:#10222b;font-weight:700;font-size:18px;transition:transform .15s}#play:active{transform:scale(.96)}
 nav{position:relative;display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}nav a{color:#fff;text-decoration:none;padding:10px 18px;min-height:44px;border-radius:24px;border:1px solid #ffffff80}nav a[aria-current]{background:#fff;color:var(--deep);border-color:#fff;font-weight:700}[data-theme=dark] nav a[aria-current]{color:#111}@media(max-width:480px){nav{gap:6px!important}nav a{padding:11px 8px;font-size:14px}}
+@media(max-width:680px){.bench{grid-template-columns:minmax(0,1fr);gap:28px}#scene{max-width:300px;margin:auto}}
 @media(max-width:680px){header{padding-block:32px 100px}main>section{padding-block:40px}#calc{padding-top:0}#card{padding:20px}.two{grid-template-columns:minmax(0,1fr);gap:24px}svg{height:300px}}
 </style></head><body>
 <header><svg class="wv b" viewBox="0 0 2400 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30Q75 0 150 30Q225 60 300 30Q375 0 450 30Q525 60 600 30Q675 0 750 30Q825 60 900 30Q975 0 1050 30Q1125 60 1200 30Q1275 0 1350 30Q1425 60 1500 30Q1575 0 1650 30Q1725 60 1800 30Q1875 0 1950 30Q2025 60 2100 30Q2175 0 2250 30Q2325 60 2400 30V60H0Z"/></svg><svg class="wv" viewBox="0 0 2400 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30Q75 0 150 30Q225 60 300 30Q375 0 450 30Q525 60 600 30Q675 0 750 30Q825 60 900 30Q975 0 1050 30Q1125 60 1200 30Q1275 0 1350 30Q1425 60 1500 30Q1575 0 1650 30Q1725 60 1800 30Q1875 0 1950 30Q2025 60 2100 30Q2175 0 2250 30Q2325 60 2400 30V60H0Z"/></svg><nav aria-label="Calculators"><a href="index.html" aria-current="page">Density</a><a href="vapor-pressure.html">Vapor pressure</a><a href="heat-capacity.html">Heat capacity</a></nav><h1>Liquid density calculator</h1><p>Constants from Perry’s Chemical Engineers’ Handbook, “Densities of Inorganic and Organic Liquids”</p></header>
@@ -70,12 +77,21 @@ nav{position:relative;display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}na
 <div id="out"><div id="main"></div><dl id="alt"></dl></div><p id="msg" role="status"></p><div id="live" class="sr" aria-live="polite"></div><button id="fix" type="button" hidden></button> <button id="copy" type="button">Copy result</button>
 <svg id="c" role="img" aria-label="Density against temperature"><clipPath id="cp"><path id="cl"/></clipPath><path id="liq" fill="var(--liq)" opacity=".85"/><g id="bub" clip-path="url(#cp)"></g><g id="ax"></g><path id="edge" fill="none" stroke="var(--deep)" stroke-width="3"/><g id="mk"><line stroke="var(--bg)" stroke-width="2"/><circle class="halo" r="8"/><circle r="8" fill="var(--hot)" stroke="var(--bg)" stroke-width="3"/></g></svg>
 <div style="margin-top:24px"><label for="r">Slide to change the temperature</label><input id="r" type="range" min="0" max="1000"><div class="ends"><span id="lo"></span><span id="hi"></span></div></div></section>
+<section id="lab"><div class="bench"><svg id="scene" viewBox="0 0 400 420" role="img" aria-label="Glass tank of liquid with an object dropped in">
+<clipPath id="tk"><path d="M42 60V366Q42 388 64 388H336Q358 388 358 366V60Z"/></clipPath><path d="M42 60H358V366Q358 388 336 388H64Q42 388 42 366Z" fill="#fff" opacity=".08"/>
+<g id="thing"></g>
+<g clip-path="url(#tk)"><g id="fluid"><path d="M30 0Q70 -8 115 0T200 0T285 0T370 0V400H30Z" fill="#35b4c6" opacity=".62"/><path d="M30 0Q70 -8 115 0T200 0T285 0T370 0" fill="none" stroke="#bdeef4" stroke-width="4"/></g></g>
+<path d="M30 54Q42 54 42 66V366Q42 388 64 388H336Q358 388 358 366V66Q358 54 370 54" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M42 330h26M42 280h16M42 230h26M42 180h16M42 130h26" stroke="#fff" stroke-width="3" opacity=".8"/></svg>
+<div><h2>How much does it weigh?</h2><p>Enter a volume to get its weight, or a weight to get its volume.</p>
+<div class="fld"><label for="m1">Amount</label><div class="temp"><input id="m1" inputmode="decimal" autocomplete="off"><select id="mu" aria-label="Amount unit"><option value="L">L</option><option value="mL">mL</option><option value="m3">m³</option><option value="gal">US gal</option><option value="kg">kg</option><option value="g">g</option><option value="lb">lb</option></select></div></div>
+<p id="q1" aria-live="polite"></p><p id="q2"></p>
+<h3 id="dh">Will it float? Drop something in</h3><div class="pills" id="objs" role="group" aria-labelledby="dh"></div><p id="q3" aria-live="polite"></p></div></div></section>
 <section id="deep"><h3>How it was calculated</h3><div id="work"></div></section>
 <section><details><summary>Use your own constants</summary>
 <p class="mute">For a substance not in the list, or values from another edition. Same equation: ρ = C1 / C2^[1 + (1 − T/C3)^C4], with C1 in mol/dm³ and temperatures in K. The fields start with the selected substance.</p>
 <form id="f"><div class="grid" id="fg"></div><p id="ferr" role="alert" style="color:var(--hot)"></p><button>Calculate with these</button></form></details></section>
 </main>
-<footer><p>Densities are for the saturated liquid, at the liquid’s own vapour pressure. For gases such as propane at room temperature, that means the liquid under pressure.</p><p>Constants follow the 8th edition, where this is Table 2-32; other editions, including those numbering it 2-30, may differ slightly. Compare the constants shown with your copy before using a result for design.</p><button id="still" type="button" aria-pressed="false">Pause animations</button></footer>
+<footer><p>Densities are for the saturated liquid, at the liquid’s own vapour pressure. For gases such as propane at room temperature, that means the liquid under pressure.</p><p>Constants follow the 8th edition, where this is Table 2-32; other editions, including those numbering it 2-30, may differ slightly. Compare the constants shown with your copy before using a result for design.</p><p>Object densities in the float test are typical values: cork 240, oak 700, ice 917, aluminum 2700 and steel 7850 kg/m³.</p><button id="still" type="button" aria-pressed="false">Pause animations</button></footer>
 <script>{
 const D=[
 ["2207-01-4","cis-1,2-Dimethylcyclohexane","C8H16",112.213,0.52953,0.24358,606.15,0.26809,223.16,606.15],
@@ -430,10 +446,10 @@ const toK={C:x=>x+273.15,K:x=>x,F:x=>(x+459.67)/1.8},fromK={C:k=>k-273.15,K:k=>k
 const tidy=x=>String(+x.toFixed(2)),sig=(x,n=5)=>x.toLocaleString('en-US',{maximumSignificantDigits:n,minimumSignificantDigits:n,useGrouping:false});
 const rho=(s,T)=>{const x=1-T/s[6];if(s.length>10){const y=1-T/s[9];return s[4]+s[5]*y**.35+s[6]*y**(2/3)+s[7]*y+s[10]*y**(4/3)}return s[4]/s[5]**(1+x**s[7])};
 const tc=s=>s.length>10?s[9]:s[6];
-let S=D.find(r=>r[0]=='64-17-5'),T=298.15,txt='25',unit='C';
-let result='';const state=()=>({s:S,T,txt,unit});
+let S=D.find(r=>r[0]=='64-17-5'),T=298.15,txt='25',unit='C',lab={m:'1',u:'L',o:'ice'};
+let result='';const state=()=>({s:S,T,txt,unit,lab});
 const save=()=>{try{localStorage.setItem('density',JSON.stringify(state()))}catch{}};
-const load=d=>{if(d&&Array.isArray(d.s)&&d.s.length>=10&&U[d.unit]){S=D.find(r=>r[0]&&r[0]==d.s[0])||d.s;T=d.T;txt=String(d.txt);unit=d.unit;if(T==null)T=NaN}};
+const load=d=>{if(d&&Array.isArray(d.s)&&d.s.length>=10&&U[d.unit]){S=D.find(r=>r[0]&&r[0]==d.s[0])||d.s;T=d.T;txt=String(d.txt);unit=d.unit;if(T==null)T=NaN;if(d.lab)lab={...lab,...d.lab}}};
 let on=-1,typed=false;
 const list=()=>{const q=typed?$('q').value.trim().toLowerCase():'',m=D.filter(r=>!q||(r[1]+' '+r[2]+' '+r[0]).toLowerCase().includes(q));
  if(q)m.sort((a,b)=>{const k=r=>r[1].toLowerCase()==q||r[2].toLowerCase()==q?0:r[1].toLowerCase().startsWith(q)?1:2;return k(a)-k(b)});
@@ -463,7 +479,7 @@ const show=()=>{const f=fromK[unit],n=U[unit],lo=S[8],hi=S[9],e=1e-6;let msg='',
   $('work').innerHTML=(w?`<p class="mute">Water has its own equation, with τ = 1 − T/${S[9]}</p><p class="eq">ρ = C1 + C2·τ<sup>0.35</sup> + C3·τ<sup>2/3</sup> + C4·τ + C5·τ<sup>4/3</sup></p><p class="eq">τ = 1 − ${K}/${S[9]} = ${(1-k/S[9]).toFixed(5)}</p><p class="eq">ρ = ${S[4]} + ${S[5]}·τ<sup>0.35</sup> − ${-S[6]}·τ<sup>2/3</sup> + ${S[7]}·τ − ${-S[10]}·τ<sup>4/3</sup> = ${sig(m)} mol/dm³</p>`
   :`<p class="eq">ρ = C1 / C2<sup>[1 + (1 − T/C3)<sup>C4</sup>]</sup></p><p class="eq">ρ = ${par(S[4])} / ${S[5]}<sup>[1 + (1 − ${K}/${S[6]})<sup>${neg(S[7])}</sup>]</sup> = ${sig(m)} mol/dm³</p>`)+`<p class="eq">${sig(m)} mol/dm³ × ${S[3]} g/mol = ${sig(d)} kg/m³</p><p class="mute">T is in K. Constants valid from ${lo} to ${hi} K (${tidy(fromK.C(lo))} to ${tidy(fromK.C(hi))} °C).</p>`}
  else{cancelAnimationFrame(nraf);result='';shown=0;$('main').textContent='No result';$('alt').innerHTML=$('work').innerHTML=''}
- clearTimeout(lt);lt=setTimeout(()=>$('live').textContent=result&&S[1]+' '+result,600);draw();flow=false;save()};
+ clearTimeout(lt);lt=setTimeout(()=>$('live').textContent=result&&S[1]+' '+result,600);draw();flow=false;bench();save()};
 let X,Y=[],raf=0,nraf=0,shown=0,flow=false,still=false,lt;
 try{still=localStorage.getItem('density-still')=='1'}catch{}
 const calm=()=>still||document.hidden||matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -486,9 +502,38 @@ const draw=()=>{const v=$('c'),W=v.clientWidth,H=v.clientHeight,L=52,R=14,B=44,P
   if(inR){const[l,h,c]=$('mk').children,[mx,my]=a.slice(161);for(const[k,v]of[['x1',mx],['x2',mx],['y1',my],['y2',base]])l.setAttribute(k,v);for(const o of[h,c]){o.setAttribute('cx',mx);o.setAttribute('cy',my)}}};
  cancelAnimationFrame(raf);if(!from){put(to);return}
  tween(700,e=>put(to.map((b,i)=>from[i]+(b-from[i])*e)),q=>raf=q);const h=$('mk').children[1];h.classList.remove('go');h.getBoundingClientRect();h.classList.add('go')};
+const num=s=>{const n=String(s).trim().replace('−','-').replace(/^(-?\d*),(\d+)$/,'$1.$2');return n===''?NaN:Number(n)};
+const low=()=>S[0]?S[1].replace(/[A-Z](?=[a-z]{2})/g,c=>c.toLowerCase()):S[1];
+const VOL={L:.001,mL:1e-6,m3:1,gal:.003785411784},WT={kg:1,g:.001,lb:.45359237},UN={L:'L',mL:'mL',m3:'m³',gal:'US gal',kg:'kg',g:'g',lb:'lb'};
+// typical densities in kg/m³
+const OBJ={cork:['Cork',240,'<rect width="66" height="58" rx="7" fill="#d9a066"/><path d="M14 16h6M34 12h8M48 28h6M20 36h9M42 44h7M10 48h5" stroke="#a86f3a" stroke-width="4" stroke-linecap="round"/>'],
+ oak:['Oak',700,'<rect width="66" height="58" rx="3" fill="#a9683a"/><path d="M0 14Q30 6 66 16M0 30Q34 22 66 32M0 46Q30 38 66 47" stroke="#7c4522" stroke-width="3" fill="none"/>'],
+ ice:['Ice',917,'<rect width="66" height="58" rx="10" fill="#e8f8ff"/><path d="M12 40L28 12M26 46L36 28" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M58 12V44Q58 50 50 50H20" stroke="#a9d9ec" stroke-width="4" fill="none" stroke-linecap="round"/>'],
+ alu:['Aluminum',2700,'<rect width="66" height="58" rx="3" fill="#c9d0d6"/><path d="M8 50L42 8M24 50L58 8" stroke="#eef2f4" stroke-width="5"/>'],
+ steel:['Steel',7850,'<rect width="66" height="58" rx="3" fill="#59656f"/><path d="M0 8H66" stroke="#8b98a3" stroke-width="6"/><circle cx="14" cy="42" r="4" fill="#36404a"/><circle cx="52" cy="42" r="4" fill="#36404a"/>']};
+$('objs').innerHTML=Object.entries(OBJ).map(([k,o])=>`<button type="button" data-o="${k}">${o[0]}</button>`).join('');
+let py=null,vy=0,praf=0,level=170,dens=0;const HT=58,FLOOR=385;
+const place=()=>$('thing').setAttribute('transform',`translate(167 ${(py-HT).toFixed(1)})`);
+const rest=()=>{const r=OBJ[lab.o][1]/dens;return r>=1?FLOOR:Math.min(FLOOR,level+r*HT)};
+// gravity, buoyancy and drag on the object; py is its lower edge
+const sink=()=>{cancelAnimationFrame(praf);if(!dens)return;const end=rest(),r=OBJ[lab.o][1];if(calm()||py==null){py=end;vy=0;place();return}
+ let last=performance.now();const t0=last,go=t=>{let dt=Math.min(.04,Math.max(0,(t-last)/1000));last=t;for(let i=0;i<4;i++){const h=dt/4,s=Math.min(1,Math.max(0,(py-level)/HT)),m=r+.6*dens*s;vy+=((r-dens*s)/m*1100-vy*s*3.2*(1+dens/m))*h;py+=vy*h;if(py>FLOOR){py=FLOOR;vy=-vy*.18}}
+  if(t-t0>5000||(t-t0>600&&Math.abs(vy)<4&&Math.abs(py-end)<1)){py=end;vy=0;place();return}place();praf=requestAnimationFrame(go)};praf=requestAnimationFrame(go)};
+const drop=()=>{$('thing').innerHTML=OBJ[lab.o][2];py=20;vy=0;place();sink()};
+const bench=()=>{const m=num(lab.m),ok=result!=='',d=ok?rho(S,Math.min(T,tc(S)))*S[3]:0,was=[level,dens];for(const b of $('objs').children)b.setAttribute('aria-pressed',b.dataset.o==lab.o);
+ $('thing').style.display=ok?'':'none';dens=d;if(!ok){cancelAnimationFrame(praf);$('q1').textContent='No result';$('q2').textContent='Set a temperature above at which this substance is a liquid.';$('q3').textContent='';return}
+ const vol=lab.u in VOL;let v=NaN;if(m>0){v=vol?m*VOL[lab.u]:m*WT[lab.u]/d;const at=neg(tidy(fromK[unit](T)))+' '+U[unit],a=lab.m.trim()+' '+UN[lab.u];
+  if(vol){const w=v*d;$('q1').textContent=w<.1?sig(w*1000,4)+' g':w>=1e5?sig(w/1000,4)+' tonnes':sig(w,4)+' kg';$('q2').textContent=`is the weight of ${a} of ${low()} at ${at}. That is ${sig(w/.45359237,4)} lb.`}
+  else{$('q1').textContent=v<1e-4?sig(v*1e6,4)+' mL':v>=10?sig(v,4)+' m³':sig(v*1000,4)+' L';$('q2').textContent=`is the space ${a} of ${low()} takes up at ${at}. That is ${sig(v/VOL.gal,4)} US gal.`}}
+ else{$('q1').textContent='No result';$('q2').textContent='Enter an amount above zero.'}
+ level=Math.min(270,Math.max(110,v>0?190-28*(Math.log10(v)+3):190));$('fluid').setAttribute('transform',`translate(0 ${level.toFixed(1)})`);
+ const[name,r]=OBJ[lab.o],q=r/d;$('q3').textContent=q<1?`${name} floats, with ${Math.round(q*100)}% of it under the surface.`:`${name} sinks. It is ${sig(q,3)} times as dense as this liquid.`;
+ if(!$('thing').firstChild)$('thing').innerHTML=OBJ[lab.o][2];if(py==null||was[0]!=level||was[1]!=d)sink()};
+$('objs').onclick=e=>{const b=e.target.closest('button');if(!b)return;lab.o=b.dataset.o;bench();if(dens)drop();save()};
+$('m1').oninput=()=>{lab.m=$('m1').value;bench();save()};$('mu').onchange=()=>{lab.u=$('mu').value;bench();save()};
 const setK=k=>{T=k;txt=tidy(fromK[unit](k));$('t').value=txt;show()};
 const slide=p=>setK(p<=0?S[8]:p>=1?S[9]:Math.min(S[9],Math.max(S[8],toK[unit](+fromK[unit](S[8]+p*(S[9]-S[8])).toFixed(1)))));
-const all=()=>{flow=true;Y=[...Array(161).fill($('c').clientHeight-44),52,$('c').clientHeight-44];$('t').value=txt;$('u').value=unit;pick();shut();show()};
+const all=()=>{flow=true;Y=[...Array(161).fill($('c').clientHeight-44),52,$('c').clientHeight-44];$('t').value=txt;$('u').value=unit;if(!OBJ[lab.o])lab.o='ice';if(!UN[lab.u])lab.u='L';$('m1').value=lab.m;$('mu').value=lab.u;pick();shut();show()};
 $('q').oninput=()=>{typed=true;$('list').hidden?open():list()};$('q').onfocus=()=>{open();$('q').select()};$('q').onclick=open;$('q').onblur=shut;
 $('q').onkeydown=e=>{const n=$('list').querySelectorAll('button').length;if(e.key=='ArrowDown'||e.key=='ArrowUp'){e.preventDefault();if($('list').hidden)open();else if(n)mark((on+(e.key=='ArrowDown'?1:-1)+n)%n)}else if(e.key=='Enter'){const b=$('list').querySelector('.on');if(b&&!$('list').hidden){e.preventDefault();choose(b.dataset.c)}}else if(e.key=='Escape')shut()};
 $('list').onmousedown=e=>e.preventDefault();$('chips').onclick=e=>{const b=e.target.closest('button');if(b)choose(b.dataset.c)};

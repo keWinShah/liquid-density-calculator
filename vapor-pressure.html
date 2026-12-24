@@ -1,25 +1,25 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Vapor pressure calculator</title>
-<meta name="claude:search" content="Calculator for the vapor pressure of 340 inorganic and organic liquids from Perry's Handbook constants. Search a substance or tap a common liquid, set a temperature in °C, K or °F, and read pressure in kPa, bar, atm, mmHg and psi, with the normal boiling point, worked equation and a liquid-vapor curve. Also takes your own constants. Teal and white chemical engineering tool.">
+<meta name="claude:search" content="Calculator for the vapor pressure of 340 inorganic and organic liquids from Perry's Handbook constants. Search a substance or tap a common liquid, set a temperature in °C, K or °F, and read pressure in kPa, bar, atm, mmHg and psi, with the normal boiling point, worked equation and a liquid-vapor curve. A flask under a glass dome finds the boiling point at any pressure, with presets such as sea level and a pressure cooker. Also takes your own constants. Deep blue and white chemical engineering tool.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#08191d);--ink:light-dark(#0c2226,#e9f4f4);--edge:light-dark(#7d9498,#6d8b91);--mute:light-dark(#4b6266,#9fb8bb);--line:light-dark(#c9d5d6,#28434a);--deep:light-dark(#005062,#00404f);--liq:light-dark(#14899c,#157f91);--hot:light-dark(#d6361a,#ff7a5c);--field:light-dark(#fff,#11303a);--soft:light-dark(#e8f3f4,#0c232a)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0f22);--ink:light-dark(#101a3a,#eaeefb);--edge:light-dark(#7c86a6,#75809f);--mute:light-dark(#4b567a,#a8b3d3);--line:light-dark(#cfd5e6,#2d3858);--deep:light-dark(#1b3184,#152562);--liq:light-dark(#3a7bd5,#3b74c4);--hot:light-dark(#c8321c,#ff8468);--field:light-dark(#fff,#18213f);--soft:light-dark(#eaf0fb,#121a35)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
 header,main>section,footer{padding-inline:max(20px,calc(50vw - 480px))}
 header{background:var(--deep);color:#fff;padding-block:40px 112px}
 h1{font-size:clamp(30px,4.4vw,42px);line-height:1.05;margin:0;letter-spacing:-.02em}
-header p{margin:12px 0 0;font-size:17px;max-width:65ch;color:#d5ebee}
+header p{margin:12px 0 0;font-size:17px;max-width:65ch;color:#dbe4fa}
 main>section{padding-block:56px}
-#calc{padding-top:0}#card{background:var(--field);border-radius:16px;padding:32px;margin-top:-72px;box-shadow:0 8px 32px #00303b2e}
+#calc{padding-top:0}#card{background:var(--field);border-radius:16px;padding:32px;margin-top:-72px;box-shadow:0 8px 32px #0a15402e}
 #deep{background:var(--soft)}
 h2{font-size:32px;line-height:1.15;margin:0}h3{font-size:24px;line-height:1.2;margin:0 0 16px}
 label{font-weight:500;display:block;margin-bottom:8px}
 input,select,button{font:inherit;color:inherit;min-height:48px;border:1px solid var(--edge);border-radius:10px;background:var(--field);padding:10px 16px;width:100%}
 button{cursor:pointer}:focus-visible{outline:3px solid var(--hot);outline-offset:1px}
-#pick{position:relative}#list{position:absolute;z-index:5;left:0;right:0;top:calc(100% + 6px);max-height:340px;overflow-y:auto;background:var(--field);border:1px solid var(--edge);border-radius:10px;box-shadow:0 12px 32px #00303b40}
+#pick{position:relative}#list{position:absolute;z-index:5;left:0;right:0;top:calc(100% + 6px);max-height:340px;overflow-y:auto;background:var(--field);border:1px solid var(--edge);border-radius:10px;box-shadow:0 12px 32px #0a154040}
 #q,#t{font-size:20px;min-height:60px}
 .two{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:32px}
 .temp{display:flex;gap:10px}#u{width:92px;flex:none;min-height:60px;font-size:18px}
@@ -43,7 +43,7 @@ svg text{font-size:13px;fill:var(--mute)}svg .ph{font-size:18px;font-weight:700;
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:24px;margin:24px 0}
 summary{cursor:pointer;font-weight:700;font-size:20px;padding:16px 0}details p{max-width:70ch}.ends{display:flex;justify-content:space-between;font-size:14px;color:var(--mute)}
 form button{background:var(--deep);color:#fff;border:0;width:auto;padding-inline:20px}
-footer{background:var(--deep);color:#d5ebee;padding-block:48px;font-size:15px}footer p{max-width:75ch;margin:0 0 8px}
+footer{background:var(--deep);color:#dbe4fa;padding-block:48px;font-size:15px}footer p{max-width:75ch;margin:0 0 8px}
 header{position:relative;overflow:hidden}header h1,header p{position:relative}#card{position:relative;z-index:2}
 .wv{position:absolute;left:0;bottom:-1px;width:200%;height:40px;margin:0;fill:var(--bg);animation:drift 16s linear infinite}.wv.b{height:118px;fill:var(--liq);opacity:.38;animation-duration:26s;animation-direction:reverse}
 @keyframes drift{to{transform:translateX(-50%)}}
@@ -54,10 +54,20 @@ header{position:relative;overflow:hidden}header h1,header p{position:relative}#c
 .chips button,form button,#copy,#fix{transition:background-color .2s,border-color .2s,color .2s,transform .15s}.chips button:hover{transform:translateY(-2px)}.chips button:active,form button:active,#copy:active,#fix:active{transform:scale(.96)}
 .halo{fill:var(--hot);transform-box:fill-box;transform-origin:center;opacity:0}.halo.go{animation:ping .9s ease-out}@keyframes ping{from{opacity:.55;transform:scale(1)}to{opacity:0;transform:scale(3.4)}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-#still{width:auto;background:none;color:#fff;border-color:#8fc0c9;margin-top:12px}
+#still{width:auto;background:none;color:#fff;border-color:#9fb4e6;margin-top:12px}
 .still *{animation:none!important;transition:none!important}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#still{display:none}}
+#lab{background:var(--deep);color:#fff}.bench{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:center}
+#scene{height:auto;margin:0;cursor:default;max-width:400px;overflow:visible}#scene text{fill:#fff}
+#lab p{margin:12px 0 0;color:#dbe4fa;max-width:52ch}#lab .temp{margin-top:0;max-width:340px}#lab input,#lab select{color:var(--ink);min-height:56px;font-size:18px;border-color:transparent}#lab select{width:112px;flex:none}#lab .fld{margin-top:24px}
+#lab #q1{font-size:clamp(40px,6vw,60px);font-weight:700;line-height:1.05;letter-spacing:-.02em;color:#fff;margin-top:28px}#lab #q2,#lab #q3{font-size:18px;color:#fff}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.pills button{width:auto;border-radius:24px;background:none;color:#fff;border-color:#ffffff80;transition:transform .15s,background-color .2s}.pills button:active{transform:scale(.96)}.pills button[aria-pressed=true]{background:#fff;border-color:#fff;color:#10222b;font-weight:700}#lab h3{margin:32px 0 0;font-size:20px}#lab :focus-visible{outline-color:#fff}
+#play{width:auto;margin-top:24px;padding-inline:28px;min-height:56px;border:0;border-radius:28px;background:#ffc94d;color:#10222b;font-weight:700;font-size:18px;transition:transform .15s}#play:active{transform:scale(.96)}
+#dial{transition:transform .6s cubic-bezier(.3,1.4,.5,1)}
+#fizz circle{fill:#fff;opacity:0}#lab.go #fizz circle{animation:fz .9s linear infinite}@keyframes fz{15%{opacity:.85}to{transform:translateY(-84px);opacity:0}}
+#steam path{fill:none;stroke:#fff;stroke-width:9;stroke-linecap:round;opacity:0}#lab.go #steam path{animation:st 1.8s ease-out infinite}@keyframes st{25%{opacity:.6}to{transform:translateY(-46px);opacity:0}}
 nav{position:relative;display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}nav a{color:#fff;text-decoration:none;padding:10px 18px;min-height:44px;border-radius:24px;border:1px solid #ffffff80}nav a[aria-current]{background:#fff;color:var(--deep);border-color:#fff;font-weight:700}[data-theme=dark] nav a[aria-current]{color:#111}@media(max-width:480px){nav{gap:6px!important}nav a{padding:11px 8px;font-size:14px}}
+@media(max-width:680px){.bench{grid-template-columns:minmax(0,1fr);gap:28px}#scene{max-width:300px;margin:auto}}
 @media(max-width:680px){header{padding-block:32px 100px}main>section{padding-block:40px}#calc{padding-top:0}#card{padding:20px}.two{grid-template-columns:minmax(0,1fr);gap:24px}svg{height:300px}}
 </style></head><body>
 <header><svg class="wv b" viewBox="0 0 2400 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30Q75 0 150 30Q225 60 300 30Q375 0 450 30Q525 60 600 30Q675 0 750 30Q825 60 900 30Q975 0 1050 30Q1125 60 1200 30Q1275 0 1350 30Q1425 60 1500 30Q1575 0 1650 30Q1725 60 1800 30Q1875 0 1950 30Q2025 60 2100 30Q2175 0 2250 30Q2325 60 2400 30V60H0Z"/></svg><svg class="wv" viewBox="0 0 2400 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30Q75 0 150 30Q225 60 300 30Q375 0 450 30Q525 60 600 30Q675 0 750 30Q825 60 900 30Q975 0 1050 30Q1125 60 1200 30Q1275 0 1350 30Q1425 60 1500 30Q1575 0 1650 30Q1725 60 1800 30Q1875 0 1950 30Q2025 60 2100 30Q2175 0 2250 30Q2325 60 2400 30V60H0Z"/></svg><nav aria-label="Calculators"><a href="index.html">Density</a><a href="vapor-pressure.html" aria-current="page">Vapor pressure</a><a href="heat-capacity.html">Heat capacity</a></nav><h1>Vapor pressure calculator</h1><p>Constants from Perry’s Chemical Engineers’ Handbook, “Vapor Pressure of Inorganic and Organic Liquids”</p></header>
@@ -70,12 +80,24 @@ nav{position:relative;display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}na
 <div id="out"><div id="main"></div><dl id="alt"></dl></div><p id="msg" role="status"></p><div id="live" class="sr" aria-live="polite"></div><button id="fix" type="button" hidden></button> <button id="copy" type="button">Copy result</button>
 <svg id="c" role="img" aria-label="Vapor pressure against temperature, on a logarithmic pressure scale"><clipPath id="cp"><path id="cl"/></clipPath><clipPath id="box"><rect id="bx"/></clipPath><rect id="gas" fill="var(--soft)"/><g id="bub" clip-path="url(#cp)"></g><g clip-path="url(#box)"><path id="liq" fill="var(--liq)" opacity=".85"/></g><g id="ax"></g><g clip-path="url(#box)"><path id="edge" fill="none" stroke="var(--deep)" stroke-width="3"/></g><g id="mk"><line stroke="var(--mute)" stroke-width="2"/><circle class="halo" r="8"/><circle r="8" fill="var(--hot)" stroke="var(--bg)" stroke-width="3"/></g></svg>
 <div style="margin-top:24px"><label for="r">Slide to change the temperature</label><input id="r" type="range" min="0" max="1000"><div class="ends"><span id="lo"></span><span id="hi"></span></div></div></section>
+<section id="lab"><div class="bench"><svg id="scene" viewBox="0 0 400 430" role="img" aria-label="Flask of liquid on a hot plate under a glass dome, with a pressure gauge">
+<path d="M40 352V190Q40 50 180 50Q320 50 320 190V352Z" fill="#fff" opacity=".08"/>
+<g id="steam"><path d="M164 142q-10 -14 0 -26t0 -24"/><path d="M182 136q10 -14 0 -26t0 -24" style="animation-delay:-.6s"/><path d="M200 142q-10 -14 0 -26t0 -24" style="animation-delay:-1.2s"/></g>
+<clipPath id="fk"><path d="M160 158V216L98 324Q90 346 112 346H248Q270 346 262 324L200 216V158Z"/></clipPath><g clip-path="url(#fk)"><path d="M80 254Q105 246 130 254T180 254T230 254T280 254V350H80Z" fill="#62a8f2"/><g id="fizz"></g></g>
+<path d="M150 154H210M160 156V216L98 324Q90 346 112 346H248Q270 346 262 324L200 216V156" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M40 352V190Q40 50 180 50Q320 50 320 190V352" fill="none" stroke="#fff" stroke-width="4" opacity=".75"/>
+<path d="M296 118L326 96" stroke="#9fb4e6" stroke-width="9"/><circle cx="346" cy="74" r="44" fill="#fff"/><circle cx="346" cy="74" r="44" fill="none" stroke="#9fb4e6" stroke-width="6"/><path d="M322 98A34 34 0 1 1 370 98" fill="none" stroke="#1b3184" stroke-width="4" stroke-dasharray="2 9.4"/><g id="dial" style="transform-origin:346px 74px"><path d="M346 80V46" stroke="#d6361a" stroke-width="5" stroke-linecap="round"/></g><circle cx="346" cy="74" r="6" fill="#101a3a"/>
+<rect x="20" y="352" width="320" height="62" rx="10" fill="#0b1538"/><rect id="plate" x="84" y="350" width="192" height="8" rx="4" fill="#ff6a3d"/><text id="read" x="180" y="397" text-anchor="middle" style="font-size:30px;font-weight:700"></text></svg>
+<div><h2>When will it boil?</h2><p>A liquid boils when its vapor pressure matches the pressure around it. Lower the pressure and it boils cooler.</p>
+<div class="fld"><label for="m1">Pressure around the liquid</label><div class="temp"><input id="m1" inputmode="decimal" autocomplete="off"><select id="mu" aria-label="Pressure unit"><option>kPa</option><option>bar</option><option>atm</option><option>mmHg</option><option>psi</option></select></div></div>
+<div class="pills" id="places" role="group" aria-label="Typical pressures"></div>
+<p id="q1" aria-live="polite"></p><p id="q2"></p><button id="play" type="button">Bring it to a boil</button><p id="q3"></p></div></div></section>
 <section id="deep"><h3>How it was calculated</h3><div id="work"></div></section>
 <section><details><summary>Use your own constants</summary>
 <p class="mute">For a substance not in the list, or values from another edition. Same equation: ln P = C1 + C2/T + C3·ln T + C4·T^C5, with P in Pa and T in K. Keep the minus signs. The fields start with the selected substance.</p>
 <form id="f"><div class="grid" id="fg"></div><p id="ferr" role="alert" style="color:var(--hot)"></p><button>Calculate with these</button></form></details></section>
 </main>
-<footer><p>Vapor pressure is the pressure at which the pure liquid and its vapor are in balance at that temperature. The liquid boils when its vapor pressure equals the pressure around it.</p><p>Constants follow the 8th edition, where this is Table 2-8; other editions may number it differently and may differ slightly. Compare the constants shown with your copy before using a result for design.</p><button id="still" type="button" aria-pressed="false">Pause animations</button></footer>
+<footer><p>Vapor pressure is the pressure at which the pure liquid and its vapor are in balance at that temperature. The liquid boils when its vapor pressure equals the pressure around it.</p><p>Constants follow the 8th edition, where this is Table 2-8; other editions may number it differently and may differ slightly. Compare the constants shown with your copy before using a result for design.</p><p>The preset pressures are typical absolute values: vacuum pump 5, Mount Everest summit 33.7, Denver 83.4, sea level 101.325 and pressure cooker 200 kPa.</p><button id="still" type="button" aria-pressed="false">Pause animations</button></footer>
 <script>{
 const D=[
 ["98-83-9","\b-Methyl styrene","C9H10",56.485,-6954.2,-4.7889,2.7753e-18,6.0,249.95,654.0],
@@ -427,10 +449,10 @@ const sci=(x,n)=>{const[a,b]=x.toExponential(n-1).split('e');return neg(a)+' × 
 const tidy=x=>String(+x.toFixed(2)),sig=(x,n=5)=>x&&(Math.abs(x)<.001||Math.abs(x)>=1e6)?sci(x,n):x.toLocaleString('en-US',{maximumSignificantDigits:n,minimumSignificantDigits:n,useGrouping:false});
 const lnP=(s,T)=>s[3]+s[4]/T+s[5]*Math.log(T)+s[6]*T**s[7],kPa=(s,T)=>Math.exp(lnP(s,T))/1000,ATM=101.325;
 const boil=s=>{let a=s[8],b=s[9];if(!(kPa(s,a)<=ATM&&kPa(s,b)>=ATM))return null;for(let i=0;i<60;i++){const m=(a+b)/2;kPa(s,m)<ATM?a=m:b=m}return(a+b)/2};
-let S=D.find(r=>r[0]=='64-17-5'),T=298.15,txt='25',unit='C';
-let result='';const state=()=>({s:S,T,txt,unit});
+let S=D.find(r=>r[0]=='64-17-5'),T=298.15,txt='25',unit='C',lab={p:'101.325',u:'kPa'};
+let result='';const state=()=>({s:S,T,txt,unit,lab});
 const save=()=>{try{localStorage.setItem('vapor',JSON.stringify(state()))}catch{}};
-const load=d=>{if(d&&Array.isArray(d.s)&&d.s.length>=10&&U[d.unit]){S=D.find(r=>r[0]&&r[0]==d.s[0])||d.s;T=d.T;txt=String(d.txt);unit=d.unit;if(T==null)T=NaN}};
+const load=d=>{if(d&&Array.isArray(d.s)&&d.s.length>=10&&U[d.unit]){S=D.find(r=>r[0]&&r[0]==d.s[0])||d.s;T=d.T;txt=String(d.txt);unit=d.unit;if(T==null)T=NaN;if(d.lab)lab={...lab,...d.lab}}};
 let on=-1,typed=false;
 const list=()=>{const q=typed?$('q').value.trim().toLowerCase():'',m=D.filter(r=>!q||(r[1]+' '+r[2]+' '+r[0]).toLowerCase().includes(q));
  if(q)m.sort((a,b)=>{const k=r=>r[1].toLowerCase()==q||r[2].toLowerCase()==q?0:r[1].toLowerCase().startsWith(q)?1:2;return k(a)-k(b)});
@@ -460,7 +482,7 @@ const show=()=>{const f=fromK[unit],n=U[unit],lo=S[8],hi=S[9],e=1e-6;let msg='',
   const K=tidy(k),c=x=>x&&Math.abs(x)<.001?sci(x,x.toExponential().split('e')[0].replace(/\D/g,'').length):String(Math.abs(x)),t=(x,s)=>` ${x<0?'−':'+'} ${c(Math.abs(x))}${s}`;
   $('work').innerHTML=`<p class="eq">ln P = C1 + C2/T + C3·ln T + C4·T<sup>C5</sup></p><p class="eq">ln P = ${neg(S[3])}${t(S[4],'/'+K)}${t(S[5],'·ln '+K)}${t(S[6],'·'+K+'<sup>'+neg(S[7])+'</sup>')} = ${neg(lnP(S,k).toFixed(5))}</p><p class="eq">P = e<sup>${neg(lnP(S,k).toFixed(5))}</sup> = ${sig(p*1000)} Pa = ${sig(p)} kPa</p><p class="mute">T is in K and P in Pa. Constants valid from ${lo} to ${hi} K (${neg(tidy(fromK.C(lo)))} to ${neg(tidy(fromK.C(hi)))} °C).</p>`}
  else{cancelAnimationFrame(nraf);result='';shown=0;$('main').textContent='No result';$('alt').innerHTML=$('work').innerHTML=''}
- clearTimeout(lt);lt=setTimeout(()=>$('live').textContent=result&&S[1]+' '+result,600);draw();flow=false;save()};
+ clearTimeout(lt);lt=setTimeout(()=>$('live').textContent=result&&S[1]+' '+result,600);draw();flow=false;bench();save()};
 let X,Y=[],raf=0,nraf=0,shown=0,flow=false,still=false,lt;
 try{still=localStorage.getItem('density-still')=='1'}catch{}
 const calm=()=>still||document.hidden||matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -486,9 +508,34 @@ const draw=()=>{const v=$('c'),W=v.clientWidth,H=v.clientHeight,L=52,R=14,B=44,P
   if(inR){const[l,h,c]=$('mk').children,[mx,my]=a.slice(161);for(const[k,v]of[['x1',mx],['x2',mx],['y1',my],['y2',base]])l.setAttribute(k,v);for(const o of[h,c]){o.setAttribute('cx',mx);o.setAttribute('cy',my)}}};
  cancelAnimationFrame(raf);if(!from){put(to);return}
  tween(700,e=>put(to.map((b,i)=>from[i]+(b-from[i])*e)),q=>raf=q);const h=$('mk').children[1];h.classList.remove('go');h.getBoundingClientRect();h.classList.add('go')};
+const num=s=>{const n=String(s).trim().replace('−','-').replace(/^(-?\d*),(\d+)$/,'$1.$2');return n===''?NaN:Number(n)};
+const low=()=>S[0]?S[1].replace(/[A-Z](?=[a-z]{2})/g,c=>c.toLowerCase()):S[1];
+const PU={kPa:1,bar:100,atm:ATM,mmHg:1/7.500617,psi:1/.1450377};
+const PL=[['Vacuum pump',5],['Mount Everest',33.7],['Denver',83.4],['Sea level',101.325],['Pressure cooker',200]];
+$('places').innerHTML=PL.map(([n,p])=>`<button type="button" data-p="${p}">${n}</button>`).join('');
+const boilAt=(s,p)=>{let a=s[8],b=s[9];if(p<kPa(s,a))return-1;if(p>kPa(s,b))return 1;for(let i=0;i<60;i++){const m=(a+b)/2;kPa(s,m)<p?a=m:b=m}return(a+b)/2};
+let lraf=0,gt=0,job=null;const read=k=>$('read').textContent=neg(tidy(+fromK[unit](k).toFixed(1)))+' '+U[unit];
+const stop=()=>{cancelAnimationFrame(lraf);clearTimeout(gt);$('lab').classList.remove('go')};
+const bench=()=>{stop();job=null;const p=num(lab.p)*PU[lab.u],f=k=>neg(tidy(fromK[unit](k)))+' '+U[unit];
+ for(const b of $('places').children)b.setAttribute('aria-pressed',Math.abs(p/b.dataset.p-1)<.0005);
+ const no=m=>{$('q1').textContent='No result';$('q2').textContent=m;$('q3').textContent='';$('play').hidden=true;$('read').textContent='';$('plate').style.opacity=.25};
+ if(!(p>0)){no('Enter a pressure above zero. Use absolute pressure, where a perfect vacuum is 0.');return}
+ $('dial').style.transform=`rotate(${Math.max(-135,Math.min(135,-135+270*Math.log10(p)/4))}deg)`;
+ const tb=boilAt(S,p),w=x=>sig(x,4)+' kPa';
+ if(tb===1){no(`This is above ${w(kPa(S,S[9]))}, the highest vapor pressure Perry’s constants cover for ${low()}. Near there the liquid stops boiling altogether.`);return}
+ if(tb===-1){no(`This is below ${w(kPa(S,S[8]))}, the lowest vapor pressure Perry’s constants cover for ${low()}.`);return}
+ $('plate').style.opacity='';$('q1').textContent=f(tb);const nb=boil(S),d=nb==null?0:(tb-nb)*(unit=='F'?1.8:1);
+ $('q2').textContent=`is where ${low()} boils at ${lab.p.trim()} ${lab.u}.`+(nb!=null&&Math.abs(d)>=.05?` That is ${tidy(+Math.abs(d).toFixed(1))} ${U[unit]} ${d<0?'lower':'higher'} than at 1 atm.`:'');
+ const okT=T>=S[8]&&T<=S[9],from=Math.max(S[8],Math.min(okT?T:293.15,tb));const hotter=okT&&T>=tb;
+ $('q3').textContent=(hotter?`At ${f(T)}, your temperature above, it is already hot enough to boil. `:'')+(S.length>10?'Treat this as a rough figure: Perry’s constants miss the published boiling point for this substance.':'');
+ job={from:hotter||tb-from<.5?Math.max(S[8],tb-Math.min(30,(tb-S[8])*.5)):from,tb};$('play').hidden=false;read(tb)};
+$('fizz').innerHTML=Array.from({length:12},(_,i)=>`<circle cx="${112+i*12.5}" cy="${338-i%3*7}" r="${4+i*5%5}" style="animation-delay:-${(i*.31%.9).toFixed(2)}s"/>`).join('');
+$('play').onclick=()=>{if(!job)return;const{from,tb}=job;stop();if(calm()){read(tb);return}const t0=performance.now(),go=t=>{const p=Math.min(1,Math.max(0,(t-t0)/2200));read(from+(tb-from)*p);if(p<1)lraf=requestAnimationFrame(go);else{$('lab').classList.add('go');gt=setTimeout(()=>$('lab').classList.remove('go'),6000)}};lraf=requestAnimationFrame(go)};
+$('places').onclick=e=>{const b=e.target.closest('button');if(!b)return;lab.p=String(+(b.dataset.p/PU[lab.u]).toPrecision(6));$('m1').value=lab.p;bench();save()};
+$('m1').oninput=()=>{lab.p=$('m1').value;bench();save()};$('mu').onchange=()=>{const p=num(lab.p)*PU[lab.u];lab.u=$('mu').value;if(p>0){lab.p=String(+(p/PU[lab.u]).toPrecision(6));$('m1').value=lab.p}bench();save()};
 const setK=k=>{T=k;txt=tidy(fromK[unit](k));$('t').value=txt;show()};
 const slide=p=>setK(p<=0?S[8]:p>=1?S[9]:Math.min(S[9],Math.max(S[8],toK[unit](+fromK[unit](S[8]+p*(S[9]-S[8])).toFixed(1)))));
-const all=()=>{flow=true;Y=[...Array(161).fill($('c').clientHeight-44),52,$('c').clientHeight-44];$('t').value=txt;$('u').value=unit;pick();shut();show()};
+const all=()=>{flow=true;Y=[...Array(161).fill($('c').clientHeight-44),52,$('c').clientHeight-44];$('t').value=txt;$('u').value=unit;if(!PU[lab.u])lab.u='kPa';$('m1').value=lab.p;$('mu').value=lab.u;pick();shut();show()};
 $('q').oninput=()=>{typed=true;$('list').hidden?open():list()};$('q').onfocus=()=>{open();$('q').select()};$('q').onclick=open;$('q').onblur=shut;
 $('q').onkeydown=e=>{const n=$('list').querySelectorAll('button').length;if(e.key=='ArrowDown'||e.key=='ArrowUp'){e.preventDefault();if($('list').hidden)open();else if(n)mark((on+(e.key=='ArrowDown'?1:-1)+n)%n)}else if(e.key=='Enter'){const b=$('list').querySelector('.on');if(b&&!$('list').hidden){e.preventDefault();choose(b.dataset.c)}}else if(e.key=='Escape')shut()};
 $('list').onmousedown=e=>e.preventDefault();$('chips').onclick=e=>{const b=e.target.closest('button');if(b)choose(b.dataset.c)};

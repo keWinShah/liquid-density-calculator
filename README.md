@@ -2,8 +2,8 @@
 
 Three calculators for inorganic and organic liquids, using constants from Perry's Chemical Engineers' Handbook.
 
-- `index.html`: density of 345 liquids in kg/m³, g/cm³, mol/dm³ and lb/ft³
-- `vapor-pressure.html`: vapor pressure of 340 liquids in kPa, bar, atm, mmHg and psi, with the normal boiling point
+- `index.html`: density of 345 liquids in kg/m³, g/cm³, mol/dm³ and lb/ft³, with a volume and weight converter and a float test
+- `vapor-pressure.html`: vapor pressure of 340 liquids in kPa, bar, atm, mmHg and psi, with the boiling point at any pressure the constants cover
 - `heat-capacity.html`: heat capacity of 343 liquids in kJ/(kg·K), J/(mol·K), kcal/(kg·°C) and Btu/(lb·°F), with the energy needed to heat or cool a chosen amount
 
 ## Use them
@@ -56,5 +56,10 @@ The constants follow the 8th edition (Table 2-32 for density, Table 2-8 for vapo
 - 196 substances were compared with separately published data (CRC and Zábranský) at one temperature each, and 183 agreed within 5%. The page shows a warning for the other 13. The remaining 147 had only basic checks.
 - Tc for the second equation is taken from the density table.
 - Terephthalic acid and deuterium are missing because the library does not include them.
+
+**Other values**
+
+- The float test uses typical densities in kg/m³: cork 240, oak 700, ice 917, aluminum 2700 and steel 7850.
+- The boiling point presets use typical absolute pressures in kPa: vacuum pump 5, Mount Everest summit 33.7, Denver 83.4, sea level 101.325 and pressure cooker 200.
 
 Check the constants against your copy of the handbook before using a result for design.
