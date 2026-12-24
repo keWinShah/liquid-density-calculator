@@ -1,6 +1,6 @@
-# Perry's liquid property calculators
+# Liquid property calculators
 
-Six calculators for inorganic and organic liquids, using constants from Perry's Chemical Engineers' Handbook.
+Seven calculators for inorganic and organic liquids. Six use constants from Perry's Chemical Engineers' Handbook. Surface tension uses the VDI Heat Atlas instead, because no Perry's table for it was available.
 
 - `index.html`: density of 345 liquids in kg/m³, g/cm³, mol/dm³ and lb/ft³, with a volume and weight converter and a float test
 - `vapor-pressure.html`: vapor pressure of 340 liquids in kPa, bar, atm, mmHg and psi, with the boiling point at any pressure the constants cover
@@ -8,6 +8,7 @@ Six calculators for inorganic and organic liquids, using constants from Perry's 
 - `heat-of-vaporization.html`: heat of vaporization of 344 liquids in kJ/kg, kJ/mol, kcal/kg and Btu/lb, with the energy and time needed to evaporate a chosen amount
 - `viscosity.html`: viscosity of 337 liquids in mPa·s, cP, Pa·s, lb/(ft·s) and mm²/s, with the Reynolds number and pressure loss in a pipe
 - `thermal-conductivity.html`: thermal conductivity of 340 liquids in W/(m·K), Btu/(h·ft·°F) and kcal/(h·m·°C), with the Prandtl number, thermal diffusivity and heat flow through a still layer
+- `surface-tension.html`: surface tension of 171 liquids in mN/m, dyn/cm, N/m and lbf/ft, with the height each one climbs in a thin tube (VDI Heat Atlas data, not Perry's)
 
 ## Use them
 
@@ -49,9 +50,13 @@ The pipe section uses Re = density × speed × diameter / μ. Flow is treated as
 
 The Prandtl number is Cp·μ/k and thermal diffusivity is k/(density × Cp), using the other tables. Heat flow through a layer is area ÷ thickness × k added up over the temperature difference, for conduction only. The settling time is 0.5 × thickness² ÷ diffusivity, when the layer is within about 1% of steady flow.
 
+**Surface tension:** σ = A × (1 − Tr)^(B + C·Tr + D·Tr² + E·Tr³), with Tr = T/Tc, T in K and σ in N/m
+
+The height in a tube is 4·σ·cos θ / (density × g × inside diameter), where θ is the contact angle and density comes from Perry's density table. It ignores the weight of the vapor, so it reads low near the critical point.
+
 ## Data
 
-The constants follow the 8th edition (Table 2-32 for density, Table 2-8 for vapor pressure, Table 2-153 for heat capacity, Table 2-150 for heat of vaporization, Table 2-313 for viscosity, Table 2-315 for thermal conductivity), taken from the open-source [chemicals](https://github.com/CalebBell/chemicals) library, version 1.5.2 (see `THIRD_PARTY_LICENSES.txt`). Other editions may differ slightly.
+Except for surface tension, the constants follow the 8th edition (Table 2-32 for density, Table 2-8 for vapor pressure, Table 2-153 for heat capacity, Table 2-150 for heat of vaporization, Table 2-313 for viscosity, Table 2-315 for thermal conductivity), taken from the open-source [chemicals](https://github.com/CalebBell/chemicals) library, version 1.5.2 (see `THIRD_PARTY_LICENSES.txt`). Other editions may differ slightly. The surface tension constants come from the VDI Heat Atlas, 2nd edition, through the same library.
 
 **Density checks**
 
@@ -87,10 +92,16 @@ The constants follow the 8th edition (Table 2-32 for density, Table 2-8 for vapo
 - 170 substances were compared with VDI at one or two temperatures each, and 164 agreed within 5%. The page shows a warning for the other 6. The remaining 170 had only basic checks.
 - Missing because the library does not include them: terephthalic acid, deuterium, nitrogen trifluoride, silicon tetrafluoride and nitrous oxide.
 
+**Surface tension checks**
+
+- 147 substances were compared with one or more other published datasets (Jasper, Mulero and Somayajulu), and 134 agreed within 5% with at least one of them. The page shows a warning for the other 13. The remaining 24 had only basic checks.
+- Water reads about 1% high: 72.8 mN/m at 25 °C, against the standard 72.0.
+- Only substances that are also in the density list are included.
+
 **Other values**
 
 - The float test uses typical densities in kg/m³: cork 240, oak 700, ice 917, aluminum 2700 and steel 7850.
 - The boiling point presets use typical absolute pressures in kPa: vacuum pump 5, Mount Everest summit 33.7, Denver 83.4, sea level 101.325 and pressure cooker 200.
 - The pipe presets are typical values: drinking straw 5 mm at 0.3 m/s, garden hose 16 mm at 1 m/s, water main 300 mm at 1.5 m/s and oil pipeline 1000 mm at 2 m/s.
 
-Check the constants against your copy of the handbook before using a result for design.
+Check the constants against your own copy of the source before using a result for design.
