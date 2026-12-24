@@ -1,13 +1,14 @@
-# Liquid density and vapor pressure calculators
+# Liquid density, vapor pressure and heat capacity calculators
 
-Two calculators for inorganic and organic liquids, using constants from Perry's Chemical Engineers' Handbook.
+Three calculators for inorganic and organic liquids, using constants from Perry's Chemical Engineers' Handbook.
 
 - `index.html`: density of 345 liquids in kg/m³, g/cm³, mol/dm³ and lb/ft³
 - `vapor-pressure.html`: vapor pressure of 340 liquids in kPa, bar, atm, mmHg and psi, with the normal boiling point
+- `heat-capacity.html`: heat capacity of 343 liquids in kJ/(kg·K), J/(mol·K), kcal/(kg·°C) and Btu/(lb·°F), with the energy needed to heat or cool a chosen amount
 
 ## Use them
 
-Open either file in a browser. There is nothing to install or build, and each page links to the other.
+Open any of the files in a browser. There is nothing to install or build, and the pages link to each other.
 
 1. Search for a substance by name, formula or CAS number.
 2. Enter a temperature in °C, K or °F.
@@ -27,9 +28,17 @@ Densities are for the saturated liquid and are multiplied by molecular weight to
 
 **Vapor pressure:** ln P = C1 + C2/T + C3·ln T + C4·T^C5, with T in K and P in Pa
 
+**Heat capacity:** Cp = C1 + C2·T + C3·T² + C4·T³ + C5·T⁴, with T in K and Cp in J/(kmol·K)
+
+Eleven substances (such as ammonia, methane and propane) use a second equation, with t = 1 − T/Tc:
+
+Cp = C1²/t + C2 − 2·C1·C3·t − C1·C4·t² − C3²·t³/3 − C3·C4·t⁴/2 − C4²·t⁵/5
+
+The heat needed is Cp added up over the temperature change, for the liquid only. It leaves out the energy for melting and boiling.
+
 ## Data
 
-The constants follow the 8th edition (Table 2-32 for density, Table 2-8 for vapor pressure), taken from the open-source [chemicals](https://github.com/CalebBell/chemicals) library, version 1.5.2 (see `THIRD_PARTY_LICENSES.txt`). Other editions may differ slightly.
+The constants follow the 8th edition (Table 2-32 for density, Table 2-8 for vapor pressure, Table 2-153 for heat capacity), taken from the open-source [chemicals](https://github.com/CalebBell/chemicals) library, version 1.5.2 (see `THIRD_PARTY_LICENSES.txt`). Other editions may differ slightly.
 
 **Density checks**
 
@@ -41,5 +50,11 @@ The constants follow the 8th edition (Table 2-32 for density, Table 2-8 for vapo
 - 336 substances were checked at separately published normal boiling points. 317 gave 1 atm within 5%. The page shows a warning for the other 19.
 - 174 substances were compared with VDI at one temperature each, and 171 agreed within 5%. The exceptions are acetaldehyde (−7%), propadiene (+8%) and pentanoic acid (−27%).
 - 2-Butanol, 2-pentanol, 2-hexanol, 2-octanol and 2-nonanol are missing because the library does not include them.
+
+**Heat capacity checks**
+
+- 196 substances were compared with separately published data (CRC and Zábranský) at one temperature each, and 183 agreed within 5%. The page shows a warning for the other 13. The remaining 147 had only basic checks.
+- Tc for the second equation is taken from the density table.
+- Terephthalic acid and deuterium are missing because the library does not include them.
 
 Check the constants against your copy of the handbook before using a result for design.
