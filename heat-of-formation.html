@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Heat of formation calculator</title>
+<meta name="claude:search" content="Heat of formation at 298.15 K for 344 inorganic and organic substances as ideal gases, from Perry's Handbook, in kJ/mol first, with Gibbs energy of formation, entropy and net heat of combustion. A dot chart compares every substance. A reaction calculator balances an equation and gives heat of reaction, Gibbs energy change and equilibrium constant from 298.15 K up, with an energy diagram that takes molecules apart into atoms and rebuilds them. Yellow and dark navy page.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10131b);--ink:light-dark(#1b2233,#f1f3f8);--edge:light-dark(#767d8e,#8a92a5);--mute:light-dark(#525a6c,#b9c0d0);--line:light-dark(#dfe2e9,#343b4c);--deep:light-dark(#1b2540,#1b2540);--sun:light-dark(#ffc62e,#f0b41c);--on:light-dark(#1b2540,#f0b41c);--liq:light-dark(#d99400,#f0b41c);--hot:light-dark(#b3261e,#ff9d8f);--field:light-dark(#fff,#1b202c);--soft:light-dark(#f5f6f9,#161a24)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+header,main>section,footer{padding-inline:max(20px,calc(50vw - 480px))}
+header{background:var(--sun);color:#1b2233;padding-block:40px 112px}
+h1{font-size:clamp(30px,4.4vw,42px);line-height:1.05;margin:0;letter-spacing:-.02em}
+header p{margin:12px 0 0;font-size:17px;max-width:65ch;color:#1b2233}
+main>section{padding-block:56px}
+#calc{padding-top:0}#card{background:var(--field);border-radius:16px;padding:32px;margin-top:-72px;box-shadow:0 8px 32px #0b10202e}
+#deep{background:var(--soft)}
+h2{font-size:32px;line-height:1.15;margin:0}h3{font-size:24px;line-height:1.2;margin:0 0 16px}
+label{font-weight:500;display:block;margin-bottom:8px}
+input,select,button{font:inherit;color:inherit;min-height:48px;border:1px solid var(--edge);border-radius:10px;background:var(--field);padding:10px 16px;width:100%}
+button{cursor:pointer}:focus-visible{outline:3px solid var(--hot);outline-offset:1px}
+.pk{position:relative}.ls{position:absolute;z-index:5;left:0;right:0;top:calc(100% + 6px);max-height:340px;overflow-y:auto;background:var(--field);border:1px solid var(--edge);border-radius:10px;box-shadow:0 12px 32px #0b102040}
+#q{font-size:20px;min-height:60px}
+.two{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:32px}
+.temp{display:flex;gap:10px}#u{width:92px;flex:none;min-height:60px;font-size:18px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;align-items:center}.chips button{width:auto;border-radius:24px;border-color:var(--line)}
+.chips button:hover{border-color:var(--liq)}.chips button[aria-pressed=true]{background:var(--on);border-color:var(--on);color:light-dark(#fff,#1b2233)}
+.ls button{border:0;border-radius:0;align-items:center;text-align:left;display:flex;justify-content:space-between;gap:10px;background:none}
+.ls button:hover,.ls button.on{background:color-mix(in srgb,var(--liq) 16%,transparent)}
+.ls button[aria-selected=true]{background:var(--on);color:light-dark(#fff,#1b2233)}
+.ls small{opacity:.8;font-size:13px;flex:none;max-width:45%;overflow-wrap:anywhere}
+.ls p{padding:0 12px}.mute{color:var(--mute);font-size:14px;margin:4px 0}
+input[type=range]{margin:0;padding:0;border:0;background:none;accent-color:var(--hot)}
+#out{margin:32px 0 0;display:flex;flex-wrap:wrap;gap:28px 56px;align-items:end}
+#main{font-size:clamp(56px,10vw,96px);font-weight:700;line-height:1;letter-spacing:-.03em}
+#main b{font-weight:inherit}#main span{font-size:26px;font-weight:500;letter-spacing:0}
+#oth{margin-top:20px;font-size:15px}#oth:empty{display:none}dl{display:flex;flex-wrap:wrap;gap:16px 40px;margin:0}dt{font-size:14px;color:var(--mute)}dd{margin:0;font-size:22px;font-weight:500}
+#msg{margin:24px 0 0;font-size:18px;color:var(--hot);font-weight:500}#msg:empty{display:none}
+#fix,#copy{width:auto;margin-top:16px}
+svg{display:block;width:100%;height:380px;margin-top:48px;touch-action:pan-y;cursor:crosshair}
+svg text{font-size:13px;fill:var(--mute)}
+.eq{font-size:19px;margin:14px 0;line-height:1.7;overflow-wrap:anywhere}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:24px;margin:24px 0}
+summary{cursor:pointer;font-weight:700;font-size:20px;padding:16px 0}details p{max-width:70ch}.ends{display:flex;justify-content:space-between;font-size:14px;color:var(--mute)}
+form button{background:var(--on);color:light-dark(#fff,#1b2233);border:0;width:auto;padding-inline:20px}
+footer{background:var(--deep);color:#d5dbea;padding-block:48px;font-size:15px}footer p{max-width:75ch;margin:0 0 8px}
+header{position:relative;overflow:hidden}header h1,header p{position:relative}#card{position:relative;z-index:2}
+.wv{position:absolute;left:0;bottom:-1px;width:200%;height:40px;margin:0;fill:var(--bg);animation:drift 16s linear infinite}.wv.b{height:118px;fill:#fff;opacity:.4;animation-duration:26s;animation-direction:reverse}
+@keyframes drift{to{transform:translateX(-50%)}}
+.bub{fill:#fff;opacity:0;animation:rise 7s linear infinite}
+@keyframes rise{0%{transform:translateY(0);opacity:0}12%{opacity:.45}85%{opacity:.3}100%{transform:translateY(-340px);opacity:0}}
+.ls:not([hidden]){animation:drop .18s ease-out}@keyframes drop{from{opacity:0;transform:translateY(-8px)}}
+#msg:not(:empty),details[open]>:not(summary){animation:drop .3s ease-out}
+.chips button,form button,#copy,#fix{transition:background-color .2s,border-color .2s,color .2s,transform .15s}.chips button:hover{transform:translateY(-2px)}.chips button:active,form button:active,#copy:active,#fix:active{transform:scale(.96)}
+.halo{fill:var(--hot);transform-box:fill-box;transform-origin:center;opacity:0}.halo.go{animation:ping .9s ease-out}@keyframes ping{from{opacity:.55;transform:scale(1)}to{opacity:0;transform:scale(3.4)}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#still{width:auto;background:none;color:#fff;border-color:#8d99b8;margin-top:12px}
+.still *{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#still{display:none}}
+#say{margin:24px 0 0;font-size:18px;max-width:60ch}
+#r{height:48px;-webkit-appearance:none;appearance:none}#r::-webkit-slider-runnable-track{height:14px;border-radius:7px;background:linear-gradient(90deg,#2a7fd4,#63b9c6 40%,#f6b23c 70%,#d62f1f)}#r::-moz-range-track{height:14px;border-radius:7px;background:linear-gradient(90deg,#2a7fd4,#63b9c6 40%,#f6b23c 70%,#d62f1f)}
+#r::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-8px;border-radius:50%;background:var(--ink);border:4px solid var(--bg);box-shadow:0 0 0 1px var(--ink)}#r::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--ink);border:4px solid var(--bg);box-shadow:0 0 0 1px var(--ink)}
+#lab{background:var(--deep);color:#fff}.bench{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:center}
+#scene{height:auto;margin:0;cursor:default;max-width:400px;overflow:visible}#read{font-size:26px;font-weight:700;fill:#fff}#scene .tk{font-size:14px;fill:#d5dbea}
+#lab p{margin:12px 0 0;color:#d5dbea;max-width:52ch}#lab .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 16px;margin-top:24px}#lab input,#lab select{color:var(--ink);min-height:56px;font-size:18px;border-color:transparent}#lab select{width:84px;flex:none}
+#lab #q1{font-size:clamp(40px,6vw,60px);font-weight:700;line-height:1.05;letter-spacing:-.02em;color:#fff;margin-top:28px}#lab #q2,#lab #q3{font-size:18px;color:#fff}
+#play{width:auto;margin-top:24px;padding-inline:28px;min-height:56px;border:0;border-radius:28px;background:#ffc94d;color:#1b2233;font-weight:700;font-size:18px;transition:transform .15s}#play:active{transform:scale(.96)}#lab :focus-visible{outline-color:#fff}
+#scene text{fill:#fff;font-size:20px;font-weight:700}#scene .tk{font-size:16px;font-weight:400;fill:#d5dbea}
+nav{position:relative;display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}nav a{color:#fff;text-decoration:none;padding:10px 14px;min-height:44px;border-radius:24px;border:1px solid #ffffff80}nav a[aria-current]{background:#fff;color:var(--deep);border-color:#fff;font-weight:700}[data-theme=dark] nav a[aria-current]{color:#111}@media(max-width:480px){nav{gap:6px!important}nav a{padding:11px 8px;font-size:14px}}
+@media(max-width:680px){.bench{grid-template-columns:minmax(0,1fr);gap:28px}#scene{max-width:290px;margin:auto}#lab .row>.w{grid-column:1/-1}}
+@media(max-width:680px){header{padding-block:32px 100px}main>section{padding-block:40px}#calc{padding-top:0}#card{padding:20px}.two{grid-template-columns:minmax(0,1fr);gap:24px}svg{height:300px}}
+#tl{font-size:16px;font-weight:500;margin:0 0 6px}#out dl{gap:20px 40px}#out dd{font-size:26px}
+header nav a{color:#1b2233!important;border-color:#1b223380!important}header nav a[aria-current]{background:#1b2540!important;color:#fff!important;border-color:#1b2540!important}header nav :focus-visible,header :focus-visible{outline-color:#1b2233}
+#rank{padding-top:0}#c{height:auto;margin-top:20px;cursor:pointer;touch-action:manipulation}#c circle{fill:var(--liq)}#c .sel{fill:var(--ink);stroke:var(--bg);stroke-width:3}#c .big{font-size:16px;font-weight:700;fill:var(--ink)}#hv{min-height:1.5em;margin:8px 0 0}
+#lab h2+p{max-width:64ch}#lab .chips button{background:none;border-color:#8d99b8;color:#fff;min-height:44px}#lab .chips button[aria-pressed=true]{background:#ffc62e;color:#1b2233;border-color:#ffc62e;font-weight:700}
+#eqn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 40px;margin-top:32px}#eqn h3{font-size:20px;margin:0 0 12px}
+.sp{display:grid;grid-template-columns:72px minmax(0,1fr) 48px;gap:8px;margin-bottom:10px}#lab .sp input{min-height:52px}#lab .sp .nu{text-align:center;padding-inline:6px}.sp .rm{background:none;border:0;color:#d5dbea;padding:0;font-size:24px;line-height:1}.sp .rm:hover{color:#fff}
+#lab .ls{color:var(--ink)}#lab .ls p{color:var(--ink);margin:0;padding:12px}#lab .add,#lab #bal{width:auto;background:none;color:#fff;border-color:#8d99b8;min-height:44px}#lab #bal{margin-top:16px}
+#rt{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:32px;align-items:end;margin-top:32px}#rt #u{width:88px;min-height:56px}#rt #t{min-height:56px;font-size:18px}#lab #r{border:0;padding:0;min-height:48px}#lab .ends{color:#d5dbea}
+#eq2{font-size:22px;font-weight:500;color:#fff!important;max-width:none!important;margin-top:32px!important;overflow-wrap:anywhere}
+#lab dl{margin-top:24px}#lab dt{color:#d5dbea}#lab #q1{margin-top:12px}#lab #q2,#lab #q3{max-width:64ch}
+#scene{height:380px;max-width:none;margin:28px 0 0;overflow:visible}#scene text{font-size:16px;font-weight:700;fill:#fff;stroke:var(--deep);stroke-width:8px;paint-order:stroke;stroke-linejoin:round}#scene .tk{font-size:14px;font-weight:400;fill:#d5dbea}#key{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:15px;color:#d5dbea;margin-top:8px}#key span{display:flex;align-items:center;gap:8px}#key i{width:14px;height:14px;border-radius:50%;border:1px solid #fff8}
+@media(max-width:680px){#eqn,#rt{grid-template-columns:minmax(0,1fr)}#scene{height:340px;max-width:none;margin:24px 0 0}#scene text{font-size:14px}#scene .tk{font-size:12px}.sp{grid-template-columns:56px minmax(0,1fr) 44px}#eq2{font-size:19px}#c .big{font-size:14px}}
+</style></head><body>
+<header><svg class="wv b" viewBox="0 0 2400 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30Q75 0 150 30Q225 60 300 30Q375 0 450 30Q525 60 600 30Q675 0 750 30Q825 60 900 30Q975 0 1050 30Q1125 60 1200 30Q1275 0 1350 30Q1425 60 1500 30Q1575 0 1650 30Q1725 60 1800 30Q1875 0 1950 30Q2025 60 2100 30Q2175 0 2250 30Q2325 60 2400 30V60H0Z"/></svg><svg class="wv" viewBox="0 0 2400 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30Q75 0 150 30Q225 60 300 30Q375 0 450 30Q525 60 600 30Q675 0 750 30Q825 60 900 30Q975 0 1050 30Q1125 60 1200 30Q1275 0 1350 30Q1425 60 1500 30Q1575 0 1650 30Q1725 60 1800 30Q1875 0 1950 30Q2025 60 2100 30Q2175 0 2250 30Q2325 60 2400 30V60H0Z"/></svg><nav aria-label="Calculators"><a href="index.html">Density</a><a href="vapor-pressure.html">Vapor pressure</a><a href="heat-capacity.html">Liquid heat capacity</a><a href="vapor-heat-capacity.html">Vapor heat capacity</a><a href="heat-of-vaporization.html">Heat of vaporization</a><a href="heat-of-formation.html" aria-current="page">Heat of formation</a><a href="viscosity.html">Liquid viscosity</a><a href="vapor-viscosity.html">Vapor viscosity</a><a href="thermal-conductivity.html">Liquid thermal conductivity</a><a href="vapor-thermal-conductivity.html">Vapor thermal conductivity</a><a href="surface-tension.html">Surface tension</a><a href="critical-properties.html">Critical properties</a><a href="component-properties/">All properties</a></nav><h1>Heat of formation calculator</h1><p>Values from Perry’s Chemical Engineers’ Handbook, “Enthalpies and Gibbs Energies of Formation, Entropies, and Net Enthalpies of Combustion”</p></header>
+<main>
+<section id="calc"><div id="card"><label for="q">Substance</label><div class="pk"><input id="q" type="text" role="combobox" aria-expanded="false" aria-controls="list" aria-autocomplete="list" placeholder="Name, formula or CAS number" autocomplete="off" spellcheck="false"><div id="list" class="ls" role="listbox" aria-label="Substances" hidden></div></div><div class="chips" id="chips" aria-label="Common substances"></div></div></section>
+<section style="padding-top:0"><h2 id="name"></h2><p class="mute" id="meta"></p>
+<div id="out"><div><p id="tl">Heat of formation at 298.15 K, as an ideal gas</p><div id="main"></div></div><dl id="alt"></dl></div><p class="mute" id="oth"></p><p id="say"></p><p id="msg" role="status"></p><div id="live" class="sr" aria-live="polite"></div><button id="copy" type="button">Copy results</button></section>
+<section id="rank"><h2>Where it sits</h2><p style="max-width:62ch;margin:12px 0 0">Each dot is one substance. Tap a dot to switch to it.</p><svg id="c" role="img" aria-label="Heat of formation of every substance in the list"></svg><p class="mute" id="hv"></p></section>
+<section id="lab"><h2>Take a reaction apart</h2><p>Any reaction can be split in two: pull the starting molecules apart into elements, then build the products from them. Heats of formation give the energy of both steps.</p>
+<div class="chips" id="ex" aria-label="Example reactions"></div>
+<div id="eqn"><div><h3>You start with</h3><div id="R"></div><button type="button" class="add" data-s="R">Add a substance</button></div><div><h3>You make</h3><div id="P"></div><button type="button" class="add" data-s="P">Add a substance</button></div></div>
+<div id="rt"><div><label for="t">Reaction temperature</label><div class="temp"><input id="t" inputmode="text" autocomplete="off"><select id="u" aria-label="Temperature unit"><option value="K">K</option><option value="C">°C</option><option value="F">°F</option></select></div></div><div><label for="r">Slide to change it</label><input id="r" type="range" min="0" max="1000"><div class="ends"><span id="lo"></span><span id="hi"></span></div></div></div>
+<p id="eq2"></p><p id="q1" aria-live="polite"></p><p id="q2"></p><button id="bal" type="button" hidden>Balance it for me</button><dl id="ra"></dl>
+<svg id="scene" role="img" aria-label="Energy levels of the reactants, the elements and the products"></svg><div id="key"></div><button id="play" type="button">Run the reaction</button><p id="q3"></p></section>
+<section id="deep"><h3>How it was calculated</h3><div id="work"></div></section>
+<section><details><summary>Use your own values</summary>
+<p class="mute">For a substance not in the list, or values from another edition. It can then be used in reactions at 298.15 K. The formula is needed to balance them. The fields start with the selected substance.</p>
+<form id="f"><div class="grid" id="fg"></div><p id="ferr" role="alert" style="color:var(--hot)"></p><button>Use these</button></form></details></section>
+</main>
+<footer><p>The heat of formation is the energy taken in or given off when one mole of a substance is made from its elements. Elements in their usual form at 298.15 K and 1 bar count as zero: hydrogen, oxygen, nitrogen, fluorine and chlorine as gases, bromine as a liquid, and carbon as graphite.</p><p>Values follow the 8th edition, where this is Table 2-179; other editions may number it differently and may differ slightly. Compare them with your copy before using a result for design.</p><p>Heats of combustion are net, with water leaving as vapor, and are for the substance in its usual state at 298.15 K. Everything else is for ideal gases, including the reaction results, so liquids and solids will differ by their heat of vaporization or sublimation. Above 298.15 K, reactions use Perry’s ideal gas heat capacities (Tables 2-155 and 2-156).</p><p>The equilibrium constant uses a standard pressure of 1 bar. It shows where a reaction would settle, not how fast it goes. Atom colors and positions are only an illustration.</p><button id="still" type="button" aria-pressed="false">Pause animations</button></footer>
+<script>{
+const D=[
+["75-07-0","Acetaldehyde","C2H4O",-166.4,-133.3,264.2,-1104.5,44.053,[44510.0,106870.0,1614.1,61350.0,737.8,200.0,1500.0],[29705.0,127.43,-0.21793,0.0,0.0,50.0,200.0],50.0,1500.0,[],4,0],
+["60-35-5","Acetamide","C2H5NO",-238.3,-159.6,272.2,-1074.1,59.067,[34200.0,129400.0,1075.0,64000.0,502.0,100.0,1500.0],0,100.0,1500.0,[],4,2],
+["64-19-7","Acetic acid","C2H4O2",-461.1,-403.0,282.5,-786.6,60.052,[40200.0,136750.0,1262.0,70030.0,569.7,50.0,1500.0],0,50.0,1500.0,[["H",-433.0,"NIST"]],4,1],
+["108-24-7","Acetic anhydride","C4H6O3",-572.5,-473.4,389.9,-1675.0,102.089,[71300.0,222200.0,1620.3,167600.0,746.5,200.0,1500.0],0,200.0,1500.0,[],3,1],
+["67-64-1","Acetone","C3H6O",-215.7,-151.3,295.4,-1659.0,58.079,[57040.0,163200.0,1607.0,96800.0,731.5,200.0,1500.0],0,200.0,1500.0,[],3,1],
+["75-05-8","Acetonitrile","C2H3N",74.04,91.868,243.29,-1190.43,41.052,[41914.0,88760.0,1581.8,50320.0,699.8,100.0,1500.0],0,100.0,1500.0,[],5,1],
+["74-86-2","Acetylene","C2H2",228.2,210.68,200.81,-1257.0,26.037,[31990.0,54240.0,1594.0,43250.0,607.1,200.0,1500.0],[30800.0,-53.08,0.384,0.0,0.0,50.0,200.0],50.0,1500.0,[],3,0],
+["107-02-8","Acrolein","C3H4O",-81.8,-56.8,297.0,-1546.8,56.063,[48449.0,125460.0,1397.9,87243.0,633.26,200.0,1500.0],[30702.0,80.95,0.191,0.0,0.0,50.0,200.0],50.0,1500.0,[],4,1],
+["79-10-7","Acrylic acid","C3H4O2",-355.91,-306.0,315.0,-1327.17,72.063,[60590.0,137030.0,1647.5,104460.0,751.49,250.0,1500.0],0,250.0,1500.0,[["H",-330.6,"NIST"]],5,0],
+["107-13-1","Acrylonitrile","C3H3N",183.7,193.7,275.3,-1690.0,53.063,[46780.0,103660.0,1399.8,65360.0,629.35,200.0,1500.0],0,200.0,1500.0,[],2,1],
+["132259-10-0","Air","",0.0,0.0,199.0,0.0,28.96,[28958.0,9390.0,3012.0,7580.0,1484.0,50.0,1500.0],0,50.0,1500.0,[],0,0],
+["7664-41-7","Ammonia","H3N",-45.898,-16.4,192.66,-316.83,17.031,[33427.0,48980.0,2036.0,22560.0,882.0,100.0,1500.0],0,100.0,1500.0,[],5,0],
+["100-66-3","Anisole","C7H8O",-67.9,22.7,361.0,-3607.2,108.138,[76370.0,293770.0,1605.1,217000.0,751.2,300.0,1200.0],0,300.0,1200.0,[],4,1],
+["7440-37-1","Argon","Ar",0.0,0.0,154.737,0.0,39.948,0,[20786.0,0.0,0.0,0.0,0.0,100.0,1500.0],100.0,1500.0,[],0,0],
+["55-21-0","Benzamide","C7H7NO",-100.9,-2.11,364.1,-3398.77,121.137,[195810.0,170190.0,1325.7,-3741700.0,41.232,298.15,1500.0],0,298.15,1500.0,[],5,2],
+["71-43-2","Benzene","C6H6",82.88,129.6,269.3,-3136.0,78.112,[44767.0,230850.0,1479.2,168360.0,677.66,200.0,1500.0],[35978.0,-101.69,0.939,0.0,0.0,50.0,200.0],50.0,1500.0,[],3,1],
+["108-98-5","Benzenethiol","C6H6S",111.5,147.6,336.9,-3447.4,110.177,[68950.0,232750.0,1512.0,175160.0,697.9,200.0,1500.0],0,200.0,1500.0,[],4,1],
+["65-85-0","Benzoic acid","C7H6O2",-294.1,-214.2,369.0,-3095.1,122.121,[77594.0,264550.0,1792.5,223820.0,835.9,200.0,1500.0],0,200.0,1500.0,[],4,2],
+["100-47-0","Benzonitrile","C7H5N",215.7,257.8,321.0,-3523.8,103.121,[71860.0,227000.0,1466.9,169300.0,680.77,200.0,1500.0],0,200.0,1500.0,[],4,1],
+["119-61-9","Benzophenone","C13H10O",56.8,173.0,440.0,-6287.6,182.218,[100990.0,448980.0,1311.0,283950.0,627.4,300.0,1500.0],0,300.0,1500.0,[],4,2],
+["100-51-6","Benzyl alcohol","C7H8O",-90.25,-2.54,371.3,-3560.0,108.138,[84115.0,314280.0,1953.9,257430.0,850.06,298.15,1500.0],0,298.15,1500.0,[],2,1],
+["539-30-0","Benzyl ethyl ether","C9H12O",-115.0,33.7,439.0,-4830.0,136.191,[95210.0,288680.0,702.07,163850.0,2002.6,300.0,1500.0],0,300.0,1500.0,[],2,1],
+["100-53-8","Benzyl mercaptan","C7H8S",93.3,163.0,360.7,-4060.0,124.203,[99192.0,296330.0,1558.3,221160.0,719.16,300.0,1200.0],0,300.0,1200.0,[],2,1],
+["92-52-4","Biphenyl","C12H10",178.49,276.3,393.67,-6248.0,154.208,[107590.0,421050.0,1904.1,417850.0,828.81,200.0,1500.0],0,200.0,1500.0,[["C",200.0]],3,0],
+["7726-95-6","Bromine","Br2",30.91,3.14,245.35,null,159.808,[30113.0,8009.0,751.4,10780.0,314.6,100.0,1500.0],0,100.0,1500.0,[],0,0],
+["108-86-1","Bromobenzene","C6H5Br",105.018,138.532,324.386,-3019.17,157.008,[72100.0,206400.0,1650.4,168700.0,765.3,200.0,1500.0],0,200.0,1500.0,[],5,1],
+["74-96-4","Bromoethane","C2H5Br",-63.6,-25.82,287.3,-1285.0,108.965,[47191.0,127870.0,1595.7,85166.0,703.87,200.0,1500.0],[27112.0,117.99,0.0,0.0,0.0,100.0,200.0],100.0,1500.0,[],3,1],
+["74-83-9","Bromomethane","CH3Br",-37.7,-28.19,245.8,-705.42,94.939,[33770.0,71500.0,1578.0,41750.0,691.4,100.0,1500.0],0,100.0,1500.0,[],5,0],
+["590-19-2","1,2-Butadiene","C4H6",162.3,198.6,293.0,-2461.7,54.09,[57500.0,164760.0,1527.0,99000.0,677.3,200.0,1500.0],[27400.0,177.6,0.0,0.0,0.0,50.0,200.0],50.0,1500.0,[],4,0],
+["106-99-0","1,3-Butadiene","C4H6",109.24,149.72,278.89,-2409.0,54.09,[50950.0,170500.0,1532.4,133700.0,685.6,200.0,1500.0],0,200.0,1500.0,[],3,0],
+["106-97-8","Butane","C4H10",-125.79,-16.7,309.91,-2657.32,58.122,[71340.0,243000.0,1630.0,150330.0,730.42,200.0,1500.0],[17330.0,458.16,-0.816,0.0,0.0,50.0,200.0],50.0,1500.0,[],5,0],
+["584-03-2","1,2-Butanediol","C4H10O2",-445.8,-304.4,406.5,-2267.8,90.121,[104780.0,254900.0,1877.6,187500.0,833.0,298.15,1500.1],0,298.15,1500.1,[],4,1],
+["107-88-0","1,3-Butanediol","C4H10O2",-433.2,-291.8,406.5,-2282.4,90.121,[106600.0,257500.0,1967.0,195100.0,860.5,298.15,1500.15],0,298.15,1500.15,[],4,1],
+["71-36-3","1-Butanol","C4H10O",-275.1,-150.7,361.8,-2454.0,74.122,[74540.0,259070.0,1607.3,173200.0,712.4,200.0,1500.0],[25300.0,371.2,-0.461,0.0,0.0,50.0,200.0],50.0,1500.0,[],3,1],
+["78-92-2","2-Butanol","C4H10O",-292.9,-167.0,356.6,-2446.0,74.122,[90878.0,255080.0,1893.0,185200.0,832.13,298.15,1500.0],0,298.15,1500.0,[],3,0],
+["106-98-9","1-Butene","C4H8",-0.5,70.41,307.4,-2540.8,56.106,[64257.0,206180.0,1676.8,133240.0,757.06,250.0,1500.0],0,250.0,1500.0,[],4,0],
+["590-18-1","cis-2-Butene","C4H8",-7.4,65.36,301.2,-2533.9,56.106,[57650.0,211500.0,1629.9,128720.0,739.1,200.0,1500.0],[39760.0,108.8,0.0,0.0,0.0,50.0,200.0],50.0,1500.0,[],4,0],
+["624-64-6","trans-2-Butene","C4H8",-11.0,63.2,296.5,-2530.0,56.106,[65920.0,207000.0,1673.3,125100.0,742.2,200.0,1500.0],[20908.0,324.73,-0.411,0.0,0.0,50.0,200.0],50.0,1500.0,[],2,0],
+["123-86-4","Butyl acetate","C6H12O2",-485.6,-312.6,442.5,-3280.0,116.158,[116840.0,376900.0,1956.0,281800.0,811.2,300.0,1200.0],0,300.0,1200.0,[],2,1],
+["104-51-8","Butylbenzene","C10H14",-13.14,145.4,439.49,-5564.4,134.218,[113800.0,445400.0,1550.7,304970.0,708.86,200.0,1500.0],0,200.0,1500.0,[],4,1],
+["109-79-5","Butyl mercaptan","C4H10S",-87.8,11.39,375.2,-2955.4,90.187,[92478.0,277950.0,1683.7,159740.0,758.68,200.0,1500.0],0,200.0,1500.0,[],4,1],
+["513-53-1","sec-Butyl mercaptan","C4H10S",-96.6,5.12,366.7,-2949.0,90.187,[92367.0,251660.0,1610.9,156410.0,739.2,200.0,1500.0],0,200.0,1500.0,[],3,1],
+["107-00-6","1-Butyne","C4H6",165.2,202.25,290.39,-2464.7,54.09,[55870.0,166940.0,1532.8,107000.0,656.0,200.0,1500.0],[25300.0,183.2,0.0,0.0,0.0,50.0,200.0],50.0,1500.0,[],4,0],
+["123-72-8","Butyraldehyde","C4H8O",-207.0,-116.3,343.65,-2303.5,72.106,[89657.0,237310.0,1975.4,158660.0,904.13,200.0,1500.0],0,200.0,1500.0,[],4,1],
+["107-92-6","Butyric acid","C4H8O2",-475.8,-360.0,360.1,-2008.0,88.105,[148800.0,135220.0,1146.0,-67800000.0,6.98,298.15,1500.0],0,298.15,1500.0,[],3,1],
+["109-74-0","Butyronitrile","C4H7N",34.0578,108.658,325.432,-2414.8,69.105,[69060.0,199960.0,1549.4,131460.0,675.0,200.0,1500.0],0,200.0,1500.0,[],4,1],
+["124-38-9","Carbon dioxide","CO2",-393.51,-394.37,213.677,null,44.01,[29370.0,34540.0,1428.0,26400.0,588.0,50.0,5000.0],0,50.0,5000.0,[],0,0],
+["75-15-0","Carbon disulfide","CS2",116.9,66.8,237.9,-1076.9,76.141,[30100.0,33380.0,896.0,28930.0,374.7,100.0,1500.0],0,100.0,1500.0,[],4,1],
+["630-08-0","Carbon monoxide","CO",-110.53,-137.15,197.556,-283.0,28.01,[29108.0,8773.0,3085.1,8455.3,1538.2,60.0,1500.0],0,60.0,1500.0,[],3,0],
+["56-23-5","Carbon tetrachloride","CCl4",-95.81,-53.54,309.91,-265.3,153.823,[37582.0,70540.0,512.1,48500.0,236.1,100.0,1500.0],0,100.0,1500.0,[],4,1],
+["75-73-0","Carbon tetrafluoride","CF4",-922.1,-877.6,262.0,528.6,88.004,[92004.0,16446.0,1076.4,-508380000.0,2.3486,298.0,1500.0],0,298.0,1500.0,[["H",-930.0,"NIST"]],4,0],
+["7782-50-5","Chlorine","Cl2",0.0,0.0,222.972,null,70.906,[29142.0,9176.0,949.0,10030.0,425.0,50.0,1500.0],0,50.0,1500.0,[],0,0],
+["108-90-7","Chlorobenzene","C6H5Cl",51.09,98.29,314.03,-2976.0,112.557,[80110.0,231000.0,2157.0,204600.0,897.6,200.0,1500.0],0,200.0,1500.0,[],3,1],
+["75-00-3","Chloroethane","C2H5Cl",-112.26,-60.499,275.78,-1284.9,64.514,[45680.0,129670.0,1599.2,85900.0,708.8,100.0,1500.0],0,100.0,1500.0,[],4,0],
+["67-66-3","Chloroform","CHCl3",-102.9,-70.1,295.6,-380.0,119.378,[39420.0,65730.0,928.0,49300.0,399.6,100.0,1500.0],0,100.0,1500.0,[],2,1],
+["74-87-3","Chloromethane","CH3Cl",-81.96,-58.44,234.18,-675.38,50.488,[34090.0,72460.0,1723.0,44800.0,780.5,150.0,1500.0],0,150.0,1500.0,[],5,0],
+["540-54-5","1-Chloropropane","C3H7Cl",-133.18,-52.61,315.47,-1867.0,78.541,[62100.0,184300.0,1629.0,123370.0,724.0,200.0,1500.0],0,200.0,1500.0,[],3,1],
+["75-29-6","2-Chloropropane","C3H7Cl",-144.77,-61.36,305.94,-1863.0,78.541,[61809.0,180230.0,1543.8,118930.0,685.93,200.0,1500.0],0,200.0,1500.0,[],3,1],
+["108-39-4","m-Cresol","C7H8O",-132.3,-40.19,356.04,-3527.83,108.138,[75150.0,209000.0,666.6,121200.0,2214.0,200.0,1500.0],[29002.0,158.79,0.635,0.0,0.0,50.0,200.0],50.0,1500.0,[],5,1],
+["95-48-7","o-Cresol","C7H8O",-128.57,-35.43,352.59,-3528.0,108.138,[79880.0,285300.0,1476.5,204200.0,664.7,200.0,1500.0],[16192.0,469.81,-0.479,0.0,0.0,50.0,200.0],50.0,1500.0,[],3,2],
+["106-44-5","p-Cresol","C7H8O",-125.35,-31.66,350.75,-3522.56,108.138,[73840.0,290800.0,1455.9,209100.0,650.42,200.0,1500.0],[29090.0,166.0,0.616,0.0,0.0,50.0,200.0],50.0,1500.0,[],5,2],
+["98-82-8","Cumene","C9H12",4.0,137.9,386.0,-4951.0,120.192,[108100.0,379320.0,1750.5,300270.0,794.8,200.0,1500.0],0,200.0,1500.0,[],3,1],
+["460-19-5","Cyanogen","C2N2",309.072,297.598,241.463,-1096.1,52.035,[35450.0,50150.0,1057.0,45200.0,396.0,100.0,1500.0],0,100.0,1500.0,[],4,0],
+["287-23-0","Cyclobutane","C4H8",28.5,112.2,264.396,-2567.8,56.106,[44004.0,230740.0,1628.3,155710.0,744.9,200.0,1500.0],[31863.0,37.226,0.23616,0.0,0.0,50.0,200.0],50.0,1500.0,[],4,0],
+["110-82-7","Cyclohexane","C6H12",-123.3,31.91,297.276,-3656.0,84.159,[43200.0,373500.0,1192.0,163500.0,530.1,100.0,1500.0],0,100.0,1500.0,[],3,1],
+["108-93-0","Cyclohexanol","C6H12O",-286.2,-109.5,327.7,-3463.9,100.159,[90430.0,257710.0,788.2,130680.0,1952.2,200.0,1500.0],0,200.0,1500.0,[],4,1],
+["108-94-1","Cyclohexanone","C6H10O",-226.1,-90.28,334.26,-3299.0,98.143,[67384.0,325980.0,1395.5,202090.0,677.33,200.0,1500.0],[32182.0,116.87,0.547,0.0,0.0,50.0,200.0],50.0,1500.0,[],3,1],
+["110-83-8","Cyclohexene","C6H10",-4.6,107.7,310.518,-3532.0,82.144,[58171.0,317170.0,1543.5,212730.0,701.62,150.0,1500.0],0,150.0,1500.0,[],3,1],
+["287-92-3","Cyclopentane","C5H10",-77.03,38.85,292.9,-3070.9,70.133,[41600.0,301400.0,1461.7,180950.0,668.8,100.0,1500.0],0,100.0,1500.0,[],4,1],
+["142-29-0","Cyclopentene","C5H8",32.3,110.5,291.267,-2939.3,68.117,[48074.0,251590.0,1580.3,174540.0,718.37,150.0,1500.0],0,150.0,1500.0,[],4,1],
+["75-19-4","Cyclopropane","C3H6",53.3,104.4,237.378,-1959.3,42.08,[33800.0,168940.0,1613.5,117680.0,722.8,100.0,1500.0],0,100.0,1500.0,[],4,0],
+["1569-69-3","Cyclohexyl mercaptan","C6H12S",-96.02,48.86,364.6,-3968.0,116.224,[54305.0,399620.0,1357.5,256230.0,618.54,300.0,1200.0],0,300.0,1200.0,[],3,1],
+["112-31-2","Decanal","C10H20O",-331.7,-67.39,579.12,-5959.0,156.265,[196410.0,514120.0,1898.9,412780.0,862.51,200.0,1500.0],0,200.0,1500.0,[],3,1],
+["124-18-5","Decane","C10H22",-249.46,33.18,545.7,-6294.22,142.282,[167200.0,535300.0,1614.1,378200.0,742.0,200.0,1500.0],0,200.0,1500.0,[],5,1],
+["334-48-5","Decanoic acid","C10H20O2",-594.3,-305.0,599.0,-5720.0,172.265,[24457.0,654600.0,1089.9,486420.0,424.0,298.15,1500.0],0,298.15,1500.0,[["C",50.0]],2,0],
+["112-30-1","1-Decanol","C10H22O",-398.5,-100.2,597.1,-6116.0,158.281,[169840.0,539200.0,1568.0,393800.0,720.5,200.0,1500.0],0,200.0,1500.0,[],3,1],
+["872-05-9","1-Decene","C10H20",-122.1,122.7,543.3,-6180.9,140.266,[171010.0,520890.0,1726.5,359350.0,782.92,298.15,1500.0],0,298.15,1500.0,[],4,1],
+["143-10-2","Decyl mercaptan","C10H22S",-210.9,61.65,611.6,-6616.1,174.347,[193100.0,548150.0,1608.5,374000.0,754.75,200.0,1500.0],0,200.0,1500.0,[],4,1],
+["764-93-2","1-Decyne","C10H18",41.0,251.6,526.3,-6103.7,138.25,[150450.0,437940.0,1329.1,255570.0,632.01,298.0,1500.0],0,298.0,1500.0,[],4,1],
+["7782-39-0","Deuterium","D2",0.0,0.0,144.86,-246.25,4.028,[30290.0,9750.0,2515.0,-2750.0,368.0,100.0,1500.0],0,100.0,1500.0,[],5,0],
+["557-91-5","1,1-Dibromoethane","C2H4Br2",-40.8,-11.81,327.6,-1160.0,187.861,[59270.0,115800.0,1493.1,84280.0,655.5,200.0,1500.0],[20560.0,285.2,-0.332,0.0,0.0,100.0,200.0],100.0,1500.0,[],2,1],
+["106-93-4","1,2-Dibromoethane","C2H4Br2",-38.9,-10.54,329.7,-1176.9,187.861,[74906.0,127250.0,1981.0,94370.0,845.2,200.0,1500.0],0,200.0,1500.0,[],4,1],
+["74-95-3","Dibromomethane","CH2Br2",null,null,292.964,null,173.835,[39100.0,64800.0,1194.0,42000.0,501.0,100.0,1500.0],0,100.0,1500.0,[],0,0],
+["142-96-1","Dibutyl ether","C8H18O",-333.4,-88.27,501.4,-4946.91,130.228,[161220.0,447770.0,1683.1,291800.0,781.6,200.0,1500.0],0,200.0,1500.0,[],5,1],
+["541-73-1","m-Dichlorobenzene","C6H4Cl2",25.7,77.9,343.53,-2825.0,147.002,[70000.0,207460.0,1366.4,159830.0,620.16,200.0,1500.0],0,200.0,1500.0,[],3,1],
+["95-50-1","o-Dichlorobenzene","C6H4Cl2",30.2,82.9,341.85,-2826.0,147.002,[69480.0,208040.0,1363.2,159400.0,619.2,200.0,1500.0],0,200.0,1500.0,[],3,1],
+["106-46-7","p-Dichlorobenzene","C6H4Cl2",22.5,76.7,336.74,-2802.0,147.002,[69780.0,207800.0,1363.5,159650.0,619.37,200.0,1500.0],0,200.0,1500.0,[],3,2],
+["75-34-3","1,1-Dichloroethane","C2H4Cl2",-129.41,-72.59,305.01,-1110.4,98.959,[55210.0,120500.0,1502.0,87190.0,653.5,200.0,1500.0],[19560.0,249.01,-0.22187,0.0,0.0,100.0,200.0],100.0,1500.0,[],4,1],
+["107-06-2","1,2-Dichloroethane","C2H4Cl2",-129.79,-73.945,308.28,-1105.0,98.959,[65271.0,112540.0,1737.6,87800.0,795.45,200.0,1500.0],0,200.0,1500.0,[],3,1],
+["75-09-2","Dichloromethane","CH2Cl2",-95.52,-68.96,270.18,-513.88,84.933,[36280.0,68040.0,1256.0,42750.0,548.0,100.0,1500.0],0,100.0,1500.0,[],5,1],
+["78-99-9","1,1-Dichloropropane","C3H6Cl2",-150.8,-65.2,344.8,-1720.0,112.986,[71450.0,173440.0,1524.0,122300.0,674.2,150.0,1500.0],0,150.0,1500.0,[],2,1],
+["78-87-5","1,2-Dichloropropane","C3H6Cl2",-162.8,-80.18,354.8,-1707.0,112.986,[78658.0,174290.0,1715.7,126270.0,765.1,200.0,1500.0],0,200.0,1500.0,[],3,1],
+["111-42-2","Diethanol amine","C4H11NO2",-408.47,-225.74,429.0,-2410.5,105.136,[120800.0,306600.0,2089.0,234300.0,891.0,298.15,1500.1],0,298.15,1500.1,[["H",-397.1,"CRC"]],4,2],
+["109-89-7","Diethyl amine","C4H11N",-71.42,73.08,352.2,-2800.3,73.137,[91020.0,267400.0,1719.0,179260.0,794.94,200.0,1500.0],0,200.0,1500.0,[],4,1],
+["60-29-7","Diethyl ether","C4H10O",-252.1,-122.1,342.3,-2503.5,74.122,[86210.0,255100.0,1541.3,143700.0,688.9,200.0,1500.0],[26040.0,388.0,-0.268,0.0,0.0,50.0,200.0],50.0,1500.0,[],4,1],
+["352-93-2","Diethyl sulfide","C4H10S",-83.56,17.74,368.1,-2960.7,90.187,[91273.0,241000.0,1668.6,165200.0,771.08,200.0,1500.0],0,200.0,1500.0,[],4,1],
+["75-37-6","1,1-Difluoroethane","C2H4F2",-497.0,-439.485,282.4,-773.662,66.05,[49653.0,125460.0,1539.4,87561.0,694.17,200.0,1500.0],[29736.0,72.364,0.228,0.0,0.0,50.0,200.0],50.0,1500.0,[],6,0],
+["624-72-6","1,2-Difluoroethane","C2H4F2",-447.7,-391.9,288.194,-823.0,66.05,[51889.0,124310.0,1504.8,76269.0,697.51,200.0,1500.0],[27581.0,169.88,-0.1581,0.0,0.0,50.0,200.0],50.0,1500.0,[],3,0],
+["75-10-5","Difluoromethane","CH2F2",-452.3,-424.747,246.58,-183.031,52.023,[35489.0,71002.0,1593.6,46220.0,762.0,200.0,1500.0],[33851.0,-20.966,0.17584,0.0,0.0,50.0,200.0],50.0,1500.0,[],6,0],
+["108-18-9","Di-isopropyl amine","C6H15N",-143.8,64.2,412.0,-3990.0,101.19,[113840.0,257470.0,738.4,162000.0,2143.0,300.0,1500.0],0,300.0,1500.0,[],2,1],
+["108-20-3","Di-isopropyl ether","C6H14O",-319.2,-124.8,398.9,-3702.61,102.175,[109300.0,368300.0,1605.7,234200.0,699.0,298.15,1500.0],0,298.15,1500.0,[],5,1],
+["565-80-0","Di-isopropyl ketone","C7H14O",-311.4,-123.7,427.0,-4095.0,114.185,[108690.0,405400.0,1780.2,297860.0,791.6,300.0,1500.0],0,300.0,1500.0,[],3,1],
+["534-15-6","1,1-Dimethoxyethane","C4H10O2",-389.7,-238.0,372.6,-2394.0,90.121,[115560.0,183050.0,959.19,99605.0,2826.3,298.15,1500.0],0,298.15,1500.0,[["C",33.0]],3,0],
+["7778-85-0","1,2-Dimethoxypropane","C5H12O2",-384.2,-201.1,403.8,-2996.0,104.148,[101130.0,323930.0,1561.1,215010.0,689.3,298.15,1500.0],0,298.15,1500.0,[],3,1],
+["503-17-3","Dimethyl acetylene","C4H6",145.7,184.9,283.3,-2418.9,54.09,[65340.0,161790.0,1783.7,102420.0,821.4,200.0,1500.0],0,200.0,1500.0,[],4,1],
+["124-40-3","Dimethyl amine","C2H7N",-18.45,68.39,272.96,-1614.6,45.084,[55650.0,163840.0,1734.1,108990.0,793.04,200.0,1500.0],0,200.0,1500.0,[],4,0],
+["79-29-8","2,3-Dimethylbutane","C6H14",-176.8,-3.125,365.92,-3847.61,86.175,[77720.0,403200.0,1544.0,250800.0,649.95,200.0,1500.0],0,200.0,1500.0,[],5,1],
+["590-66-9","1,1-Dimethylcyclohexane","C8H16",-181.0,35.2293,365.012,-4863.9,112.213,[107760.0,467180.0,1654.0,333970.0,792.5,200.0,1500.0],0,200.0,1500.0,[],4,1],
+["2207-01-4","cis-1,2-Dimethylcyclohexane","C8H16",-172.172,41.2124,374.51,-4870.84,112.213,[110390.0,464450.0,1694.3,339490.0,798.35,200.0,1500.0],0,200.0,1500.0,[],5,1],
+["6876-23-9","trans-1,2-Dimethylcyclohexane","C8H16",-179.996,34.4761,370.912,-4864.36,112.213,[109910.0,464010.0,1667.9,337360.0,781.97,200.0,1500.0],0,200.0,1500.0,[],5,1],
+["624-92-0","Dimethyl disulfide","C2H6S2",-24.2,15.16,335.291,-2044.1,94.199,[78430.0,143640.0,1583.6,87100.0,730.65,200.0,1500.0],0,200.0,1500.0,[],4,1],
+["115-10-6","Dimethyl ether","C2H6O",-184.1,-112.8,266.7,-1328.4,46.068,[51480.0,144200.0,1603.4,77470.0,725.4,200.0,1500.0],[25940.0,178.46,-0.186,0.0,0.0,50.0,200.0],50.0,1500.0,[],4,0],
+["68-12-2","N,N-Dimethyl formamide","C3H7NO",-191.7,-88.4,326.0,-1788.71,73.094,[72200.0,178300.0,1532.0,131000.0,762.0,200.0,1500.0],0,200.0,1500.0,[],5,1],
+["565-59-3","2,3-Dimethylpentane","C7H16",-194.1,5.717,414.55,-4460.75,100.202,[85438.0,457720.0,1518.1,297400.0,641.01,200.0,1500.0],0,200.0,1500.0,[],5,1],
+["131-11-3","Dimethyl phthalate","C10H10O4",-605.0,-467.749,660.0,-4466.2,194.184,[139600.0,478000.0,2190.0,397050.0,900.6,300.0,1200.0],0,300.0,1200.0,[],4,1],
+["1111-74-6","Dimethylsilane","C2H8Si",-94.7,-19.25,299.53,-2569.0,60.17,[61453.0,174380.0,1341.8,101020.0,592.09,200.0,1500.0],0,200.0,1500.0,[],3,0],
+["75-18-3","Dimethyl sulfide","C2H6S",-37.24,7.302,285.85,-1744.3,62.134,[60370.0,137470.0,1641.0,79880.0,743.5,200.0,1500.0],0,200.0,1500.0,[],4,1],
+["67-68-5","Dimethyl sulfoxide","C2H6OS",-150.46,-81.441,306.27,-1605.4,78.133,[69490.0,152400.0,1651.4,106580.0,722.2,200.0,1500.0],0,200.0,1500.0,[],4,1],
+["120-61-6","Dimethyl terephthalate","C10H10O4",-644.0,-474.0,550.0,-4411.5,194.184,[117400.0,532000.0,2105.0,410000.0,818.0,298.15,1000.15],0,298.15,1000.15,[["H",-637.0,"Yaws"]],4,2],
+["123-91-1","1,4-Dioxane","C4H8O2",-315.8,-181.6,300.12,-2186.3,88.105,[56184.0,270340.0,1517.1,176580.0,700.76,200.0,1500.0],[28345.0,88.3,0.446,0.0,0.0,50.0,200.0],50.0,1500.0,[],4,1],
+["101-84-8","Diphenyl ether","C12H10O",52.0,175.0,413.0,-5893.9,170.207,[109850.0,434120.0,1622.2,364550.0,743.62,300.0,1200.0],0,300.0,1200.0,[],4,2],
+["142-84-7","Dipropyl amine","C6H15N",-116.0,86.8,429.0,-4018.9,101.19,[121140.0,261270.0,789.56,169030.0,2394.4,300.0,1500.0],0,300.0,1500.0,[],4,1],
+["112-40-3","Dodecane","C12H26",-290.72,49.81,624.15,-7513.68,170.335,[212950.0,663300.0,1715.5,451610.0,777.5,200.0,1500.0],0,200.0,1500.0,[],5,1],
+["112-95-8","Eicosane","C20H42",-456.46,115.7,937.87,-12390.8,282.547,[324810.0,1109000.0,1636.0,745000.0,726.27,200.0,1500.0],0,200.0,1500.0,[],4,2],
+["74-84-0","Ethane","C2H6",-83.82,-31.92,229.12,-1428.64,30.069,[40326.0,134220.0,1655.5,73223.0,752.87,200.0,1500.0],[31742.0,26.567,0.12927,0.0,0.0,50.0,200.0],50.0,1500.0,[],5,0],
+["64-17-5","Ethanol","C2H6O",-234.95,-167.85,280.64,-1235.0,46.068,[49200.0,145770.0,1662.8,93900.0,744.7,200.0,1500.0],[32585.0,87.4,0.05,0.0,0.0,50.0,200.0],50.0,1500.0,[],3,1],
+["141-78-6","Ethyl acetate","C4H8O2",-444.5,-328.0,359.7,-2061.0,88.105,[99810.0,209310.0,2022.6,180300.0,928.05,200.0,1500.0],0,200.0,1500.0,[],3,1],
+["75-04-7","Ethyl amine","C2H7N",-47.15,36.16,284.8,-1587.4,45.084,[59400.0,161800.0,1812.0,107800.0,820.0,200.0,1500.0],0,200.0,1500.0,[],4,0],
+["100-41-4","Ethylbenzene","C8H10",29.92,130.73,360.63,-4344.8,106.165,[78440.0,339900.0,1559.0,242600.0,702.0,200.0,1500.0],0,200.0,1500.0,[],4,1],
+["93-89-0","Ethyl benzoate","C9H10O2",-326.0,-190.5,455.0,-4410.0,150.174,[109440.0,417940.0,883.75,-160900.0,1183.1,300.0,1500.0],0,300.0,1500.0,[["H",-284.0,"Yaws"]],2,0],
+["88-09-5","2-Ethyl butanoic acid","C6H12O2",-537.8,-359.0,423.0,-3212.03,116.158,[104550.0,231480.0,710.0,147100.0,2061.6,300.0,1200.15],0,300.0,1200.15,[["H",-517.0,"Yaws"]],5,1],
+["105-54-4","Ethyl butyrate","C6H12O2",-485.5,-312.2,441.7,-3284.0,116.158,[111500.0,339100.0,1670.5,251800.0,733.6,298.0,1200.0],0,298.0,1200.0,[],3,1],
+["1678-91-7","Ethylcyclohexane","C8H16",-171.5,39.55,382.6,-4870.51,112.213,[110590.0,463060.0,1662.8,329900.0,781.1,200.0,1500.0],0,200.0,1500.0,[],5,1],
+["1640-89-7","Ethylcyclopentane","C7H14",-126.9,44.8,378.3,-4283.9,98.186,[82052.0,403420.0,1567.0,266970.0,715.52,200.0,1500.0],[34710.0,304.96,-0.084,0.0,0.0,50.0,200.0],50.0,1500.0,[],4,1],
+["74-85-1","Ethylene","C2H4",52.51,68.44,219.2,-1323.0,28.053,[33380.0,94790.0,1596.0,55100.0,740.8,60.0,1500.0],0,60.0,1500.0,[],3,0],
+["107-15-3","Ethylenediamine","C2H8N2",-17.3,103.0,321.833,-1691.0,60.098,[72860.0,184360.0,1688.0,119900.0,767.3,300.0,1500.0],0,300.0,1500.0,[],3,1],
+["107-21-1","Ethylene glycol","C2H6O2",-392.2,-301.8,304.891,-1052.7,62.068,[63012.0,145840.0,1673.0,97296.0,773.65,300.0,1500.0],0,300.0,1500.0,[],4,1],
+["151-56-4","Ethyleneimine","C2H5N",123.428,177.987,250.62,-1481.0,43.068,[34300.0,142700.0,1638.0,103700.0,744.7,150.0,1500.0],0,150.0,1500.0,[],3,1],
+["75-21-8","Ethylene oxide","C2H4O",-52.63,-13.23,242.99,-1218.0,44.053,[33460.0,121160.0,1608.4,82410.0,737.3,50.0,1500.0],0,50.0,1500.0,[],3,0],
+["109-94-4","Ethyl formate","C3H6O2",-388.3,-303.1,328.2,-1506.96,74.079,[53700.0,188600.0,1207.0,86400.0,496.0,100.0,1500.0],0,100.0,1500.0,[["C",21.0]],5,0],
+["149-57-5","2-Ethyl hexanoic acid","C8H16O2",-559.5,-325.0,510.0,-4448.0,144.211,[157770.0,440170.0,1749.4,323780.0,792.34,298.15,1500.0],0,298.15,1500.0,[],3,1],
+["5756-43-4","Ethylhexyl ether","C8H18O",-333.7,-90.42,507.6,-4943.0,130.228,[163400.0,451190.0,1753.2,310320.0,809.75,298.15,1200.0],0,298.15,1200.0,[],3,1],
+["625-54-7","Ethylisopropyl ether","C5H12O",-285.8,-126.4,380.0,-3103.0,88.148,[109530.0,300320.0,1798.8,213110.0,817.35,298.15,1200.0],0,298.15,1200.0,[],3,1],
+["565-69-5","Ethylisopropyl ketone","C6H12O",-286.1,-133.0,406.9,-3486.3,100.159,[124000.0,320000.0,1967.0,234600.0,896.0,298.15,1200.0],0,298.15,1200.0,[],4,1],
+["75-08-1","Ethyl mercaptan","C2H6S",-46.3,-4.814,296.1,-1736.6,62.134,[55760.0,136170.0,1522.1,80730.0,687.5,200.0,1500.0],[23014.0,271.36,-0.4427,0.0,0.0,50.0,200.0],50.0,1500.0,[],4,1],
+["105-37-3","Ethyl propionate","C5H10O2",-463.6,-319.3,402.5,-2674.0,102.132,[93700.0,282900.0,1648.0,215500.0,724.7,300.0,1200.0],0,300.0,1200.0,[],3,1],
+["628-32-0","Ethylpropyl ether","C5H12O",-272.2,-115.2,388.1,-3120.0,88.148,[113200.0,294000.0,1827.0,205500.0,852.0,298.15,1500.0],0,298.15,1500.0,[],2,1],
+["115-21-9","Ethyltrichlorosilane","C2H5Cl3Si",-595.4,-510.1,407.0,-1671.0,163.506,[85105.0,103780.0,597.37,94745.0,2122.7,167.0,1500.0],0,167.0,1500.0,[],3,1],
+["7782-41-4","Fluorine","F2",0.0,0.0,202.682,null,37.997,[29122.0,10132.0,1453.0,9410.1,662.91,50.0,1500.0],0,50.0,1500.0,[],0,0],
+["462-06-6","Fluorobenzene","C6H5F",-116.566,-69.036,302.629,-2814.51,96.102,[62653.0,216460.0,1564.0,172780.0,724.29,200.0,1500.0],0,200.0,1500.0,[],5,1],
+["353-36-6","Fluoroethane","C2H5F",-264.4,-212.3,264.4,-1127.0,48.06,[44373.0,131190.0,1642.2,85441.0,738.77,200.0,1500.0],[30358.0,62.839,0.1067,0.0,0.0,50.0,200.0],50.0,1500.0,[],3,0],
+["593-53-3","Fluoromethane","CH3F",-234.3,-210.4,222.734,-521.9,34.033,[33289.0,73989.0,1863.9,46079.0,891.16,50.0,1500.0],0,50.0,1500.0,[],4,0],
+["50-00-0","Formaldehyde","CH2O",-108.6,-102.6,218.66,-526.8,30.026,[33270.0,49542.0,1866.6,28075.0,934.9,50.0,1500.0],0,50.0,1500.0,[],4,0],
+["75-12-7","Formamide","CH3NO",-192.2,-147.1,248.57,-502.1,45.041,[38220.0,93000.0,1845.0,69000.0,850.0,150.0,1500.0],0,150.0,1500.0,[],4,1],
+["64-18-6","Formic acid","CH2O2",-405.5,-377.8,248.7,-211.5,46.025,[33810.0,75930.0,1192.5,31800.0,550.0,50.0,1500.0],0,50.0,1500.0,[["H",-378.7,"NIST"]],4,1],
+["110-00-9","Furan","C4H4O",-34.8,0.8225,267.14,-1995.9,68.074,[37270.0,166060.0,1511.2,131450.0,686.0,200.0,1500.0],[40860.0,-160.3,0.87,0.0,0.0,100.0,200.0],100.0,1500.0,[],4,1],
+["7440-59-7","Helium-4","He",0.0,0.0,126.044,0.0,4.003,0,[20786.0,0.0,0.0,0.0,0.0,100.0,1500.0],100.0,1500.0,[],0,0],
+["629-78-7","Heptadecane","C17H36",-394.45,90.83,820.23,-10561.8,240.468,[278780.0,952470.0,1693.5,666510.0,744.57,200.0,1500.0],0,200.0,1500.0,[],4,1],
+["111-71-7","Heptanal","C7H14O",-269.4,-91.91,461.38,-4136.0,114.185,[140400.0,259070.0,831.5,131200.0,2201.0,200.0,1500.0],0,200.0,1500.0,[["H",-264.0,"NIST"]],3,1],
+["142-82-5","Heptane","C7H16",-187.65,8.165,427.98,-4464.73,100.202,[120150.0,400100.0,1676.6,274000.0,756.4,200.0,1500.0],0,200.0,1500.0,[],5,1],
+["111-14-8","Heptanoic acid","C7H14O2",-536.2,-334.0,480.0,-3839.0,130.185,[131350.0,233170.0,675.67,182400.0,1846.0,300.0,1500.0],0,300.0,1500.0,[],3,1],
+["111-70-6","1-Heptanol","C7H16O",-336.8,-125.5,479.5,-4285.0,116.201,[122150.0,399100.0,1580.0,283500.0,717.7,200.0,1500.0],0,200.0,1500.0,[],3,1],
+["543-49-7","2-Heptanol","C7H16O",-355.4,-142.5,474.0,-4282.0,116.201,[145690.0,282520.0,816.95,176600.0,2537.2,298.15,1500.0],0,298.15,1500.0,[],3,1],
+["106-35-4","3-Heptanone","C7H14O",-301.0,-122.5,458.0,-4098.0,114.185,[127680.0,338100.0,1383.1,188800.0,650.3,200.0,1500.0],0,200.0,1500.0,[],3,1],
+["110-43-0","2-Heptanone","C7H14O",-300.453,-119.6,448.6,-4099.52,114.185,[125070.0,214800.0,691.2,161900.0,1759.3,150.0,1200.0],0,150.0,1200.0,[],5,1],
+["592-76-7","1-Heptene","C7H14",-62.89,94.82,425.2,-4349.9,98.186,[118510.0,363620.0,1735.9,250480.0,785.73,298.15,1500.0],0,298.15,1500.0,[],4,1],
+["1639-09-4","Heptyl mercaptan","C7H16S",-149.5,36.22,493.9,-4786.5,132.267,[144200.0,416030.0,1660.3,265720.0,759.39,200.0,1500.0],0,200.0,1500.0,[],4,1],
+["628-71-7","1-Heptyne","C7H12",103.0,227.0,408.5,-4271.7,96.17,[107120.0,302580.0,1527.3,209750.0,689.62,200.0,1500.0],0,200.0,1500.0,[],4,1],
+["544-76-3","Hexadecane","C16H34",-374.17,82.16,781.02,-9951.45,226.441,[262830.0,897330.0,1691.2,626400.0,744.41,200.0,1500.0],0,200.0,1500.0,[],5,1],
+["66-25-1","Hexanal","C6H12O",-248.6,-100.05,422.14,-3520.0,100.159,[123200.0,221460.0,840.0,121900.0,2205.0,200.0,1500.0],0,200.0,1500.0,[],2,1],
+["110-54-3","Hexane","C6H14",-166.94,-0.06634,388.74,-3855.1,86.175,[104400.0,352300.0,1694.6,236900.0,761.6,200.0,1500.0],0,200.0,1500.0,[],4,1],
+["142-62-1","Hexanoic acid","C6H12O2",-511.9,-338.0,441.0,-3230.0,116.158,[116220.0,207080.0,686.61,153550.0,1932.5,298.15,1500.0],0,298.15,1500.0,[],2,1],
+["111-27-3","1-Hexanol","C6H14O",-316.2,-133.9,440.2,-3675.0,102.175,[106250.0,352100.0,1583.5,246200.0,715.75,200.0,1500.0],0,200.0,1500.0,[],3,1],
+["626-93-7","2-Hexanol","C6H14O",-334.6,-150.6,434.9,-3670.0,102.175,[126150.0,359640.0,1844.5,259400.0,819.17,298.15,1500.0],0,298.15,1500.0,[],2,0],
+["591-78-6","2-Hexanone","C6H12O",-279.826,-130.081,417.856,-3490.0,100.159,[109400.0,180700.0,689.0,147400.0,1772.0,200.0,1200.0],0,200.0,1200.0,[],2,1],
+["589-38-8","3-Hexanone","C6H12O",-277.6,-126.0,409.2,-3492.0,100.159,[112370.0,293600.0,1401.0,160100.0,650.5,150.0,1500.0],0,150.0,1500.0,[],3,1],
+["592-41-6","1-Hexene","C6H12",-41.67,87.0,386.3,-3739.7,84.159,[104340.0,307490.0,1745.9,207280.0,793.53,298.0,1500.0],0,298.0,1500.0,[],4,1],
+["928-49-4","3-Hexyne","C6H10",106.0,199.0,376.0,-3640.0,82.144,[93760.0,301500.0,1905.7,198600.0,817.0,300.0,1500.0],0,300.0,1500.0,[],2,1],
+["111-31-9","Hexyl mercaptan","C6H14S",-129.2,27.59,454.6,-4176.2,118.24,[126620.0,372940.0,1657.4,230800.0,757.8,200.0,1500.0],0,200.0,1500.0,[],4,1],
+["693-02-7","1-Hexyne","C6H10",123.7,218.5,369.4,-3661.0,82.144,[91290.0,255770.0,1529.0,173700.0,683.0,200.0,1500.0],0,200.0,1500.0,[],3,1],
+["764-35-2","2-Hexyne","C6H10",105.0,199.0,372.0,-3640.0,82.144,[103600.0,300900.0,2116.0,210600.0,902.4,300.0,1500.0],0,300.0,1500.0,[],2,1],
+["302-01-2","Hydrazine","H4N2",95.353,159.17,238.61,-534.2,32.045,[38711.0,85760.0,1722.8,56635.0,733.53,200.0,1500.0],[32998.0,-5.2147,0.21379,0.0,0.0,50.0,200.0],50.0,1500.0,[],4,1],
+["1333-74-0","Hydrogen","H2",0.0,0.0,130.571,-241.82,2.016,[27617.0,9560.0,2466.0,3760.0,567.6,250.0,1500.0],[64979.0,-788.17,5.8287,-0.018459,2.164e-05,50.0,250.0],50.0,1500.0,[],5,0],
+["10035-10-6","Hydrogen bromide","BrH",-36.29,-53.34,198.591,-69.04,80.912,[29120.0,9530.0,2142.0,1570.0,1400.0,50.0,1500.0],0,50.0,1500.0,[],5,0],
+["7647-01-0","Hydrogen chloride","ClH",-92.31,-95.3,186.786,-28.6,36.461,[29157.0,9048.0,2093.8,-107.0,120.0,50.0,1500.0],0,50.0,1500.0,[],4,0],
+["74-90-8","Hydrogen cyanide","CHN",135.143,124.725,201.719,-623.29,27.025,[30125.0,31710.0,1610.2,21790.0,626.0,100.0,1500.0],0,100.0,1500.0,[],5,1],
+["7664-39-3","Hydrogen fluoride","FH",-273.3,-275.4,173.67,152.4,20.006,[29134.0,9325.2,2905.0,195.0,1330.0,50.0,1500.0],0,50.0,1500.0,[],4,0],
+["7783-06-4","Hydrogen sulfide","H2S",-20.63,-33.44,205.6,-518.0,34.081,[33288.0,26086.0,913.4,-17979.0,949.4,100.0,1500.0],0,100.0,1500.0,[],3,0],
+["79-31-2","Isobutyric acid","C4H8O2",-484.1,-362.1,341.2,-2000.4,88.105,[74694.0,243560.0,1715.0,184840.0,757.75,298.15,1200.0],0,298.15,1200.0,[],4,1],
+["75-31-0","Isopropyl amine","C3H9N",-83.8,31.92,312.4,-2156.6,59.11,[68545.0,218760.0,1583.1,138550.0,691.76,200.0,1500.0],[23590.0,310.42,-0.274,0.0,0.0,50.0,200.0],50.0,1500.0,[],4,1],
+["141-82-2","Malonic acid","C3H4O4",-766.8,-670.0,370.0,-773.2,104.061,[49522.0,187180.0,1295.8,148520.0,569.96,300.0,1200.0],0,300.0,1200.0,[],4,2],
+["79-41-4","Methacrylic acid","C4H6O2",-368.0,-288.0,350.0,-1930.0,86.089,[72510.0,208900.0,1851.6,164830.0,798.43,298.15,1200.1],0,298.15,1200.1,[["C",39.0]],2,0],
+["74-82-8","Methane","CH4",-74.52,-50.49,186.27,-802.62,16.042,[33298.0,79933.0,2086.9,41602.0,991.96,50.0,1500.0],0,50.0,1500.0,[],5,0],
+["67-56-1","Methanol","CH4O",-200.94,-162.32,239.88,-638.2,32.042,[39252.0,87900.0,1916.5,53654.0,896.7,200.0,1500.0],[30270.0,84.64,-0.188,0.0,0.0,50.0,200.0],50.0,1500.0,[],4,1],
+["79-16-3","N-Methyl acetamide","C3H7NO",-240.0,-135.0,320.0,-1710.0,73.094,[61160.0,202900.0,1768.3,133020.0,835.5,300.0,1500.0],0,300.0,1500.0,[["H",-248.0,"NIST"]],2,2],
+["79-20-9","Methyl acetate","C3H6O2",-411.9,-324.2,319.8,-1461.0,74.079,[55500.0,178200.0,1260.0,85300.0,562.0,298.0,1500.0],0,298.0,1500.0,[],3,1],
+["74-99-7","Methyl acetylene","C3H4",184.9,193.84,248.36,-1848.7,40.064,[44780.0,109170.0,1550.8,67500.0,658.2,200.0,1500.0],[30810.0,35.8,0.27,0.0,0.0,50.0,200.0],50.0,1500.0,[],4,0],
+["96-33-3","Methyl acrylate","C4H6O2",-333.0,-257.0,366.0,-1930.3,86.089,[12060.0,237660.0,1054.3,181860.0,418.8,298.15,1200.1],0,298.15,1200.1,[],4,1],
+["74-89-5","Methyl amine","CH5N",-22.97,32.07,243.3,-975.08,31.057,[41000.0,105780.0,1708.0,68360.0,735.0,150.0,1500.0],0,150.0,1500.0,[],5,0],
+["93-58-3","Methyl benzoate","C8H8O2",-287.9,-181.0,414.0,-3772.0,136.148,[93960.0,255900.0,825.0,136000.0,3000.0,300.0,1200.0],0,300.0,1200.0,[],3,1],
+["598-25-4","3-Methyl-1,2-butadiene","C5H8",129.08,197.5,321.51,-3032.0,68.117,[67100.0,222200.0,1421.0,119400.0,614.7,150.0,1500.0],0,150.0,1500.0,[],3,1],
+["78-78-4","2-Methylbutane","C5H12",-153.7,-14.05,343.74,-3239.54,72.149,[74600.0,326500.0,1545.0,192300.0,666.7,200.0,1500.0],0,200.0,1500.0,[],5,1],
+["116-53-0","2-Methylbutanoic acid","C5H10O2",-498.0,-349.9,390.0,-2622.0,102.132,[184580.0,174300.0,1220.0,-5611000.0,31.2,300.0,1500.0],0,300.0,1500.0,[],3,1],
+["123-51-3","3-Methyl-1-butanol","C5H12O",-303.0,-141.0,386.9,-3062.0,88.148,[92165.0,333710.0,1836.5,246450.0,757.99,298.15,1500.0],0,298.15,1500.0,[],3,1],
+["563-46-2","2-Methyl-1-butene","C5H10",-35.3,66.68,339.5,-3115.9,70.133,[87026.0,255560.0,1775.7,176360.0,807.82,200.0,1500.0],0,200.0,1500.0,[],4,1],
+["513-35-9","2-Methyl-2-butene","C5H10",-41.8,60.45,338.6,-3108.8,70.133,[81924.0,260380.0,1759.3,171950.0,800.93,200.0,1500.0],0,200.0,1500.0,[],4,1],
+["78-80-8","2-Methyl -1-butene-3-yne","C5H6",260.0,302.5,278.0,-2930.0,66.101,[79060.0,165600.0,1692.6,121670.0,788.4,298.15,1500.15],0,298.15,1500.15,[],2,1],
+["628-28-4","Methylbutyl ether","C5H12O",-258.1,-101.7,390.1,-3128.18,88.148,[82051.0,308690.0,1386.4,178860.0,613.87,300.0,1200.0],0,300.0,1200.0,[],5,1],
+["628-29-5","Methylbutyl sulfide","C5H12S",-102.0,26.91,411.8,-3572.3,104.214,[107850.0,273880.0,1588.5,190670.0,749.6,273.15,1200.0],0,273.15,1200.0,[],4,1],
+["598-23-2","3-Methyl-1-butyne","C5H8",138.0,207.2,318.9,-3046.0,68.117,[82740.0,213770.0,1755.0,151490.0,782.0,200.0,1500.0],0,200.0,1500.0,[],3,1],
+["623-42-7","Methyl butyrate","C5H10O2",-450.7,-305.3,398.8,-2686.0,102.132,[89400.0,291000.0,1570.0,207300.0,678.3,298.0,1200.0],0,298.0,1200.0,[],3,1],
+["993-00-0","Methylchlorosilane","CH5ClSi",-215.0,-166.1,298.277,-1693.0,80.589,[59895.0,116360.0,1565.0,81581.0,690.39,200.0,1500.0],0,200.0,1500.0,[],3,0],
+["108-87-2","Methylcyclohexane","C7H14",-154.8,27.33,343.3,-4257.14,98.186,[92270.0,411500.0,1650.4,290060.0,779.48,200.0,1500.0],0,200.0,1500.0,[],5,1],
+["590-67-0","1-Methylcyclohexanol","C7H14O",-332.0,-129.0,375.0,-4058.0,114.185,[79590.0,259600.0,621.3,228800.0,1698.6,300.0,1200.0],0,300.0,1200.0,[],3,2],
+["7443-70-1","cis-2-Methylcyclohexanol","C7H14O",-327.0,-126.8,385.3,-4057.4,114.185,[92279.0,267090.0,687.84,198470.0,1732.4,300.0,1200.0],0,300.0,1200.0,[["H",-300.7,"NIST"]],4,1],
+["7443-52-9","trans-2-Methylcyclohexanol","C7H14O",-352.6,-152.4,385.3,-4031.8,114.185,[92279.0,267090.0,687.84,198470.0,1732.4,300.0,1200.0],0,300.0,1200.0,[],4,1],
+["96-37-7","Methylcyclopentane","C6H12",-106.2,36.3,339.9,-3674.1,84.159,[66456.0,350700.0,1589.2,235260.0,727.13,200.0,1500.0],[35465.0,147.38,0.242,0.0,0.0,50.0,200.0],50.0,1500.0,[],4,1],
+["693-89-0","1-Methylcyclopentene","C6H10",-3.8,103.8,326.4,-3534.0,82.144,[69411.0,302090.0,1690.3,212090.0,781.56,200.0,1500.0],0,200.0,1500.0,[],3,1],
+["1120-62-3","3-Methylcyclopentene","C6H10",7.4,113.8,330.5,-3546.4,82.144,[64220.0,307110.0,1638.7,212980.0,750.25,200.0,1500.0],0,200.0,1500.0,[],4,1],
+["75-54-7","Methyldichlorosilane","CH4Cl2Si",-402.0,-348.3,328.7,-1357.0,115.034,[72830.0,103070.0,1542.9,78110.0,668.94,200.0,1500.0],0,200.0,1500.0,[],3,1],
+["540-67-0","Methylethyl ether","C3H8O",-216.4,-117.1,308.81,-1931.4,60.095,[68681.0,199590.0,1553.4,111680.0,692.04,200.0,1500.0],[23337.0,309.03,-0.285,0.0,0.0,50.0,200.0],50.0,1500.0,[],4,0],
+["78-93-3","Methylethyl ketone","C4H8O",-239.0,-147.0,339.4,-2268.0,72.106,[78400.0,210320.0,1548.8,118550.0,693.0,200.0,1500.0],0,200.0,1500.0,[],3,1],
+["624-89-5","Methylethyl sulfide","C3H8S",-59.6,11.47,333.2,-2354.0,76.161,[75083.0,195770.0,1642.4,119490.0,749.19,273.16,1500.0],0,273.16,1500.0,[],3,1],
+["107-31-3","Methyl formate","C2H4O2",-352.4,-295.0,285.2,-892.4,60.052,[50600.0,121900.0,1637.0,89400.0,743.0,250.0,1500.0],0,250.0,1500.0,[],4,1],
+["625-44-5","Methylisobutyl ether","C5H12O",-266.0,-107.0,381.0,-3122.0,88.148,[72840.0,317130.0,1352.0,189480.0,585.14,300.0,1200.0],0,300.0,1200.0,[],3,1],
+["108-10-1","Methylisobutyl ketone","C6H12O",-286.4,-135.1,412.9,-3476.2,100.159,[122700.0,219500.0,842.0,119100.0,2460.0,298.15,1500.15],0,298.15,1500.15,[],4,1],
+["624-83-9","Methyl isocyanate","C2H3NO",-62.4,0.244,195.5,-1060.0,57.051,[47400.0,122600.0,2188.0,85983.0,1008.2,298.15,1500.0],0,298.15,1500.0,[],2,1],
+["598-53-8","Methylisopropyl ether","C4H10O",-252.0,-121.8,341.6,-2531.1,74.122,[89232.0,247650.0,1696.0,155980.0,791.4,200.0,1500.0],0,200.0,1500.0,[["C",26.0]],4,0],
+["563-80-4","Methylisopropyl ketone","C5H10O",-262.6,-139.3,369.9,-2877.0,86.132,[159140.0,176400.0,1207.6,-40740000.0,10.503,300.0,1500.0],0,300.0,1500.0,[],3,1],
+["1551-21-9","Methylisopropyl sulfide","C4H10S",-89.6,14.509,359.0,-2957.0,90.187,[99247.0,272750.0,2003.0,189740.0,849.64,273.0,1500.0],0,273.0,1500.0,[],3,1],
+["74-93-1","Methyl mercaptan","CH4S",-22.9,-9.8,255.0,-1151.7,48.107,[41460.0,83070.0,1589.0,46120.0,716.7,200.0,1500.0],[31520.0,60.1,0.0,0.0,0.0,50.0,200.0],50.0,1500.0,[],4,0],
+["80-62-6","Methyl methacrylate","C5H8O2",-360.0,-254.0,401.0,-2540.0,100.116,[86400.0,181100.0,754.3,80000.0,2160.0,298.15,1500.0],0,298.15,1500.0,[["H",-341.7,"NIST"]],2,1],
+["3004-93-1","2-Methyloctanoic acid","C9H18O2",-579.5,-318.0,553.3,-5056.0,158.238,[174830.0,492880.0,1738.4,358970.0,788.01,298.15,1500.0],0,298.15,1500.0,[],3,1],
+["107-83-5","2-Methylpentane","C6H14",-174.55,-5.338,380.89,-3849.15,86.175,[90300.0,380100.0,1602.0,245300.0,691.6,200.0,1500.0],0,200.0,1500.0,[],5,1],
+["628-80-8","Methyl pentyl ether","C6H14O",-278.0,-93.5,432.0,-3739.0,102.175,[94326.0,359650.0,1353.3,205690.0,599.92,300.0,1200.0],0,300.0,1200.0,[],3,1],
+["75-28-5","2-Methylpropane","C4H10",-134.99,-21.44,295.5,-2648.95,58.122,[65490.0,247760.0,1587.0,157500.0,706.99,200.0,1500.0],[21380.0,271.2,-0.092,0.0,0.0,50.0,200.0],50.0,1500.0,[],5,0],
+["75-65-0","2-Methyl-2-propanol","C4H10O",-312.4,-177.6,326.3,-2423.9,74.122,[77040.0,253900.0,1550.2,166900.0,679.3,200.0,1500.0],[17080.0,381.7,-0.199,0.0,0.0,50.0,200.0],50.0,1500.0,[],4,2],
+["115-11-7","2-Methyl propene","C4H8",-17.1,58.08,293.09,-2524.2,56.106,[61250.0,206600.0,1545.0,120570.0,676.0,200.0,1500.0],[24970.0,211.8,0.0,0.0,0.0,50.0,200.0],50.0,1500.0,[],4,0],
+["554-12-1","Methyl propionate","C4H8O2",-427.5,-311.0,359.6,-2078.0,88.105,[77650.0,244200.0,1714.0,181800.0,716.0,300.0,1200.0],0,300.0,1200.0,[],3,1],
+["557-17-5","Methylpropyl ether","C4H10O",-238.2,-111.0,352.0,-2517.39,74.122,[92151.0,239430.0,1693.6,148960.0,797.79,298.0,1200.0],0,298.0,1200.0,[],5,1],
+["3877-15-4","Methylpropyl sulfide","C4H10S",-82.3,17.93,371.7,-2962.0,90.187,[93775.0,261780.0,1729.1,162360.0,783.23,298.15,1500.0],0,298.15,1500.0,[],3,1],
+["992-94-9","Methylsilane","CH6Si",-29.1,18.53,256.5,-1999.0,46.144,[46149.0,127810.0,1456.5,79115.0,643.23,200.0,1500.0],0,200.0,1500.0,[],3,0],
+["98-83-9","alpha-Methyl styrene","C9H10",118.3,217.3,372.5,-4821.4,118.176,[78548.0,359690.0,1434.2,253360.0,651.69,200.0,1500.0],[37735.0,112.94,0.846,0.0,0.0,50.0,200.0],50.0,1500.0,[],4,1],
+["1634-04-4","Methyl tert-butyl ether","C5H12O",-283.2,-117.0,357.8,-3105.0,88.148,[97790.0,309100.0,1643.0,209900.0,731.191,298.0,1500.0],0,298.0,1500.0,[],3,1],
+["107-25-5","Methyl vinyl ether","C3H6O",-108.0,-47.3,308.0,-1774.31,58.079,[60865.0,159650.0,1619.0,93783.0,739.55,300.0,1500.0],0,300.0,1500.0,[],5,1],
+["91-20-3","Naphthalene","C10H8",150.58,224.08,333.15,-4980.9,128.171,[68050.0,354940.0,1426.2,259840.0,650.1,200.0,1500.0],[29120.0,82.88,0.964,0.0,0.0,50.0,200.0],50.0,1500.0,[],4,2],
+["7440-01-9","Neon","Ne",0.0,0.0,146.219,0.0,20.18,0,[20786.0,0.0,0.0,0.0,0.0,100.0,1500.0],100.0,1500.0,[],0,0],
+["79-24-3","Nitroethane","C2H5NO2",-102.1,-6.125,316.8,-1250.0,75.067,[54619.0,164920.0,1480.3,106350.0,666.94,200.0,1500.0],[33055.0,89.54,0.238,0.0,0.0,50.0,200.0],50.0,1500.0,[],2,1],
+["7727-37-9","Nitrogen","N2",0.0,0.0,191.5,null,28.013,[29105.0,8614.9,1701.6,103.47,909.79,50.0,1500.0],0,50.0,1500.0,[],0,0],
+["7783-54-2","Nitrogen trifluoride","F3N",-132.089,-90.6,260.62,null,71.002,[33284.0,49837.0,709.3,23264.0,372.91,100.0,1500.0],0,100.0,1500.0,[],0,0],
+["75-52-5","Nitromethane","CH3NO2",-74.7,-6.934,275.1,-643.2,61.04,[42267.0,108420.0,1488.5,68603.0,683.57,200.0,1500.0],[38782.0,-48.39,0.413,0.0,0.0,50.0,200.0],50.0,1500.0,[["H",-80.8,"CRC"]],4,1],
+["10024-97-2","Nitrous oxide","N2O",82.05,104.16,219.85,-82.0482,44.013,[29338.0,32360.0,1123.8,21770.0,479.4,100.0,1500.0],0,100.0,1500.0,[],7,0],
+["10102-43-9","Nitric oxide","NO",90.25,86.57,210.6,-90.2489,30.006,0,[34980.0,-35.32,0.07729,-5.7357e-05,1.4526e-08,100.0,1500.0],100.0,1500.0,[],7,0],
+["629-92-5","Nonadecane","C19H40",-435.79,107.4,898.66,-11781.2,268.521,[310620.0,1057500.0,767.91,-456610.0,912.03,200.0,1500.0],0,200.0,1500.0,[],4,2],
+["124-19-6","Nonanal","C9H18O",-310.9,-75.53,539.88,-5350.0,142.239,[173470.0,451150.0,1712.0,332560.0,810.96,200.0,1500.0],0,200.0,1500.0,[],2,1],
+["111-84-2","Nonane","C9H20",-228.74,24.98,506.4,-5684.55,128.255,[151750.0,491500.0,1644.8,347000.0,749.6,200.0,1500.0],0,200.0,1500.0,[],5,1],
+["112-05-0","Nonanoic acid","C9H18O2",-577.3,-317.0,559.0,-5061.0,158.238,[12660.0,601100.0,1081.5,459460.0,418.2,298.15,1500.0],0,298.15,1500.0,[],3,1],
+["143-08-8","1-Nonanol","C9H20O",-377.9,-108.6,557.9,-5506.0,144.255,[154000.0,493600.0,1578.0,358800.0,721.11,200.0,1500.0],0,200.0,1500.0,[],3,1],
+["628-99-9","2-Nonanol","C9H20O",-397.1,-126.1,552.3,-5506.0,144.255,[181970.0,355420.0,815.14,219740.0,2508.8,298.15,1500.0],0,298.15,1500.0,[],3,0],
+["124-11-8","1-Nonene","C9H18",-103.5,112.3,504.1,-5571.6,126.239,[153520.0,468440.0,1728.8,323040.0,783.67,298.15,1500.0],0,298.15,1500.0,[],4,1],
+["1455-21-6","Nonyl mercaptan","C9H20S",-190.8,52.8,572.4,-6006.0,160.32,[176460.0,504400.0,1618.2,338570.0,755.48,200.0,1500.0],0,200.0,1500.0,[],3,1],
+["3452-09-3","1-Nonyne","C9H16",61.7,243.4,486.99,-5493.0,124.223,[162890.0,397080.0,1892.8,321360.0,855.52,298.15,1500.0],0,298.15,1500.0,[],3,1],
+["593-45-3","Octadecane","C18H38",-415.12,99.1,859.45,-11171.5,254.494,[295020.0,1003400.0,771.07,-430120.0,916.73,200.0,1500.0],0,200.0,1500.0,[],4,2],
+["124-13-0","Octanal","C8H16O",-290.2,-83.77,500.63,-4740.0,128.212,[160880.0,421800.0,1912.6,327800.0,869.0,200.0,1500.0],0,200.0,1500.0,[],2,1],
+["111-65-9","Octane","C8H18",-208.75,16.0,467.23,-5074.15,114.229,[135540.0,443100.0,1635.6,305400.0,746.4,200.0,1500.0],0,200.0,1500.0,[],5,1],
+["124-07-2","Octanoic acid","C8H16O2",-556.0,-325.0,520.0,-4448.0,144.211,[140820.0,434360.0,1466.2,276870.0,659.38,298.15,1500.0],0,298.15,1500.0,[],3,1],
+["111-87-5","1-Octanol","C8H18O",-357.3,-117.0,518.7,-4895.0,130.228,[138050.0,445900.0,1575.1,320160.0,718.8,200.0,1500.0],0,200.0,1500.0,[],3,1],
+["123-96-6","2-Octanol","C8H18O",-376.2,-134.3,513.2,-4894.0,130.228,[163830.0,318970.0,815.95,198140.0,2521.3,298.15,1500.0],0,298.15,1500.0,[],3,0],
+["111-13-7","2-Octanone","C8H16O",-321.6,-113.8,496.2,-4698.4,128.212,[139010.0,380600.0,1371.7,225730.0,660.96,150.0,1500.0],0,150.0,1500.0,[["H",-345.1,"NIST"]],4,1],
+["106-68-3","3-Octanone","C8H16O",-339.0,-128.1,487.9,-4711.0,128.212,[149520.0,441030.0,802.11,-209580.0,981.95,200.0,1500.0],0,200.0,1500.0,[],3,1],
+["111-66-0","1-Octene","C8H16",-81.94,105.7,463.7,-4961.0,112.213,[135990.0,416050.0,1731.7,286750.0,784.47,298.15,1500.0],0,298.15,1500.0,[],3,1],
+["111-88-6","Octyl mercaptan","C8H18S",-170.1,44.57,533.1,-5396.2,146.294,[159810.0,460630.0,1629.5,303010.0,756.28,200.0,1500.0],0,200.0,1500.0,[],4,1],
+["629-05-0","1-Octyne","C8H14",82.3,235.0,447.8,-4881.45,110.197,[123070.0,349420.0,1528.0,246170.0,694.81,200.0,1500.0],0,200.0,1500.0,[],5,1],
+["144-62-7","Oxalic acid","C2H2O4",-723.7,-661.4,343.3,-198.9,90.035,[25751.0,117340.0,2796.9,65788.0,878.91,298.15,1000.1],0,298.15,1000.1,[],4,2],
+["7782-44-7","Oxygen","O2",0.0,0.0,205.043,0.0,31.999,[29103.0,10040.0,2526.5,9356.0,1153.8,50.0,1500.0],0,50.0,1500.0,[],0,0],
+["10028-15-6","Ozone","O3",142.671,163.164,238.823,-142.671,47.998,[33483.0,29577.0,1521.7,27151.0,680.35,100.0,1500.0],0,100.0,1500.0,[],6,0],
+["629-62-9","Pentadecane","C15H32",-353.11,74.26,741.81,-9342.37,212.415,[246790.0,842120.0,1686.5,585370.0,743.6,200.0,1500.0],0,200.0,1500.0,[],5,1],
+["110-62-3","Pentanal","C5H10O",-227.8,-107.1,382.89,-2910.0,86.132,[107430.0,283630.0,1954.9,201460.0,890.44,200.0,1500.0],0,200.0,1500.0,[],2,1],
+["109-66-0","Pentane","C5H12",-146.76,-8.813,349.45,-3244.94,72.149,[88050.0,301100.0,1650.2,189200.0,747.6,200.0,1500.0],0,200.0,1500.0,[],5,1],
+["109-52-4","Pentanoic acid","C5H10O2",-491.3,-347.0,402.0,-2617.0,102.132,[283600.0,108000.0,2107.0,-356000.0,283.0,298.15,1500.0],0,298.15,1500.0,[],3,1],
+["71-41-0","1-Pentanol","C5H12O",-295.7,-142.3,401.0,-3064.0,88.148,[90600.0,306200.0,1605.4,211500.0,717.97,200.0,1500.0],0,200.0,1500.0,[],3,1],
+["6032-29-7","2-Pentanol","C5H12O",-313.7,-158.8,395.8,-3058.0,88.148,[108530.0,307470.0,1867.2,222710.0,825.4,298.15,1500.0],0,298.15,1500.0,[],3,0],
+["107-87-9","2-Pentanone","C5H10O",-259.2,-138.3,378.6,-2879.56,86.132,[90053.0,270850.0,1659.2,180120.0,743.96,200.0,1500.0],0,200.0,1500.0,[],5,1],
+["96-22-0","3-Pentanone","C5H10O",-257.9,-134.4,370.0,-2880.4,86.132,[96896.0,249070.0,1417.7,130100.0,646.7,200.0,1500.0],0,200.0,1500.0,[],4,1],
+["109-67-1","1-Pentene","C5H10",-21.62,78.37,346.2,-3130.37,70.133,[82523.0,259430.0,1729.1,176800.0,778.7,298.15,1500.0],0,298.15,1500.0,[],5,1],
+["2084-19-7","2-Pentyl mercaptan","C5H12S",-113.0,18.14,405.0,-3564.0,104.214,[113270.0,294700.0,1741.8,209870.0,795.78,298.0,1500.0],0,298.0,1500.0,[],3,1],
+["110-66-7","Pentyl mercaptan","C5H12S",-108.4,19.4408,415.4,-3564.1,104.214,[109740.0,329590.0,1676.1,194860.0,757.67,200.0,1500.0],0,200.0,1500.0,[],4,1],
+["627-19-0","1-Pentyne","C5H8",144.4,210.3,329.8,-3051.0,68.117,[75300.0,209050.0,1530.7,137800.0,672.8,200.0,1500.0],0,200.0,1500.0,[],3,1],
+["627-21-4","2-Pentyne","C5H8",128.9,194.5,330.84,-3029.1,68.117,[70737.0,222290.0,1557.0,131250.0,690.78,200.0,1500.0],[24330.0,335.7,-0.37,0.0,0.0,50.0,200.0],50.0,1500.0,[],4,1],
+["85-01-8","Phenanthrene","C14H10",201.2,302.19,394.5,-6828.2,178.229,[93740.0,475800.0,1382.0,348500.0,627.4,200.0,1500.0],[27700.0,210.0,1.24,0.0,0.0,50.0,200.0],50.0,1500.0,[],4,2],
+["108-95-2","Phenol","C6H6O",-96.399,-32.637,314.81,-2921.0,94.111,[43400.0,244500.0,1152.0,151200.0,507.0,100.0,1500.0],0,100.0,1500.0,[],3,2],
+["103-71-9","Phenyl isocyanate","C7H5NO",-14.54,48.7212,352.7,-3298.0,119.121,[59683.0,255330.0,1239.7,155190.0,576.78,298.15,1500.0],0,298.15,1500.0,[],3,1],
+["85-44-9","Phthalic anhydride","C8H4O3",-371.4,-307.001,399.5,-3171.5,148.116,[73640.0,254400.0,1085.2,80800.0,573.0,298.15,1000.15],0,298.15,1000.15,[],4,2],
+["463-49-0","Propadiene","C3H4",190.5,200.8,243.9,-1856.3,40.064,[42600.0,111940.0,1577.2,75460.0,680.8,200.0,1500.0],[31690.0,17.1,0.282,0.0,0.0,50.0,200.0],50.0,1500.0,[],4,0],
+["74-98-6","Propane","C3H8",-104.68,-24.39,270.2,-2043.11,44.096,[51920.0,192450.0,1626.5,116800.0,723.6,200.0,1500.0],[26675.0,147.04,0.0,0.0,0.0,50.0,200.0],50.0,1500.0,[],5,0],
+["71-23-8","1-Propanol","C3H8O",-254.6,-159.9,322.6,-1844.0,60.095,[61900.0,202130.0,1629.3,129560.0,727.4,200.0,1500.0],[28800.0,257.0,-0.35,0.0,0.0,50.0,200.0],50.0,1500.0,[],3,1],
+["67-63-0","2-Propanol","C3H8O",-272.1,-175.2,317.5,-1834.0,60.095,[73145.0,203130.0,1937.5,148150.0,843.37,298.15,1500.0],0,298.15,1500.0,[],3,1],
+["13511-13-2","Propenylcyclohexene","C9H14",46.77,208.5,423.3,-5232.0,122.207,[105630.0,433970.0,1609.8,318100.0,729.66,300.0,1500.0],0,300.0,1500.0,[],3,1],
+["123-38-6","Propionaldehyde","C3H6O",-186.3,-124.6,304.4,-1685.7,58.079,[71740.0,191400.0,2014.4,117080.0,930.6,200.0,1500.0],0,200.0,1500.0,[],4,1],
+["79-09-4","Propionic acid","C3H6O2",-479.9,-385.0,294.9,-1395.0,74.079,[69590.0,177780.0,1709.8,126540.0,763.78,298.15,1500.0],0,298.15,1500.0,[["H",-455.8,"NIST"]],3,1],
+["107-12-0","Propionitrile","C3H5N",51.8,97.4949,286.14,-1800.7,55.078,[53570.0,146170.0,1553.0,91197.0,678.2,200.0,1500.0],0,200.0,1500.0,[],4,1],
+["109-60-4","Propyl acetate","C5H10O2",-464.8,-320.4,402.3,-2672.0,102.132,[179940.0,175300.0,1196.0,-412000.0,108.2,298.15,1500.0],0,298.15,1500.0,[],3,1],
+["107-10-8","Propyl amine","C3H9N",-70.5,41.7,324.2,-2165.0,59.11,[76078.0,210490.0,1725.6,139360.0,789.03,200.0,1500.0],0,200.0,1500.0,[],3,1],
+["103-65-1","Propylbenzene","C9H12",7.9,137.6,400.14,-4954.15,120.192,[96885.0,379540.0,1516.8,266180.0,694.3,200.0,1500.0],[22880.0,538.46,-0.546,0.0,0.0,50.0,200.0],50.0,1500.0,[],5,1],
+["115-07-1","Propylene","C3H6",20.23,62.64,267.0,-1926.2,42.08,[43852.0,150600.0,1398.8,74754.0,616.46,130.0,1500.0],0,130.0,1500.0,[],4,0],
+["110-74-7","Propyl formate","C4H8O2",-407.6,-293.6,367.8,-2041.0,88.105,[87100.0,244700.0,1925.4,188800.0,821.3,298.15,1500.0],0,298.15,1500.0,[["C",57.0]],3,0],
+["75-33-2","2-Propyl mercaptan","C3H8S",-75.9,-2.18,324.3,-2339.8,76.161,[73815.0,195290.0,1595.4,123560.0,730.5,200.0,1500.0],0,200.0,1500.0,[],4,1],
+["107-03-9","Propyl mercaptan","C3H8S",-67.5,2.583,336.5,-2345.8,76.161,[74740.0,195230.0,1631.0,121120.0,750.92,200.0,1500.0],0,200.0,1500.0,[],4,1],
+["57-55-6","1,2-Propylene glycol","C3H8O2",-421.5,-304.0,352.0,-1647.6,76.094,[201140.0,80820.0,1865.6,-244040.0,279.98,298.15,1000.15],0,298.15,1000.15,[["H",-427.8,"NIST"]],4,1],
+["106-51-4","Quinone","C6H4O2",-122.9,-69.2,320.5,-2658.0,108.095,[64870.0,212270.0,1349.1,151400.0,614.8,200.0,1500.0],[29668.0,129.07,0.53105,0.0,0.0,50.0,200.0],50.0,1500.0,[],3,2],
+["7783-61-1","Silicon tetrafluoride","F4Si",-1614.94,-1572.7,282.651,705.5,104.079,[36810.0,71245.0,652.01,46721.0,286.03,100.0,1500.0],0,100.0,1500.0,[],4,0],
+["100-42-5","Styrene","C8H8",147.4,213.9,345.1,-4219.0,104.149,[89300.0,215030.0,772.0,99900.0,2442.0,100.0,1500.0],0,100.0,1500.0,[],3,1],
+["110-15-6","Succinic acid","C4H6O4",-822.9,-697.3,403.4,-1359.1,118.088,[71806.0,226690.0,1273.9,173420.0,537.65,300.0,1200.0],0,300.0,1200.0,[],4,2],
+["7446-09-5","Sulfur dioxide","O2S",-296.84,-300.12,248.1,null,64.064,[33375.0,25864.0,932.8,10880.0,423.7,100.0,1500.0],0,100.0,1500.0,[],0,0],
+["2551-62-4","Sulfur hexafluoride","F6S",-1220.47,-1116.53,291.625,924.0,146.055,[35256.0,122700.0,679.38,78407.0,351.27,100.0,1500.0],0,100.0,1500.0,[],3,0],
+["7446-11-9","Sulfur trioxide","O3S",-395.72,-370.95,256.51,142.2,80.063,[33408.0,49677.0,873.22,28563.0,393.74,100.0,1500.0],0,100.0,1500.0,[],4,1],
+["100-21-0","Terephthalic acid","C8H6O4",-717.9,-599.0,448.0,-3057.6,166.131,[94500.0,252600.0,829.0,50000.0,2010.0,298.15,1500.0],0,298.15,1500.0,[],4,2],
+["84-15-1","o-Terphenyl","C18H14",276.6,423.0,526.3,-9053.0,230.304,[207190.0,626680.0,2404.4,634500.0,967.71,298.15,1500.0],0,298.15,1500.0,[["C",76.0]],3,0],
+["629-59-4","Tetradecane","C14H30",-332.44,65.99,702.59,-8732.82,198.388,[230820.0,786780.0,1682.3,544860.0,743.1,200.0,1500.0],0,200.0,1500.0,[],5,1],
+["109-99-9","Tetrahydrofuran","C4H8O",-184.18,-79.69,297.29,-2325.0,72.106,[46905.0,253140.0,1599.8,170510.0,740.64,200.0,1500.0],[36970.0,-12.28,0.444,0.0,0.0,50.0,200.0],50.0,1500.0,[],3,1],
+["119-64-2","1,2,3,4-Tetrahydronaphthalene","C10H12",26.61,167.1,369.64,-5357.5,132.202,[81450.0,439500.0,1471.0,306500.0,666.4,200.0,1500.0],[28560.0,225.1,0.616,0.0,0.0,50.0,200.0],50.0,1500.0,[],4,1],
+["110-01-0","Tetrahydrothiophene","C4H8S",-33.76,45.9,310.0,-2765.49,88.171,[51848.0,245350.0,1501.8,168710.0,665.31,200.0,1500.0],[41195.0,-88.3,0.942,0.0,0.0,50.0,200.0],50.0,1500.0,[],5,1],
+["594-82-1","2,2,3,3-Tetramethylbutane","C8H18",-225.6,22.39,389.3,-5063.9,114.229,[113520.0,563310.0,1621.1,338290.0,681.9,200.0,1500.0],0,200.0,1500.0,[],4,2],
+["110-02-1","Thiophene","C4H4S",115.44,126.7,278.4,-2435.2,84.14,[40399.0,162700.0,1456.2,132200.0,648.81,200.0,1500.0],[36765.0,-112.82,0.862,0.0,0.0,50.0,200.0],50.0,1500.0,[],4,1],
+["108-88-3","Toluene","C7H8",50.17,122.2,320.99,-3734.0,92.138,[58140.0,286300.0,1440.6,189800.0,650.43,200.0,1500.0],0,200.0,1500.0,[],3,1],
+["79-00-5","1,1,2-Trichloroethane","C2H3Cl3",-142.0,-80.97,337.1,-968.5,133.404,[66554.0,112570.0,1545.4,97196.0,717.04,298.15,1500.0],0,298.15,1500.0,[],4,1],
+["629-50-5","Tridecane","C13H28",-311.77,57.71,663.37,-8122.9,184.361,[214960.0,730450.0,1669.5,499980.0,741.02,200.0,1500.0],0,200.0,1500.0,[],4,1],
+["121-44-8","Triethyl amine","C6H15N",-95.8,114.1,405.4,-4040.5,101.19,[127660.0,255590.0,809.37,148290.0,2231.7,200.0,1500.0],0,200.0,1500.0,[],4,1],
+["75-50-3","Trimethyl amine","C3H9N",-24.31,98.99,287.0,-2244.9,59.11,[71070.0,150510.0,796.62,84537.0,2187.6,200.0,1500.0],0,200.0,1500.0,[],4,0],
+["526-73-8","1,2,3-Trimethylbenzene","C9H12",-9.5,126.1,380.5,-4934.0,120.192,[105200.0,379000.0,1481.4,233100.0,667.3,200.0,1500.0],0,200.0,1500.0,[],3,1],
+["95-63-6","1,2,4-Trimethylbenzene","C9H12",-13.8,117.1,396.1,-4930.7,120.192,[101060.0,383140.0,1501.0,239500.0,678.3,200.0,1500.0],[35652.0,323.89,0.305,0.0,0.0,50.0,200.0],50.0,1500.0,[],4,1],
+["540-84-1","2,2,4-Trimethylpentane","C8H18",-224.01,13.94,422.96,-5065.28,114.229,[113900.0,528600.0,1594.0,335100.0,677.94,200.0,1500.0],0,200.0,1500.0,[],5,1],
+["560-21-4","2,3,3-Trimethylpentane","C8H18",-218.45,18.28,427.02,-5068.76,114.229,[98200.0,540200.0,1531.0,349300.0,639.9,200.0,1500.0],0,200.0,1500.0,[],5,1],
+["99-35-4","1,3,5-Trinitrobenzene","C6H3N3O6",62.4,267.9,443.5,-2686.7,213.105,[203670.0,181810.0,1208.9,79777.0,1060.8,298.15,1500.0],0,298.15,1500.0,[["H",-37.4,"Yaws"]],4,2],
+["118-96-7","2,4,6-Trinitrotoluene","C7H5N3O6",43.4,284.4,460.7,-3295.9,227.131,[215400.0,244320.0,1112.6,58651.0,950.59,298.15,1500.0],0,298.15,1500.0,[["H",24.1,"NIST"]],4,2],
+["1120-21-4","Undecane","C11H24",-270.43,41.16,584.93,-6903.6,156.308,[195290.0,609980.0,1708.7,413020.0,775.4,200.0,1500.0],0,200.0,1500.0,[],4,1],
+["112-42-5","1-Undecanol","C11H24O",-419.0,-91.77,636.3,-6726.0,172.308,[185900.0,586900.0,1571.8,432600.0,722.7,200.0,1500.0],0,200.0,1500.0,[],3,1],
+["108-05-4","Vinyl acetate","C4H6O2",-314.9,-227.9,328.0,-1950.0,86.089,[53600.0,211900.0,1198.0,114700.0,510.0,100.0,1500.0],0,100.0,1500.0,[],2,1],
+["689-97-4","Vinyl acetylene","C4H4",304.6,306.0,279.4,-2362.0,52.075,[55978.0,121410.0,1610.2,89079.0,710.4,200.0,1500.0],0,200.0,1500.0,[],3,0],
+["75-01-4","Vinyl chloride","C2H3Cl",28.45,41.95,273.54,-1178.0,62.498,[42364.0,87350.0,1649.2,65560.0,739.07,200.0,1500.0],0,200.0,1500.0,[],3,0],
+["75-94-5","Vinyl trichlorosilane","C2H3Cl3Si",-481.16,-425.514,373.966,-1544.0,161.49,[84894.0,114710.0,1380.0,90000.0,644.61,298.15,1500.0],0,298.15,1500.0,[],3,1],
+["7732-18-5","Water","H2O",-241.814,-228.59,188.724,null,18.015,[33363.0,26790.0,2610.5,8896.0,1169.0,100.0,2273.15],0,100.0,2273.15,[],0,0],
+["108-38-3","m-Xylene","C8H10",17.32,118.76,358.54,-4331.8,106.165,[75680.0,339240.0,1496.0,224700.0,675.9,200.0,1500.0],0,200.0,1500.0,[],4,1],
+["95-47-6","o-Xylene","C8H10",19.08,122.0,353.83,-4333.0,106.165,[85210.0,329540.0,1494.4,211500.0,675.8,200.0,1500.0],0,200.0,1500.0,[],3,1],
+["106-42-3","p-Xylene","C8H10",18.03,121.4,352.165,-4333.0,106.165,[75120.0,339700.0,1492.8,224700.0,675.1,200.0,1500.0],0,200.0,1500.0,[],3,1]
+];
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const sub=f=>esc(shown_(f)).replace(/\d+/g,'<sub>$&</sub>'),neg=x=>String(x).replace('-','−'),par=x=>x<0?'('+neg(x)+')':x;
+const toK={C:x=>x+273.15,K:x=>x,F:x=>(x+459.67)/1.8},fromK={C:k=>k-273.15,K:k=>k,F:k=>k*1.8-459.67},U={C:'°C',K:'K',F:'°F'};
+const sup=n=>String(n).replace(/[-\d]/g,c=>c=='-'?'⁻':'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]);
+const sci=(x,n)=>{const[a,b]=x.toExponential(n-1).split('e');return neg(a)+' × 10'+sup(+b)};
+const tidy=x=>String(+x.toFixed(2)),sig=(x,n=5)=>x&&(Math.abs(x)<.001||Math.abs(x)>=1e6)?sci(x,n):x.toLocaleString('en-US',{maximumSignificantDigits:n,minimumSignificantDigits:n,useGrouping:false});
+const cf=x=>{const a=Math.abs(x);return a&&a<.001?sci(a,a.toExponential().split('e')[0].replace(/\D/g,'').length):String(a)},term=(x,s)=>x?` ${x<0?'−':'+'} ${cf(x)}${s}`:'';
+
+// table formulas in the order people usually write them
+const USU={H3N:'NH3',H4N2:'N2H4',F3N:'NF3',F6S:'SF6',F4Si:'SiF4',O2S:'SO2',O3S:'SO3',BrH:'HBr',ClH:'HCl',FH:'HF',CHN:'HCN'},shown_=f=>USU[f]||f;
+// row: CAS, name, formula, heat of formation and Gibbs energy (kJ/mol), entropy (J/mol·K), net heat of combustion (kJ/mol), molecular weight,
+// heat capacity constants [hyperbolic C1-C5 Tmin Tmax]|0, [polynomial]|0, Tmin, Tmax, warnings, decimals of the combustion value, state at 298.15 K (1 liquid, 2 solid) if known
+const T0=298.15,RG=8.31446;
+const pol=(s,T)=>s[9]&&(!s[8]||T<s[8][5]),poly=(c,T)=>c[0]+T*(c[1]+T*(c[2]+T*(c[3]+T*c[4])));
+const hyp=(c,T)=>{const a=c[2]/T,b=c[4]/T;return c[0]+c[1]*(a?(a/Math.sinh(a))**2:1)+c[3]*(b/Math.cosh(b))**2};
+// integral of Cp dT (n=0, kJ/mol) or Cp/T dT (n=1, J/mol·K) from T0 to T, split where the equation changes
+const integ=(s,T,n)=>{const j=s[8]&&s[9]?s[8][5]:0,part=(a,b,f)=>{let z=0;for(let i=0;i<=100;i++){const k=a+(b-a)*i/100;z+=f(k)/(n?k:1)*(i%100?i%2?4:2:1)}return z*(b-a)/300},P=T=>poly(s[9],T),H=T=>hyp(s[8],T);
+ let q;if(j&&Math.min(T,T0)<j&&j<Math.max(T,T0))q=T>T0?part(T0,j,P)+part(j,T,H):part(T0,j,H)+part(j,T,P);else q=part(T0,T,pol(s,(T+T0)/2)?P:H);return n?q/1e3:q/1e6};
+const atoms=f=>{const o={};for(const[,a,n]of f.matchAll(/([A-Z][a-z]?)(\d*)/g))o[a]=(o[a]||0)+(+n||1);return o};
+const EL={H:['hydrogen','#fff'],D:['deuterium','#cfe3ff'],C:['carbon','#8f98ad'],N:['nitrogen','#5f8dff'],O:['oxygen','#ff5b4a'],F:['fluorine','#9ff0c8'],Cl:['chlorine','#46c765'],Br:['bromine','#b8643c'],S:['sulfur','#ffd93b'],Si:['silicon','#c8b08a']},PAIR={H:1,D:1,N:1,O:1,F:1,Cl:1,Br:1},ORD=Object.keys(EL);
+const by=c=>c=='own'?own:D.find(r=>r[0]==c),usable=s=>s&&s[3]!=null&&s[4]!=null&&s[2]&&Object.keys(atoms(s[2])).every(a=>EL[a]);
+const low=s=>s[0]!='own'?s[1].replace(/[A-Z](?=[a-z]{2})/g,c=>c.toLowerCase()):s[1],cap1=s=>s[0].toUpperCase()+s.slice(1);
+const kj=x=>neg(String(+x.toFixed(Math.abs(x)>=1e4?0:Math.abs(x)>=1000?1:2))),pm=x=>(x>0?'+':'')+kj(x);
+let own=null,S=D.find(r=>r[0]=='64-17-5'),T=T0,txt='298.15',unit='K',rx={R:[],P:[]},mode='burn',result='',raf=0,nraf=0,lraf=0,shown=0,flow=false,still=false,lt;
+const state=()=>({s:S[0],own,T,txt,unit,rx,mode,v:1});
+const save=()=>{try{localStorage.setItem('formation',JSON.stringify(state()))}catch{}};
+const load=d=>{if(!d||d.v!=1||!U[d.unit])return;if(Array.isArray(d.own)&&d.own.length>=12)own=d.own;S=by(d.s)||S;T=d.T??NaN;txt=String(d.txt);unit=d.unit;mode=d.mode;
+ const ok=a=>Array.isArray(a)&&a.length&&a.every(x=>Array.isArray(x)&&(x[1]==''||usable(by(x[1]))));if(ok(d.rx?.R)&&ok(d.rx?.P))rx=d.rx};
+try{still=localStorage.getItem('density-still')=='1'}catch{}
+const calm=()=>still||document.hidden||matchMedia('(prefers-reduced-motion:reduce)').matches;
+const tween=(ms,f,keep)=>{const t0=performance.now(),go=t=>{const p=Math.min(1,Math.max(0,(t-t0)/ms));f(1-(1-p)**3);if(p<1)keep(requestAnimationFrame(go))};keep(requestAnimationFrame(go))};
+const setStill=()=>{document.documentElement.classList.toggle('still',still);$('still').setAttribute('aria-pressed',still);$('still').textContent=still?'Play animations':'Pause animations'};setStill();
+$('still').onclick=()=>{still=!still;setStill();try{localStorage.setItem('density-still',still?'1':'0')}catch{}};
+
+// one search box with a list, used for the main substance and for every line of the reaction
+const combo=(inp,box,get,set,all)=>{let on=-1,typed=false;
+ const mark=i=>{on=i;box.querySelector('.on')?.classList.remove('on');const b=box.children[i];if(b&&b.matches('button')){b.classList.add('on');inp.setAttribute('aria-activedescendant',b.id);box.scrollTop=Math.min(b.offsetTop,Math.max(box.scrollTop,b.offsetTop+b.offsetHeight-box.clientHeight))}else inp.removeAttribute('aria-activedescendant')};
+ const list=()=>{const q=typed?inp.value.trim().toLowerCase():'',m=[...(own?[own]:[]),...D].filter(r=>(all||usable(r))&&(!q||(r[1]+' '+r[2]+' '+shown_(r[2])+' '+r[0]).toLowerCase().includes(q)));
+  if(q)m.sort((a,b)=>{const k=r=>r[1].toLowerCase()==q||r[2].toLowerCase()==q||shown_(r[2]).toLowerCase()==q?0:r[1].toLowerCase().startsWith(q)?1:2;return k(a)-k(b)});
+  box.innerHTML=m.map((r,i)=>`<button type="button" tabindex="-1" role="option" id="${box.id}o${i}" data-c="${esc(r[0])}" aria-selected="${r==get()}"><span>${esc(r[1])}</span><small>${sub(r[2])}</small></button>`).join('')||'<p>No match. Try the formula or CAS number, or enter your own values below.</p>';mark(q&&m.length?0:m.indexOf(get()))};
+ const open=()=>{if(!box.hidden)return;box.hidden=false;inp.setAttribute('aria-expanded','true');list()},shut=()=>{typed=false;box.hidden=true;inp.setAttribute('aria-expanded','false');inp.removeAttribute('aria-activedescendant');inp.value=get()?.[1]||''},take=c=>{shut();set(c)};
+ inp.oninput=()=>{typed=true;box.hidden?open():list()};inp.onfocus=()=>{open();inp.select()};inp.onmousedown=()=>inp.setSelectionRange(0,0);inp.onclick=()=>{open();if(!typed)inp.select()};inp.onblur=shut;
+ inp.onkeydown=e=>{const n=box.querySelectorAll('button').length;if(e.key=='ArrowDown'||e.key=='ArrowUp'){e.preventDefault();if(box.hidden)open();else if(n)mark((on+(e.key=='ArrowDown'?1:-1)+n)%n)}else if(e.key=='Enter'){const b=box.querySelector('.on');if(b&&!box.hidden){e.preventDefault();take(b.dataset.c);if(inp.isConnected)inp.select()}}else if(e.key=='Escape')shut()};
+ box.onmousedown=e=>e.preventDefault();box.onclick=e=>{const b=e.target.closest('button');if(b){take(b.dataset.c);inp.blur()}};shut();return shut};
+// ---- the selected substance
+const common=[['7732-18-5','Water'],['124-38-9','Carbon dioxide'],['74-82-8','Methane'],['7664-41-7','Ammonia'],['64-17-5','Ethanol'],['71-43-2','Benzene'],['74-85-1','Ethylene'],['50-00-0','Formaldehyde']];
+$('chips').innerHTML=common.map(([c,n])=>`<button type="button" data-c="${c}">${n}</button>`).join('');
+const fields=[['Name','n'],['Formula, such as C2H6O','f'],['Heat of formation (kJ/mol)','h'],['Gibbs energy of formation (kJ/mol)','g'],['Entropy (J/(mol·K))','s']];
+$('fg').innerHTML=fields.map(([l,i])=>`<div><label for="k${i}">${l}</label><input id="k${i}" autocomplete="off"></div>`).join('');
+const count=(d,n)=>{cancelAnimationFrame(nraf);const a=shown,put=z=>{shown=z;$('main').firstChild.textContent=neg(z.toFixed(n))+' '};$('main').innerHTML='<b></b><span>kJ/mol</span>';if(!flow||calm())put(d);else put(a),tween(700,e=>put(e==1?d:a+(d-a)*e),q=>nraf=q)};
+// formation from the elements, such as 2 C + 3 H2 + ½ O2
+const half=x=>x%1?(x>1?Math.floor(x):'')+'½':x==1?'':String(x),made=f=>Object.entries(atoms(f)).map(([a,n])=>{const k=PAIR[a]?n/2:n;return half(k)+(k==1?'':' ')+a+(PAIR[a]?'<sub>2</sub>':'')}).join(' + ');
+// heat of formation as a liquid or solid, from the printed heat of combustion
+const PRO={C:['124-38-9',1],H:['7732-18-5',.5],S:['7446-09-5',1],N:['',0],O:['',0]};
+const cond=s=>{if(!s[14]||s[6]==null)return null;const a=atoms(s[2]);if(!Object.keys(a).every(k=>PRO[k]))return null;let h=0;for(const k in a)if(PRO[k][0])h+=a[k]*PRO[k][1]*by(PRO[k][0])[3];const st=Math.max(.1,10**(3-s[13]));return[+(Math.round((h-s[6])/st)*st).toFixed(1),h]};
+const SRC={ATcT:'the Active Thermochemical Tables',CRC:'the CRC Handbook',NIST:'NIST',Yaws:'Yaws'};
+const zero=s=>s[3]===0&&s[4]===0;
+const pick=()=>{const[,nm,f,H,G,En,Hc,M]=S,ok=H!=null,l=low(S);$('name').textContent=nm;$('meta').innerHTML=[sub(f),S[0]!='own'&&'CAS '+esc(S[0]),'Molecular weight '+tidy(M)+' g/mol'].filter(Boolean).join(' &nbsp;·&nbsp; ');for(const b of $('chips').children)b.setAttribute('aria-pressed',b.dataset.c==S[0]);
+ [nm,shown_(f),H??'',G??'',En??''].forEach((v,i)=>$('k'+fields[i][1]).value=v);
+ if(ok)count(H,(String(H).split('.')[1]||'').length);else{cancelAnimationFrame(nraf);shown=0;$('main').textContent='Not available'}
+ $('alt').innerHTML=[ok&&['Per kilogram, kJ/kg',kj(H/M*1e3)],G!=null&&['Gibbs energy of formation, kJ/mol',neg(G)],En!=null&&['Entropy, J/(mol·K)',En],Hc&&['Net heat of combustion, kJ/mol',neg(Hc)]].filter(Boolean).map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+ $('oth').textContent=ok?'Other units: '+[['kcal/mol',H/4.184],['Btu/lbmol',H*429.9226],['Btu/lb',H/M*429.9226]].map(([u,x])=>neg(x?sig(x,5):0)+' '+u).join(', '):'';
+ const q=ok?cond(S):null,z=zero(S);
+ $('say').textContent=(!ok?`Perry’s table, in the copy used here, has no heat of formation for ${l}.`:S[0]=='132259-10-0'?'Air is a mixture of elements, so its heat of formation counts as zero.':z?`${cap1(l)} is an element in its usual form, so its heat of formation is zero by definition.`:`Making 1 mol of ${l} gas from its elements ${H<0?'gives off':'takes in'} ${kj(Math.abs(H))} kJ.`)
+  +(q?` As a ${S[14]==2?'solid':'liquid'}, the heat of formation is about ${kj(q[0])} kJ/mol, worked out from the heat of combustion.`:'')+(Hc<0?` Burning 1 kg${S[14]?` of the ${S[14]==2?'solid':'liquid'}`:''} releases ${sig(-Hc/M,3)} MJ.`:'');
+ $('msg').textContent=S[12].map(w=>w[0]=='H'?`Check this one: ${SRC[w[2]]||w[2]} gives ${neg(w[1])} kJ/mol. Perry’s value is ${kj(Math.abs(H-w[1]))} kJ/mol ${H>w[1]?'higher':'lower'}.`:`Check the heat of combustion: it is about ${w[1]} kJ/mol away from what the heat of formation implies.`).join(' ');
+ result=ok?`heat of formation ${neg(H)} kJ/mol, Gibbs energy of formation ${neg(G)} kJ/mol${En!=null?`, entropy ${En} J/(mol·K)`:''} (ideal gas, 298.15 K)`:'';$('copy').hidden=!ok;clearTimeout(lt);lt=setTimeout(()=>$('live').textContent=ok?`${nm} ${neg(H)} kJ/mol`:nm,600);
+ if(mode=='burn'){const b=burn(S);if(b)rx=b,rows()}exs();dots();react()};
+const choose=c=>{const s=by(c);if(!s)return;S=s;$('q').value=S[1];flow=true;pick();flow=false;save()};
+// ---- every substance as a dot
+let DOT=[],LAST=null;
+const dots=()=>{const v=$('c'),W=v.clientWidth;if(!W)return;const m=[...(own?[own]:[]),...D].filter(s=>s[3]!=null),x0=Math.min(-760,(S[3]??0)-60),x1=Math.max(340,(S[3]??0)+40),rd=W<500?3.2:4.6,g=2*rd+1,L=12,x=h=>L+(h-x0)/(x1-x0)*(W-2*L);
+ const cols={},P=[];for(const s of m.filter(s=>s[3]>=x0).sort((a,b)=>a[3]-b[3])){const k=Math.round(x(s[3])/g);cols[k]=(cols[k]||0)+1;P.push([s,k*g,cols[k]])}
+ const top=Math.max(...Object.values(cols)),A=46,base=A+top*g+6,H=base+52;v.setAttribute('viewBox',`0 0 ${W} ${H}`);v.style.height=H+'px';DOT=P.map(([s,a,n])=>[s,a,base-6-(n-.5)*g]);
+ const st=W<500?400:200;let h=`<line x1="0" x2="${W}" y1="${base}" y2="${base}" stroke="var(--edge)"/>`;for(let q=Math.ceil(x0/st)*st;q<=x1;q+=st)h+=`<text x="${x(q)}" y="${base+20}" text-anchor="middle">${neg(q)}</text>`;
+ h+=`<line x1="${x(0)}" x2="${x(0)}" y1="${A-10}" y2="${base}" stroke="var(--ink)" stroke-dasharray="3 5"/><text x="${W}" y="${base+42}" text-anchor="end">Heat of formation, kJ/mol</text>`+DOT.map(([,a,b])=>`<circle cx="${a.toFixed(1)}" cy="${b.toFixed(1)}" r="${rd}"/>`).join('');
+ const me=DOT.find(d=>d[0]==S);if(me)h+=`<circle class="halo" r="9"/><circle class="sel" r="9"/><text class="big" y="22"></text>`;v.innerHTML=h;const out=m.length-P.length;$('hv').textContent=out?`${out} substances lie further left, below ${neg(x0)} kJ/mol.`:'';$('hv').dataset.d=$('hv').textContent;
+ if(me){const[o,e,tx]=[...v.children].slice(-3),put=(a,b)=>{for(const c of[o,e]){c.setAttribute('cx',a);c.setAttribute('cy',b)}tx.setAttribute('x',a);LAST=[a,b]};tx.textContent=S[1];tx.setAttribute('text-anchor',me[1]<W*.25?'start':me[1]>W*.75?'end':'middle');
+  cancelAnimationFrame(raf);const f=LAST;if(!f||!flow||calm())put(me[1],me[2]);else{tween(700,p=>put(f[0]+(me[1]-f[0])*p,f[1]+(me[2]-f[1])*p),q=>raf=q);o.classList.add('go')}}};
+const near=e=>{const r=$('c').getBoundingClientRect(),a=e.clientX-r.left,b=e.clientY-r.top;let z=null,m=26*26;for(const d of DOT){const q=(d[1]-a)**2+(d[2]-b)**2;if(q<m)m=q,z=d}return z?.[0]};
+$('c').onpointermove=e=>{if(e.pointerType=='touch')return;const s=near(e);$('hv').textContent=s?`${s[1]}, ${neg(s[3])} kJ/mol`:$('hv').dataset.d};$('c').onpointerleave=()=>$('hv').textContent=$('hv').dataset.d;$('c').onclick=e=>{const s=near(e);if(s)choose(s[0])};
+// ---- reactions
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+// whole-number solution of the atom balance; returns the numbers, or a message
+const solve=(a,b)=>{const sp=[...a.map(s=>[s,1]),...b.map(s=>[s,-1])],els=[...new Set(sp.flatMap(([s])=>Object.keys(atoms(s[2]))))],one=els.find(e=>!a.some(s=>atoms(s[2])[e])||!b.some(s=>atoms(s[2])[e]));
+ if(one)return`This can’t balance: ${EL[one][0]} is only on one side.`;const n=sp.length,m=els.map(e=>sp.map(([s,g])=>g*(atoms(s[2])[e]||0)));let row=0;const piv=[];
+ for(let c=0;c<n&&row<m.length;c++){const p=m.findIndex((q,i)=>i>=row&&q[c]);if(p<0)continue;[m[row],m[p]]=[m[p],m[row]];for(let i=0;i<m.length;i++)if(i!=row&&m[i][c]){const f=m[i][c],g=m[row][c];m[i]=m[i].map((q,k)=>q*g-m[row][k]*f);const d=m[i].reduce(gcd,0)||1;m[i]=m[i].map(q=>q/d)}piv.push(c);row++}
+ const free=[...Array(n).keys()].filter(c=>!piv.includes(c));if(!free.length)return'These substances can’t balance. Something is missing on one side.';if(free.length>1)return'There is more than one way to balance this. Enter the amounts yourself, or remove a substance.';
+ const c=free[0];let k=1;piv.forEach((p,i)=>{const d=m[i][p]/gcd(m[i][p],m[i][c]);k=Math.abs(k*d)/gcd(k,d)});let v=Array(n).fill(0);v[c]=k;piv.forEach((p,i)=>v[p]=-m[i][c]*k/m[i][p]);if(v.filter(q=>q<0).length>v.filter(q=>q>0).length)v=v.map(q=>-q);
+ const g=v.reduce(gcd,0);v=v.map(q=>Math.round(q/g));const z=v.findIndex(q=>q==0),w=v.findIndex(q=>q<0);return z>=0?`${sp[z][0][1]} has no part in this reaction. Remove it.`:w>=0?`${sp[w][0][1]} would have to be on the other side.`:v};
+const side=k=>rx[k].map(([n,c])=>[num(n),by(c)]);
+const balance=()=>{const a=side('R'),b=side('P');if([...a,...b].some(x=>!x[1]))return;const v=solve(a.map(x=>x[1]),b.map(x=>x[1]));if(typeof v=='string')return;[...rx.R,...rx.P].forEach((x,i)=>x[0]=String(v[i]))};
+const burn=s=>{if(!usable(s))return null;const a=atoms(s[2]);if(!Object.keys(a).every(k=>PRO[k]))return null;const p=[a.C&&'124-38-9',a.H&&'7732-18-5',a.S&&'7446-09-5',a.N&&'7727-37-9'].filter(Boolean);if(p.includes(s[0])||s[0]=='7782-44-7')return null;const v=solve([s,by('7782-44-7')],p.map(by));return typeof v=='string'?null:{R:[[String(v[0]),s[0]],[String(v[1]),'7782-44-7']],P:p.map((c,i)=>[String(v[i+2]),c])}};
+const EX={nh3:['Make ammonia',['7727-37-9','1333-74-0'],['7664-41-7']],smr:['Steam reforming of methane',['74-82-8','7732-18-5'],['630-08-0','1333-74-0']],wgs:['Water-gas shift',['630-08-0','7732-18-5'],['124-38-9','1333-74-0']],eth:['Ethylene to ethanol',['74-85-1','7732-18-5'],['64-17-5']],sty:['Ethylbenzene to styrene',['100-41-4'],['100-42-5','1333-74-0']]};
+const exs=()=>{const b=burn(S)?S:null;$('ex').innerHTML=(b?`<button type="button" data-k="burn" aria-pressed="${mode=='burn'}">Burn ${esc(low(b))}</button>`:'')+Object.entries(EX).map(([k,e])=>`<button type="button" data-k="${k}" aria-pressed="${mode==k}">${e[0]}</button>`).join('')};
+$('ex').onclick=e=>{const k=e.target.closest('button')?.dataset.k;if(!k)return;mode=k;if(k=='burn')rx=burn(S);else{rx={R:EX[k][1].map(c=>['1',c]),P:EX[k][2].map(c=>['1',c])};balance()}exs();rows();react();save();$('ex').querySelector(`[data-k="${k}"]`)?.focus({preventScroll:true})};
+const rows=()=>{for(const k of'RP'){$(k).innerHTML=rx[k].map((x,i)=>`<div class="sp"><input class="nu" inputmode="decimal" autocomplete="off" aria-label="Moles"><div class="pk"><input type="text" role="combobox" aria-expanded="false" aria-controls="l${k}${i}" aria-autocomplete="list" aria-label="${k=='R'?'Starting substance':'Product'} ${i+1}" placeholder="Choose a substance" autocomplete="off" spellcheck="false"><div id="l${k}${i}" class="ls" role="listbox" aria-label="Substances" hidden></div></div><button type="button" class="rm" aria-label="Remove ${esc(by(x[1])?.[1]||'this line')}" ${rx[k].length<2?'style="visibility:hidden"':''}>×</button></div>`).join('');
+ [...$(k).children].forEach((o,i)=>{const[n,p,x]=o.children;n.value=rx[k][i][0];n.oninput=()=>{rx[k][i][0]=n.value;react();save()};combo(p.children[0],p.children[1],()=>by(rx[k][i][1]),c=>{rx[k][i][1]=c;mode='';balance();exs();rows();react();save();$(k).children[i].querySelector('.pk input').focus({preventScroll:true});$(k).children[i].querySelector('.pk input').blur()});x.onclick=()=>{rx[k].splice(i,1);mode='';balance();exs();rows();react();save()}});
+ document.querySelector(`.add[data-s=${k}]`).hidden=rx[k].length>3}};
+document.querySelectorAll('.add').forEach(b=>b.onclick=()=>{const k=b.dataset.s;rx[k].push(['1','']);mode='';exs();rows();react();save();$(k).lastElementChild.querySelector('.pk input').focus()});
+$('bal').onclick=()=>{balance();rows();react();save()};
+const fmol=n=>n==1?'':tidy(n)+' ',side2=a=>a.map(([n,s])=>fmol(n)+sub(s[2])).join(' + ');
+// ln K written as a power of ten, whatever its size
+const kpow=l=>{const g=l/Math.LN10;if(Math.abs(g)<3)return sig(Math.exp(l),3);let e=Math.floor(g),m=(10**(g-e)).toFixed(1);if(m=='10.0')m='1.0',e++;return m+' × 10'+sup(e)};
+let job=null;
+const react=()=>{cancelAnimationFrame(lraf);const a=side('R'),b=side('P'),al=[...a,...b],n=U[unit],f=k=>neg(tidy(fromK[unit](k)));let bad='',fix=false,lo=0,hi=1e9,L=null,Hh=null;
+ for(const[,s]of al)if(s){const l=Math.min(T0,s[10]),h=Math.max(T0,s[11]);if(l>lo)lo=l,L=s;if(h<hi)hi=h,Hh=s}const have=al.every(x=>x[1]);if(!have){lo=T0;hi=1500}
+ $('lo').textContent=f(lo)+' '+n;$('hi').textContent=f(hi)+' '+n;$('r').disabled=hi-lo<1;$('r').value=T>0&&hi>lo?(T-lo)/(hi-lo)*1000:0;$('r').dataset.a=lo;$('r').dataset.b=hi;$('r').setAttribute('aria-valuetext',f(T)+' '+n);
+ if(!have)bad='Choose a substance on every line.';else if(al.some(x=>!(x[0]>0)))bad='Every amount must be a number above zero.',fix=true;
+ else{const d={};for(const[g,q]of[[1,a],[-1,b]])for(const[k,s]of q)for(const[e,m]of Object.entries(atoms(s[2])))d[e]=(d[e]||0)+g*k*m;const off=Object.entries(d).filter(([,v])=>Math.abs(v)>1e-6);
+  if(off.length){const v=solve(a.map(x=>x[1]),b.map(x=>x[1]));if(typeof v=='string')bad=v;else fix=true;if(!bad||/more than one/.test(v))bad='Not balanced yet: '+off.map(([e,v])=>`${tidy(Math.abs(v))} ${EL[e][0]} ${Math.abs(v)==1?'atom':'atoms'} too many on the ${v>0?'left':'right'}`).join(', ')+'.'+(typeof v=='string'?' '+v:'')}
+  else if(!Number.isFinite(T))bad='Enter the temperature as a number.';else if(T<lo-.01)bad=`Perry’s heat capacities for ${low(L)} start at ${f(lo)} ${n}.`;else if(T>hi+.01)bad=`Perry’s heat capacities for ${low(Hh)} end at ${f(hi)} ${n}.`+(Hh[0]=='own'?' Your own values work at 298.15 K only.':'')}
+ $('bal').hidden=!fix;$('play').hidden=!!bad;$('scene').style.display=$('key').style.display=bad?'none':'';$('eq2').innerHTML=have?side2(a.map(([n,s])=>[n>0?n:0,s]))+' → '+side2(b.map(([n,s])=>[n>0?n:0,s])):'';
+ if(bad){job=null;$('q1').textContent='No result';$('q2').textContent=bad;$('q3').textContent=$('ra').innerHTML='';work(null);return}
+ const at=Math.abs(T-T0)<.005,sum=(q,g)=>q.reduce((z,[n,s])=>z+n*g(s),0),Hs=s=>s[3]+(at?0:integ(s,T,0)),hr=sum(a,Hs),hp=sum(b,Hs),r0=sum(a,s=>s[3]),p0=sum(b,s=>s[3]),dH0=p0-r0,dG0=sum(b,s=>s[4])-sum(a,s=>s[4]),dH=hp-hr,dS=(dH0-dG0)/T0*1e3+(at?0:sum(b,s=>integ(s,T,1))-sum(a,s=>integ(s,T,1))),dG=at?dG0:dH-T*dS/1e3,lk=-dG*1e3/RG/T,[n1,s1]=a[0];
+ $('q1').textContent=pm(dH)+' kJ';$('q2').textContent=(Math.abs(dH)<.005?'No heat is given off or taken in':dH<0?'This reaction gives off heat (exothermic)':'This reaction takes in heat (endothermic)')+` for the amounts in the equation, at ${f(T)} ${n}.`+` That is ${kj(Math.abs(dH/n1/s1[7]*1e3))} kJ per kilogram of ${low(s1)}.`;
+ $('ra').innerHTML=[[`Per mole of ${esc(low(s1))}`,pm(dH/n1)+' kJ/mol'],['Gibbs energy change',pm(dG)+' kJ'],['Entropy change',pm(dS)+' J/K'],['Equilibrium constant',kpow(lk)]].map(([x,y])=>`<div><dt>${x}</dt><dd>${y}</dd></div>`).join('');
+ $('q3').textContent=(at?[r0?`Pulling the starting substances apart into elements ${r0<0?'takes':'gives off'} ${kj(Math.abs(r0))} kJ.`:'The starting substances are already elements.',p0?`Building the products from those elements ${p0<0?'gives off':'takes'} ${kj(Math.abs(p0))} kJ.`:'The products are elements too.'].join(' '):`At ${f(T0)} ${n} it would be ${pm(dH0)} kJ. The levels in the diagram include the heat needed to bring each gas from there to ${f(T)} ${n}.`)
+  +(lk>7?' At equilibrium almost everything turns into products.':lk<-7?' At equilibrium almost nothing turns into products.':' At equilibrium it settles as a mixture of both sides.');
+ job={a,b,hr,hp,dH};stage();work({a,b,r0,p0,dH0,dH,dG,dS,lk,at,dG0})};
+const work=j=>{const e=(...x)=>`<p class="eq">${x.join('')}</p>`,[,,f,H,,,Hc,M]=S,o=[];
+ if(H!=null&&!zero(S)&&f)o.push(e(made(f),' → ',sub(f),' &nbsp; (elements to ideal gas, 298.15 K)'));if(H!=null&&S[0]!='own')o.push(e('Table value = ',neg(+(H/10).toFixed(6)),' × 10',sup(7),' J/kmol = ',neg(H),' kJ/mol'));if(H)o.push(e('Per kilogram = ',neg(H),' × 1000/',tidy(M),' = ',kj(H/M*1e3),' kJ/kg'));
+ const q=H!=null&&cond(S);if(q)o.push(e(`As a ${S[14]==2?'solid':'liquid'} = heats of formation of the combustion products − heat of combustion = `,kj(q[1]),' − ',par(Hc),' = ',kj(q[0]),' kJ/mol'));
+ if(j){const s=q=>q.map(([n,s])=>(n==1?'':tidy(n)+' × ')+par(s[3])).join(' + ');o.push(e('Heat of reaction at 298.15 K = products − reactants = [',s(j.b),'] − [',s(j.a),'] = ',kj(j.dH0),' kJ'));if(!j.at)o.push(e(`At ${tidy(T)} K, add the difference in heat capacity from 298.15 to ${tidy(T)} K: `,kj(j.dH0),' + ',par(+(j.dH-j.dH0).toFixed(2)),' = ',kj(j.dH),' kJ'),e('ΔG = ΔH − T·ΔS = ',kj(j.dH),' − ',tidy(T),' × ',par(+j.dS.toFixed(2)),'/1000 = ',kj(j.dG),' kJ'));else o.push(e('ΔG = the same sum with Gibbs energies = ',kj(j.dG),' kJ'));o.push(e('ln K = −ΔG/(R·T) = −',par(+j.dG.toFixed(2)),' × 1000/(8.31446 × ',tidy(T),') = ',neg(sig(j.lk,4))))}
+ $('work').innerHTML=o.join('')};
+// ---- the energy diagram: atoms sit on the reactants' level, move to the elements' level, then to the products' level
+let ST=null;
+const pack=(q,r,w,free)=>{// molecules as round clusters in rows; free = already split into [element, atoms per group]
+ const out=[];let x=0,y=0,rowH=0,wide=0;const rowsX=[[]];for(const g of q){const n=g.length,R=n==1?r:n==2?2*r:r*(1+1.05*Math.sqrt(n)),d=2*R+r*.9;if(x+d>w&&x){x=0;y+=rowH;rowH=0;rowsX.push([])}rowsX.at(-1).push([g,x+d/2,y+R,R,n]);x+=d;rowH=Math.max(rowH,2*R+r*.6);wide=Math.max(wide,x);rowsX.at(-1).w=x}
+ for(const c of rowsX)for(const[g,cx,cy,,n]of c)g.forEach((e,i)=>{const t=i*2.39996,p=n==2?[(i?1:-1)*r*.85,0]:n==1||!i?[0,0]:n==3?[(i==1?-1:1)*r*(g[0]=='C'?1.5:1.15),g[0]=='C'?0:r*.95]:[r*1.25*Math.sqrt(i)*Math.cos(t),r*1.25*Math.sqrt(i)*Math.sin(t)];out.push([e,cx-c.w/2+p[0],-cy+p[1]])});return[out,y+rowH]};
+const stage=()=>{const v=$('scene'),W=v.clientWidth,H=v.clientHeight;if(!job||!W)return;const{a,b,hr,hp,dH}=job,N=innerWidth<=680,zw=W*(N?.31:.28),X=[zw/2+2,W/2,W-zw/2-2];v.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ const whole=[...a,...b].every(x=>x[0]%1==0),mol=q=>q.flatMap(([n,s])=>{const o=Object.entries(atoms(s[2])).sort((p,q)=>(p[0]=='H')-(q[0]=='H')).flatMap(([e,k])=>Array(k).fill(e));return Array.from({length:n},()=>o)});
+ let A=null,B=null,M=null,rd=N?6.5:9,hA=0;const tot=whole?a.reduce((z,[n,s])=>z+n*Object.values(atoms(s[2])).reduce((p,q)=>p+q,0),0):1e9;
+ if(tot<=220){const cnt={};for(const g of mol(a))for(const e of g)cnt[e]=(cnt[e]||0)+1;const el=ORD.filter(e=>cnt[e]).flatMap(e=>{const o=[];for(let i=0;i<cnt[e];i+=PAIR[e]?2:1)o.push(Array(PAIR[e]?Math.min(2,cnt[e]-i):1).fill(e));return o});
+  for(;;rd-=.5){const p=[pack(mol(a),rd,zw),pack(el,rd,zw),pack(mol(b),rd,zw)];hA=Math.max(p[0][1],p[1][1],p[2][1]);if(hA<=(N?84:104)||rd<=2){[A,M,B]=p.map(q=>q[0]);break}}hA=Math.min(hA,118)}else hA=10;
+ const top=Math.max(0,hr,hp),bot=Math.min(0,hr,hp),y0=hA+18,y1=H-52,y=h=>top-bot<1e-9?(y0+y1)/2:y0+(top-h)/(top-bot)*(y1-y0),L=[y(hr),y(0),y(hp)],by0=X[2]-zw/2-(N?10:26);
+ const sh=(i,t,q)=>`<line x1="${X[i]-zw/2}" x2="${X[i]+zw/2}" y1="${L[i]}" y2="${L[i]}" stroke="#fff" stroke-width="4" stroke-linecap="round"/><text x="${X[i]}" y="${L[i]+22}" text-anchor="middle">${q}</text><text class="tk" x="${X[i]}" y="${L[i]+(N?38:41)}" text-anchor="middle">${t}</text>`;
+ const col=dH<0?'#ffc62e':'#7cc4ff',dn=L[2]>L[0]?1:-1,big=Math.abs(L[2]-L[0])>16;
+ v.innerHTML=`<line x1="${X[0]+zw/2}" x2="${by0+8}" y1="${L[0]}" y2="${L[0]}" stroke="#8d99b8" stroke-dasharray="3 6"/>`+(big?`<path d="M${by0} ${L[0]}V${L[2]-dn*9}" stroke="${col}" stroke-width="6" fill="none"/><path d="M${by0-10} ${L[2]-dn*14}H${by0+10}L${by0} ${L[2]}Z" fill="${col}"/>`:'')+sh(0,'Start',pm(hr)+' kJ')+sh(1,'Elements','0 kJ')+sh(2,'Products',pm(hp)+' kJ')+'<g id="gh" opacity=".22"></g><g id="at"></g>';
+ $('key').innerHTML='';if(!A){ST=null;$('play').hidden=true;$('key').textContent=whole?'Too many atoms to draw one by one.':'Use whole numbers to see the atoms.';return}
+ // pair every atom with one of the same element at each stop
+ const pos=(q,i)=>{const o={};for(const[e,x,yy]of q)(o[e]??=[]).push([X[i]+x,L[i]-6+yy]);return o},pa=pos(A,0),pm2=pos(M,1),pb=pos(B,2);ST=[];for(const e in pa)pa[e].forEach((p,i)=>ST.push([e,p,pm2[e][i],pb[e][i]]));
+ const c=(e,p)=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${rd}" fill="${EL[e][1]}" stroke="#1b2540" stroke-width="${rd>4?1.5:.7}"/>`;$('gh').innerHTML=ST.map(s=>c(s[0],s[3])).join('');$('at').innerHTML=ST.map(s=>c(s[0],s[1])).join('');
+ $('key').innerHTML=ORD.filter(e=>pa[e]).map(e=>`<span><i style="background:${EL[e][1]}"></i>${pa[e].length} ${EL[e][0]}</span>`).join('')};
+const move=(p)=>{const ez=x=>x<.5?2*x*x:1-(2-2*x)**2/2;[...$('at').children].forEach((o,i)=>{const s=ST[i],d=(i*.618%1)*.25,q=p<1?[s[1],s[2],p]:[s[2],s[3],p-1],k=ez(Math.min(1,Math.max(0,(q[2]-d)/.75))),lift=Math.sin(k*Math.PI)*-14;o.setAttribute('cx',(q[0][0]+(q[1][0]-q[0][0])*k).toFixed(1));o.setAttribute('cy',(q[0][1]+(q[1][1]-q[0][1])*k+lift).toFixed(1))})};
+$('play').onclick=()=>{if(!ST)return;cancelAnimationFrame(lraf);if(calm()){move(2);return}const t0=performance.now(),go=t=>{const s=Math.max(0,(t-t0)/1000),p=s<2?s/2:s<2.7?1:Math.min(2,1+(s-2.7)/2);move(p);if(p<2)lraf=requestAnimationFrame(go)};lraf=requestAnimationFrame(go)};
+const num=s=>{const n=String(s).trim().replace('−','-').replace(/^(-?\d*),(\d+)$/,'$1.$2');return n===''?NaN:Number(n)};
+const setK=k=>{T=k;txt=tidy(fromK[unit](k));$('t').value=txt;react();save()};
+$('t').oninput=()=>{txt=$('t').value;const n=num(txt);T=Number.isFinite(n)?toK[unit](n):NaN;react();save()};
+$('u').onchange=()=>{unit=$('u').value;if(Number.isFinite(T))txt=tidy(fromK[unit](T));$('t').value=txt;react();save()};
+let drag=false;$('r').onpointerdown=()=>{drag=true};$('r').onkeydown=()=>{drag=false};$('r').oninput=()=>{const a=+$('r').dataset.a,b=+$('r').dataset.b,p=$('r').value/1000,k=a+p*(b-a);setK(p<=0?a:p>=1?b:drag&&Math.abs(k-T0)<(b-a)*.008?T0:toK[unit](Math.round(fromK[unit](k))))};
+$('chips').onclick=e=>{const b=e.target.closest('button');if(b)choose(b.dataset.c)};
+let ct;$('copy').onclick=async()=>{let m='Copied';try{await navigator.clipboard.writeText(`${S[1]}: ${result}`)}catch{m='Copy was blocked'}$('copy').textContent=m;clearTimeout(ct);ct=setTimeout(()=>$('copy').textContent='Copy results',1800)};
+const AW={H:1.008,D:2.014,C:12.011,N:14.007,O:15.999,F:18.998,Cl:35.453,Br:79.904,S:32.06,Si:28.085};
+$('f').onsubmit=e=>{e.preventDefault();const f=$('kf').value.trim(),a=atoms(f),[H,G,En]=['h','g','s'].map(i=>num($('k'+i).value));
+ const bad=!f||f.replace(/[A-Z][a-z]?\d*/g,'')||Object.keys(a).some(k=>!EL[k])?'Write the formula with the elements C, H, O, N, S, F, Cl, Br, Si or D and plain numbers, such as C2H6O.':[H,G].some(z=>!Number.isFinite(z))?'Enter the heat of formation and the Gibbs energy as numbers.':Math.abs(H)>5000||Math.abs(G)>5000?'These values look too large. Check that they are in kJ/mol, not J/mol.':$('ks').value.trim()&&!Number.isFinite(En)?'Enter the entropy as a number, or leave it blank.':'';
+ $('ferr').textContent=bad;if(bad)return;own=['own',$('kn').value.trim()||'My substance',f,H,G,Number.isFinite(En)?En:null,null,Object.entries(a).reduce((z,[k,n])=>z+AW[k]*n,0),0,0,T0,T0,[],0,0];if(mode=='burn'&&burn(own)&&Math.abs(T-T0)>.01){T=T0;txt=tidy(fromK[unit](T0));$('t').value=txt}choose('own');$('name').scrollIntoView({block:'center'})};
+combo($('q'),$('list'),()=>S,choose,true);
+let ow=0;const ro=new ResizeObserver(()=>{if($('c').clientWidth!=ow){ow=$('c').clientWidth;LAST=null;dots();react()}});
+const all=()=>{flow=true;if(!rx.R.length)rx=burn(S)||burn(by('64-17-5'));$('t').value=txt;$('u').value=unit;$('q').value=S[1];rows();pick();flow=false;ow=$('c').clientWidth;ro.observe($('c'));save()};
+const hot=window.claude?.hot;hot?.snapshot?.(state);
+const start=d=>{let o=null;try{o=JSON.parse(localStorage.getItem('formation'))}catch{}load(d?.v?d:o);all()};
+hot?.ready?hot.ready(start):start(hot?.data);
+}</script></body></html>

@@ -1,5 +1,5 @@
 The all-properties page has its own credits in component-properties/THIRD_PARTY_LICENSES.txt.
-The rest of this file covers the eleven single-property calculators.
+The rest of this file covers the twelve single-property calculators.
 
 Constants, formulas, molecular weights and boiling points in these pages come from the
 chemicals library 1.5.2 (https://github.com/CalebBell/chemicals), under this license:
@@ -28,7 +28,7 @@ SOFTWARE.
 
 ----------------------------------------
 
-The vapor heat capacity constants come from ThermodynamicsTable.jl
+The vapor heat capacity constants and the heat of formation table come from ThermodynamicsTable.jl
 (https://github.com/JuliaPackageMirrors/ThermodynamicsTable.jl), under this license:
 
 The ThermodynamicsTable.jl package is licensed under the MIT "Expat" License:
