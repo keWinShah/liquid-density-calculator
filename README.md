@@ -1,12 +1,13 @@
 # Liquid property calculators
 
-Nine calculators for inorganic and organic substances, mostly as liquids. Eight use constants from Perry's Chemical Engineers' Handbook. Surface tension uses the VDI Heat Atlas instead, because no Perry's table for it was available.
+Ten calculators for inorganic and organic substances, mostly as liquids. Nine use constants from Perry's Chemical Engineers' Handbook. Surface tension uses the VDI Heat Atlas instead, because no Perry's table for it was available.
 
 - `index.html`: density of 345 liquids in kg/m³, g/cm³, mol/dm³ and lb/ft³, with a volume and weight converter and a float test
 - `vapor-pressure.html`: vapor pressure of 340 liquids in kPa, bar, atm, mmHg and psi, with the boiling point at any pressure the constants cover
 - `heat-capacity.html`: heat capacity of 343 liquids in kJ/(kg·K), J/(mol·K), kcal/(kg·°C) and Btu/(lb·°F), with the energy needed to heat or cool a chosen amount
 - `heat-of-vaporization.html`: heat of vaporization of 344 liquids in kJ/kg, kJ/mol, kcal/kg and Btu/lb, with the energy and time needed to evaporate a chosen amount
 - `viscosity.html`: viscosity of 337 liquids in mPa·s, Pa·s, mm²/s, cP, cSt and lb/(ft·s), with the Reynolds number and pressure loss in a pipe
+- `vapor-viscosity.html`: viscosity of 345 vapors and gases in µPa·s, Pa·s, cP, µP and lb/(ft·s), with kinematic viscosity, compared with air and the liquid, and a dust-fall test
 - `thermal-conductivity.html`: thermal conductivity of 340 liquids in W/(m·K), Btu/(h·ft·°F) and kcal/(h·m·°C), with the Prandtl number, thermal diffusivity and heat flow through a still layer
 - `vapor-thermal-conductivity.html`: thermal conductivity of 345 vapors and gases in W/(m·K), mW/(m·K), Btu/(h·ft·°F) and kcal/(h·m·°C), compared with air and the liquid, with the heat that crosses a window gap filled with each gas
 - `surface-tension.html`: surface tension of 171 liquids in mN/m, N/m, dyn/cm and lbf/ft, with the height each one climbs in a thin tube (VDI Heat Atlas data, not Perry's)
@@ -46,9 +47,13 @@ The heat needed is Cp added up over the temperature change, for the liquid only.
 
 **Heat of vaporization:** ΔHv = C1 × 10⁷ × (1 − Tr)^(C2 + C3·Tr + C4·Tr²), with Tr = T/Tc, T in K and ΔHv in J/kmol
 
-**Viscosity:** ln μ = C1 + C2/T + C3·ln T + C4·T^C5, with T in K and μ in Pa·s
+**Liquid viscosity:** ln μ = C1 + C2/T + C3·ln T + C4·T^C5, with T in K and μ in Pa·s
 
 The pipe section uses Re = density × speed × diameter / μ. Flow is treated as laminar below 2,100 and turbulent above 4,000. Pressure loss uses f = 64/Re for laminar flow and the Haaland equation for a smooth pipe in turbulent flow. Density comes from the density table.
+
+**Vapor viscosity:** μ = C1·T^C2 / (1 + C3/T + C4/T²), with T in K and μ in Pa·s, for gas at low pressure
+
+Kinematic viscosity is μ ÷ density. Density is pM/(RT) at 101.325 kPa, or at the vapor pressure where that is lower. The dust-fall test finds the steady speed of one round grain from Stokes' law, with the Cunningham correction for very small grains and the Schiller-Naumann correction for faster ones. It gives no result when the gas is too thin, or when the grain would land before reaching a steady speed.
 
 **Liquid thermal conductivity:** k = C1 + C2·T + C3·T² + C4·T³ + C5·T⁴, with T in K and k in W/(m·K)
 
@@ -74,7 +79,7 @@ With your own constants, the map estimates the boiling line as log₁₀(P/Pc) =
 
 ## Data
 
-Except for surface tension, the constants follow the 8th edition (Table 2-32 for density, Table 2-8 for vapor pressure, Table 2-153 for heat capacity, Table 2-150 for heat of vaporization, Table 2-313 for viscosity, Table 2-315 for liquid thermal conductivity, Table 2-314 for vapor thermal conductivity), taken from the open-source [chemicals](https://github.com/CalebBell/chemicals) library, version 1.5.2 (see `THIRD_PARTY_LICENSES.txt`). Other editions may differ slightly. The surface tension constants come from the VDI Heat Atlas, 2nd edition, through the same library.
+Except for surface tension, the constants follow the 8th edition (Table 2-32 for density, Table 2-8 for vapor pressure, Table 2-153 for heat capacity, Table 2-150 for heat of vaporization, Table 2-313 for liquid viscosity, Table 2-312 for vapor viscosity, Table 2-315 for liquid thermal conductivity, Table 2-314 for vapor thermal conductivity), taken from the open-source [chemicals](https://github.com/CalebBell/chemicals) library, version 1.5.2 (see `THIRD_PARTY_LICENSES.txt`). Other editions may differ slightly. The surface tension constants come from the VDI Heat Atlas, 2nd edition, through the same library.
 
 **Density checks**
 
@@ -99,11 +104,17 @@ Except for surface tension, the constants follow the 8th edition (Table 2-32 for
 - Boiling points come from the vapor pressure constants. Nine substances have none, so the page uses the chosen temperature for them.
 - Terephthalic acid is missing because the library does not include it.
 
-**Viscosity checks**
+**Liquid viscosity checks**
 
 - 213 substances were compared with up to three separately published datasets (VDI, Viswanath and Natarajan, Dutt and Prasad). The page shows a warning for 21 that differ by more than 10%, where no other source near that temperature supports the value. The remaining 124 had only basic checks.
 - Where the datasets disagree with each other, a warning is left out if one of them is within 10% of Perry's value. Hydrogen's comparison value was ignored because it is in the wrong units.
 - Missing because the library does not include them: terephthalic acid, oxalic acid, methyl isocyanate, methylsilane, dimethylsilane, deuterium, nitrogen trifluoride and silicon tetrafluoride. Glycerol is also not in the table.
+
+**Vapor viscosity checks**
+
+- All 345 substances give positive values that rise with temperature across their whole range.
+- 173 substances have a second source, the VDI Heat Atlas. They were compared at up to three temperatures: 171 agree within 5%. The other 172 had no second source.
+- The page shows a warning on the two that don't: difluoromethane (10% below) and 1-octene (6% above at 600 K).
 
 **Vapor thermal conductivity checks**
 
