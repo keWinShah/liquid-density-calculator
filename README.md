@@ -1,6 +1,10 @@
 # Liquid property calculators
 
-Ten calculators for inorganic and organic substances, mostly as liquids. Nine use constants from Perry's Chemical Engineers' Handbook. Surface tension uses the VDI Heat Atlas instead, because no Perry's table for it was available.
+One lookup page that covers everything, and ten single-property calculators.
+
+**All properties:** `component-properties/` gives the details of 9,929 components (molecular weight, CAS number, structure) and their phase, density, viscosity, heat capacity, thermal conductivity, vapor pressure and more at any temperature and pressure. Enter a mass flow to get molar and volume flow. Every output has its own unit menu.
+
+**Single-property calculators:** ten pages for inorganic and organic substances, mostly as liquids. Nine use constants from Perry's Chemical Engineers' Handbook. Surface tension uses the VDI Heat Atlas instead, because no Perry's table for it was available.
 
 - `index.html`: density of 345 liquids in kg/m³, g/cm³, mol/dm³ and lb/ft³, with a volume and weight converter and a float test
 - `vapor-pressure.html`: vapor pressure of 340 liquids in kPa, bar, atm, mmHg and psi, with the boiling point at any pressure the constants cover
@@ -13,11 +17,11 @@ Ten calculators for inorganic and organic substances, mostly as liquids. Nine us
 - `surface-tension.html`: surface tension of 171 liquids in mN/m, N/m, dyn/cm and lbf/ft, with the height each one climbs in a thin tube (VDI Heat Atlas data, not Perry's)
 - `critical-properties.html`: critical temperature, pressure, volume and density, compressibility factor and acentric factor of 345 substances, with a map of liquid, gas and supercritical regions
 
-SI units come first on every page, and temperatures start in kelvin. Other units are listed separately, and you can switch to them for input.
+SI units come first on these ten pages, and temperatures start in kelvin. Other units are listed separately, and you can switch to them for input.
 
 ## Use them
 
-Open any of the files in a browser. There is nothing to install or build, and the pages link to each other.
+Open any of the ten calculators in a browser. There is nothing to install or build, and the pages link to each other. The all-properties page loads its data files as you search, so it needs to run from a website or a local server (such as `python3 -m http.server`), not from a double-clicked file.
 
 1. Search for a substance by name, formula or CAS number.
 2. Enter a temperature in K, °C or °F.
@@ -26,6 +30,8 @@ Open any of the files in a browser. There is nothing to install or build, and th
 You can also enter your own constants.
 
 ## Equations
+
+These are for the ten single-property calculators. The all-properties page explains its own methods at the bottom of the page.
 
 **Density:** ρ = C1 / C2^[1 + (1 − T/C3)^C4], with T in K and ρ in mol/dm³
 
@@ -78,6 +84,15 @@ The height in a tube is 4·σ·cos θ / (density × g × inside diameter), where
 With your own constants, the map estimates the boiling line as log₁₀(P/Pc) = 7/3·(1 + ω)·(1 − Tc/T), and the sealed cell uses the Rackett equation for density.
 
 ## Data
+
+**All properties**
+
+- 132 common fluids use reference equations of state (from CoolProp). The rest use fitted data where it exists and estimates where it does not. Estimates are marked ≈, and each row names its source.
+- It covers pure components only, apart from air and four refrigerant blends. About 2,300 liquids have no viscosity on record.
+- Its results can differ slightly from the single-property calculators, because the sources differ.
+- CAS numbers and some densities come from CAS Common Chemistry under CC BY-NC 4.0, which does not allow commercial use. See `component-properties/THIRD_PARTY_LICENSES.txt`.
+
+**Single-property calculators**
 
 Except for surface tension, the constants follow the 8th edition (Table 2-32 for density, Table 2-8 for vapor pressure, Table 2-153 for heat capacity, Table 2-150 for heat of vaporization, Table 2-313 for liquid viscosity, Table 2-312 for vapor viscosity, Table 2-315 for liquid thermal conductivity, Table 2-314 for vapor thermal conductivity), taken from the open-source [chemicals](https://github.com/CalebBell/chemicals) library, version 1.5.2 (see `THIRD_PARTY_LICENSES.txt`). Other editions may differ slightly. The surface tension constants come from the VDI Heat Atlas, 2nd edition, through the same library.
 

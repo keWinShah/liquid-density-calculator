@@ -1,3 +1,6 @@
+The all-properties page has its own credits in component-properties/THIRD_PARTY_LICENSES.txt.
+The rest of this file covers the ten single-property calculators.
+
 Constants, formulas, molecular weights and boiling points in these pages come from the
 chemicals library 1.5.2 (https://github.com/CalebBell/chemicals), under this license:
 
