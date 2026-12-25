@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Liquid viscosity calculator</title>
-<meta name="claude:search" content="Calculator for the viscosity of 337 inorganic and organic liquids from Perry's Handbook constants. Search a substance or tap a common liquid, set a temperature, and read mPa·s, cP, Pa·s, lb/(ft·s) and kinematic viscosity. A dye experiment in a glass pipe works out the Reynolds number, smooth or turbulent flow, and pressure loss. Forest green and honey page with worked equations.">
+<meta name="claude:search" content="Calculator for the viscosity of 337 inorganic and organic liquids from Perry's Handbook constants. Search a substance or tap a common liquid, set a temperature, and read mPa·s, Pa·s and kinematic viscosity in mm²/s first, then cP, cSt and lb/(ft·s). A dye experiment in a glass pipe works out the Reynolds number, smooth or turbulent flow, and pressure loss. Forest green and honey page with worked equations.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0b1510);--ink:light-dark(#10261b,#e9f5ee);--edge:light-dark(#71897c,#71897c);--mute:light-dark(#486053,#a5c0b1);--line:light-dark(#cbdad1,#2b4236);--deep:light-dark(#164a32,#103a27);--liq:light-dark(#e0a21b,#d29a20);--hot:light-dark(#b8380f,#ff9166);--field:light-dark(#fff,#16261d);--soft:light-dark(#edf6f0,#101f17)}
@@ -34,7 +34,7 @@ input[type=range]{margin:0;padding:0;border:0;background:none;accent-color:var(-
 #say{margin:24px 0 0;font-size:18px;max-width:60ch}#out{margin:32px 0 0;display:flex;flex-wrap:wrap;gap:28px 56px;align-items:end}
 #main{font-size:clamp(56px,10vw,96px);font-weight:700;line-height:1;letter-spacing:-.03em}
 #main b{font-weight:inherit}#main span{font-size:26px;font-weight:500;letter-spacing:0}
-dl{display:flex;flex-wrap:wrap;gap:16px 40px;margin:0}dt{font-size:14px;color:var(--mute)}dd{margin:0;font-size:22px;font-weight:500}
+#oth{margin-top:20px;font-size:15px}#oth:empty{display:none}dl{display:flex;flex-wrap:wrap;gap:16px 40px;margin:0}dt{font-size:14px;color:var(--mute)}dd{margin:0;font-size:22px;font-weight:500}
 #msg{margin:24px 0 0;font-size:18px;color:var(--hot);font-weight:500}#msg:empty{display:none}
 #fix,#copy{width:auto;margin-top:16px}
 svg{display:block;width:100%;height:380px;margin-top:48px;touch-action:pan-y;cursor:crosshair}
@@ -68,14 +68,14 @@ nav{position:relative;display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}na
 @media(max-width:680px){.bench{grid-template-columns:minmax(0,1fr);gap:28px}#lab .row{grid-template-columns:minmax(0,1fr)}#scene{max-width:300px;margin:auto}}
 @media(max-width:680px){header{padding-block:32px 100px}main>section{padding-block:40px}#calc{padding-top:0}#card{padding:20px}.two{grid-template-columns:minmax(0,1fr);gap:24px}svg{height:300px}}
 </style></head><body>
-<header><svg class="wv b" viewBox="0 0 2400 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30Q75 0 150 30Q225 60 300 30Q375 0 450 30Q525 60 600 30Q675 0 750 30Q825 60 900 30Q975 0 1050 30Q1125 60 1200 30Q1275 0 1350 30Q1425 60 1500 30Q1575 0 1650 30Q1725 60 1800 30Q1875 0 1950 30Q2025 60 2100 30Q2175 0 2250 30Q2325 60 2400 30V60H0Z"/></svg><svg class="wv" viewBox="0 0 2400 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30Q75 0 150 30Q225 60 300 30Q375 0 450 30Q525 60 600 30Q675 0 750 30Q825 60 900 30Q975 0 1050 30Q1125 60 1200 30Q1275 0 1350 30Q1425 60 1500 30Q1575 0 1650 30Q1725 60 1800 30Q1875 0 1950 30Q2025 60 2100 30Q2175 0 2250 30Q2325 60 2400 30V60H0Z"/></svg><nav aria-label="Calculators"><a href="index.html">Density</a><a href="vapor-pressure.html">Vapor pressure</a><a href="heat-capacity.html">Heat capacity</a><a href="heat-of-vaporization.html">Heat of vaporization</a><a href="viscosity.html" aria-current="page">Viscosity</a><a href="thermal-conductivity.html">Thermal conductivity</a><a href="surface-tension.html">Surface tension</a></nav><h1>Liquid viscosity calculator</h1><p>Constants from Perry’s Chemical Engineers’ Handbook, “Viscosity of Inorganic and Organic Liquids”</p></header>
+<header><svg class="wv b" viewBox="0 0 2400 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30Q75 0 150 30Q225 60 300 30Q375 0 450 30Q525 60 600 30Q675 0 750 30Q825 60 900 30Q975 0 1050 30Q1125 60 1200 30Q1275 0 1350 30Q1425 60 1500 30Q1575 0 1650 30Q1725 60 1800 30Q1875 0 1950 30Q2025 60 2100 30Q2175 0 2250 30Q2325 60 2400 30V60H0Z"/></svg><svg class="wv" viewBox="0 0 2400 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30Q75 0 150 30Q225 60 300 30Q375 0 450 30Q525 60 600 30Q675 0 750 30Q825 60 900 30Q975 0 1050 30Q1125 60 1200 30Q1275 0 1350 30Q1425 60 1500 30Q1575 0 1650 30Q1725 60 1800 30Q1875 0 1950 30Q2025 60 2100 30Q2175 0 2250 30Q2325 60 2400 30V60H0Z"/></svg><nav aria-label="Calculators"><a href="index.html">Density</a><a href="vapor-pressure.html">Vapor pressure</a><a href="heat-capacity.html">Heat capacity</a><a href="heat-of-vaporization.html">Heat of vaporization</a><a href="viscosity.html" aria-current="page">Viscosity</a><a href="thermal-conductivity.html">Thermal conductivity</a><a href="surface-tension.html">Surface tension</a><a href="critical-properties.html">Critical properties</a></nav><h1>Liquid viscosity calculator</h1><p>Constants from Perry’s Chemical Engineers’ Handbook, “Viscosity of Inorganic and Organic Liquids”</p></header>
 <main>
 <section id="calc"><div id="card"><div class="two">
 <div><label for="q">Substance</label><div id="pick"><input id="q" type="text" role="combobox" aria-expanded="false" aria-controls="list" aria-autocomplete="list" placeholder="Name, formula or CAS number" autocomplete="off" spellcheck="false"><div id="list" role="listbox" aria-label="Substances" hidden></div></div></div>
-<div><label for="t">Temperature</label><div class="temp"><input id="t" inputmode="text" autocomplete="off"><select id="u" aria-label="Temperature unit"><option value="C">°C</option><option value="K">K</option><option value="F">°F</option></select></div></div>
+<div><label for="t">Temperature</label><div class="temp"><input id="t" inputmode="text" autocomplete="off"><select id="u" aria-label="Temperature unit"><option value="K">K</option><option value="C">°C</option><option value="F">°F</option></select></div></div>
 </div><div class="chips" id="chips" aria-label="Common liquids"></div></div></section>
 <section style="padding-top:0"><h2 id="name"></h2><p class="mute" id="meta"></p>
-<div id="out"><div id="main"></div><dl id="alt"></dl></div><p id="say"></p><p id="msg" role="status"></p><div id="live" class="sr" aria-live="polite"></div><button id="fix" type="button" hidden></button> <button id="copy" type="button">Copy result</button>
+<div id="out"><div id="main"></div><dl id="alt"></dl></div><p class="mute" id="oth"></p><p id="say"></p><p id="msg" role="status"></p><div id="live" class="sr" aria-live="polite"></div><button id="fix" type="button" hidden></button> <button id="copy" type="button">Copy result</button>
 <svg id="c" role="img" aria-label="Viscosity against temperature, on a logarithmic viscosity scale"><clipPath id="box"><rect id="bx"/></clipPath><rect id="gas" fill="var(--soft)"/><g clip-path="url(#box)"><path id="liq" fill="var(--liq)" opacity=".38"/></g><g id="ax"></g><g clip-path="url(#box)"><path id="edge" fill="none" stroke="var(--deep)" stroke-width="3" style="stroke:light-dark(#164a32,#e0a21b)"/></g><g id="mk"><line stroke="var(--mute)" stroke-width="2"/><circle class="halo" r="8"/><circle r="8" fill="var(--hot)" stroke="var(--bg)" stroke-width="3"/></g></svg>
 <div style="margin-top:24px"><label for="r">Slide to change the temperature</label><input id="r" type="range" min="0" max="1000"><div class="ends"><span id="lo"></span><span id="hi"></span></div></div></section>
 <section id="lab"><div class="bench"><svg id="scene" viewBox="0 0 400 300" role="img" aria-label="Glass pipe with a thread of dye that stays straight in smooth flow and breaks up in turbulent flow">
@@ -442,10 +442,10 @@ const tidy=x=>String(+x.toFixed(2)),sig=(x,n=5)=>x&&(Math.abs(x)<.001||Math.abs(
 const lnM=(s,T)=>s[3]+s[4]/T+s[5]*Math.log(T)+s[6]*T**s[7],cP=(s,T)=>Math.exp(lnM(s,T))*1000;
 const den=(s,T)=>{const d=s[10];if(typeof d=='number')return d;const[m,a,b,c,e,g,h]=d;if(h!=null){const y=1-Math.min(T,g)/g;return m*(a+b*y**.35+c*y**(2/3)+e*y+h*y**(4/3))}return m*a/b**(1+(1-Math.min(T,c)/c)**e)};
 const WATER=cP(D.find(r=>r[0]=='7732-18-5'),293.15);
-let S=D.find(r=>r[0]=='64-17-5'),T=298.15,txt='25',unit='C',lab={d:'16',du:'mm',v:'1',vu:'m/s'};
-let result='';const state=()=>({s:S,T,txt,unit,lab});
+let S=D.find(r=>r[0]=='64-17-5'),T=298.15,txt='298.15',unit='K',lab={d:'16',du:'mm',v:'1',vu:'m/s'};
+let result='';const state=()=>({s:S,T,txt,unit,lab,si:1});
 const save=()=>{try{localStorage.setItem('viscosity',JSON.stringify(state()))}catch{}};
-const load=d=>{if(d&&Array.isArray(d.s)&&d.s.length>=11&&U[d.unit]){S=D.find(r=>r[0]&&r[0]==d.s[0])||d.s;T=d.T;txt=String(d.txt);unit=d.unit;if(T==null)T=NaN;if(d.lab)lab={...lab,...d.lab}}};
+const load=d=>{if(d&&Array.isArray(d.s)&&d.s.length>=11&&U[d.unit]){S=D.find(r=>r[0]&&r[0]==d.s[0])||d.s;T=d.T;txt=String(d.txt);unit=d.unit;if(T==null)T=NaN;if(!d.si&&unit!='K'){unit='K';if(T>0)txt=tidy(T)}if(d.lab&&d.si)lab={...lab,...d.lab}}};
 let on=-1,typed=false;
 const list=()=>{const q=typed?$('q').value.trim().toLowerCase():'',m=D.filter(r=>!q||(r[1]+' '+r[2]+' '+r[0]).toLowerCase().includes(q));
  if(q)m.sort((a,b)=>{const k=r=>r[1].toLowerCase()==q||r[2].toLowerCase()==q?0:r[1].toLowerCase().startsWith(q)?1:2;return k(a)-k(b)});
@@ -471,11 +471,11 @@ const show=()=>{const f=fromK[unit],n=U[unit],lo=S[8],hi=S[9],e=1e-6;let msg='',
  else if(S.length>11)msg=`Check this one: at ${neg(tidy(f(S[11])))} ${n}, Perry’s value is ${Math.abs(S[12])}% ${S[12]>0?'above':'below'} separately published data (${S[13]}).`;
  $('msg').textContent=msg;$('fix').hidden=fix==null;if(fix!=null){$('fix').textContent=`Use ${neg(tidy(f(fix)))} ${n}`;$('fix').onclick=()=>{flow=true;setK(fix)}}
  if(ok){const p=cP(S,k),r=den(S,k),w=p/WATER;result=sig(p)+' mPa·s';count(p);
-  $('say').textContent=`${S[1]} at this temperature `+(w>1.05?`is ${w<100?sig(w,2):Math.round(+w.toPrecision(2)).toLocaleString('en-US')} times as viscous as water at 20 °C.`:w<.95?`has ${sig(w*100,2)}% of the viscosity of water at 20 °C.`:'is about as viscous as water at 20 °C.');
-  $('alt').innerHTML=[['cP',sig(p)],['Pa·s',sig(p/1000)],['lb/(ft·s)',sig(p*6.719690e-4)],['Kinematic, mm²/s (cSt)',sig(p/r*1000)]].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+  $('say').textContent=`${S[1]} at this temperature `+(w>1.05?`is ${w<100?sig(w,2):Math.round(+w.toPrecision(2)).toLocaleString('en-US')} times as viscous as water at ${neg(tidy(f(293.15)))} ${n}.`:w<.95?`has ${sig(w*100,2)}% of the viscosity of water at ${neg(tidy(f(293.15)))} ${n}.`:`is about as viscous as water at ${neg(tidy(f(293.15)))} ${n}.`);
+  $('alt').innerHTML=[['Pa·s',sig(p/1000)],['Kinematic, mm²/s',sig(p/r*1000)]].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');$('oth').textContent='Other units: '+[['cP',sig(p)],['cSt',sig(p/r*1000)],['lb/(ft·s)',sig(p*6.719690e-4)]].map(([a,b])=>b+' '+a).join(', ');
   const K=tidy(k),c=x=>x&&Math.abs(x)<.001||Math.abs(x)>=1e6?sci(x,x.toExponential().split('e')[0].replace(/\D/g,'').length):String(Math.abs(x)),t=(x,s)=>x?` ${x<0?'−':'+'} ${c(Math.abs(x))}${s}`:'',L=neg(lnM(S,k).toFixed(5));
   $('work').innerHTML=`<p class="eq">ln μ = C1 + C2/T + C3·ln T + C4·T<sup>C5</sup></p><p class="eq">ln μ = ${neg(S[3])}${t(S[4],'/'+K)}${t(S[5],'·ln '+K)}${t(S[6],'·'+K+'<sup>'+neg(S[7])+'</sup>')} = ${L}</p><p class="eq">μ = e<sup>${L}</sup> = ${sig(p/1000)} Pa·s = ${sig(p)} mPa·s</p><p class="eq">Kinematic viscosity = μ/density = ${sig(p/1000)}/${sig(r)} = ${sig(p/r/1000)} m²/s</p><p class="mute">T is in K and μ in Pa·s. Density is in kg/m³${typeof S[10]=='number'?'':', from Perry’s density table'}. Constants valid from ${lo} to ${hi} K (${neg(tidy(fromK.C(lo)))} to ${neg(tidy(fromK.C(hi)))} °C).</p>`}
- else{cancelAnimationFrame(nraf);result='';shown=0;$('main').textContent='No result';$('say').textContent='';$('alt').innerHTML=$('work').innerHTML=''}
+ else{cancelAnimationFrame(nraf);result='';shown=0;$('main').textContent='No result';$('say').textContent='';$('oth').textContent='';$('alt').innerHTML=$('work').innerHTML=''}
  clearTimeout(lt);lt=setTimeout(()=>$('live').textContent=result&&S[1]+' '+result,600);draw();flow=false;bench();save()};
 let X,Y=[],raf=0,nraf=0,shown=0,flow=false,still=false,lt;
 try{still=localStorage.getItem('density-still')=='1'}catch{}
@@ -516,9 +516,9 @@ const bench=()=>{stop();const{d,v}=flowNow();for(const b of $('places').children
  if(!result){no('Set a temperature above that Perry’s constants cover.');return}if(!(d>0)){no('Enter a pipe diameter above zero.');return}if(!(v>0)){no('Enter a flow speed above zero.');return}
  const mu=cP(S,T)/1000,r=den(S,T),re=r*v*d/mu;mode=re<2100?0:re<=4000?1:2;dye();$('play').hidden=false;$('ptr').style.display='';$('ptr').style.transform=`translateX(${(20+360/7*Math.min(7,Math.max(0,Math.log10(re)))).toFixed(1)}px)`;
  $('q1').textContent=re<1?sig(re,3):(+re.toPrecision(3)).toLocaleString('en-US');const L=v*Math.PI*d*d/4*60000;
- $('q2').textContent=`is the Reynolds number for ${low()} at ${neg(tidy(fromK[unit](T)))} ${U[unit]}. The flow is ${['smooth (laminar)','in between, switching between smooth and turbulent','turbulent'][mode]}, carrying ${L<1e4?sig(L,3)+' L':sig(L/1000,3)+' m³'} per minute.`;
+ $('q2').textContent=`is the Reynolds number for ${low()} at ${neg(tidy(fromK[unit](T)))} ${U[unit]}. The flow is ${['smooth (laminar)','in between, switching between smooth and turbulent','turbulent'][mode]}, carrying ${sig(L/6e4,3)} m³/s. Other units: ${L>=1e3?(+L.toPrecision(3)).toLocaleString('en-US'):sig(L,3)} L per minute.`;
  const fr=mode?(-1.8*Math.log10(6.9/re))**-2:64/re,kp=fr*r*v*v/2/d*100/1000;
- $('q3').textContent=mode==1?'Pressure loss is hard to predict in this range.':`A smooth pipe loses about ${sig(kp,3)} kPa (${sig(kp*.1450377,3)} psi) of pressure every 100 m.`};
+ $('q3').textContent=mode==1?'Pressure loss is hard to predict in this range.':`A smooth pipe loses about ${sig(kp,3)} kPa of pressure every 100 m. Other units: ${sig(kp*.1450377,3)} psi.`};
 $('play').onclick=()=>{stop();if(calm()||!result)return;const t0=performance.now(),{v}=flowNow(),sp=Math.min(9,Math.max(3,5+2*Math.log10(v)));let last=t0;const go=t=>{const e=Math.max(0,t-t0)/1000;phase+=Math.max(0,t-last)/1000*sp;last=t;$('front').setAttribute('width',Math.min(312,e*sp*45));if(mode)dye();if(e<9)lraf=requestAnimationFrame(go);else stop()};lraf=requestAnimationFrame(go)};
 const sync=()=>{$('m1').value=lab.d;$('mu').value=lab.du;$('w1').value=lab.v;$('wu').value=lab.vu};
 $('places').onclick=e=>{const b=e.target.closest('button');if(!b)return;const p=PL[b.dataset.i];lab.d=String(+(p[1]*.001/DU[lab.du]).toPrecision(5));lab.v=String(+(p[2]/VU[lab.vu]).toPrecision(5));sync();bench();save()};

@@ -1,21 +1,24 @@
 # Liquid property calculators
 
-Seven calculators for inorganic and organic liquids. Six use constants from Perry's Chemical Engineers' Handbook. Surface tension uses the VDI Heat Atlas instead, because no Perry's table for it was available.
+Eight calculators for inorganic and organic liquids. Seven use constants from Perry's Chemical Engineers' Handbook. Surface tension uses the VDI Heat Atlas instead, because no Perry's table for it was available.
 
 - `index.html`: density of 345 liquids in kg/m³, g/cm³, mol/dm³ and lb/ft³, with a volume and weight converter and a float test
 - `vapor-pressure.html`: vapor pressure of 340 liquids in kPa, bar, atm, mmHg and psi, with the boiling point at any pressure the constants cover
 - `heat-capacity.html`: heat capacity of 343 liquids in kJ/(kg·K), J/(mol·K), kcal/(kg·°C) and Btu/(lb·°F), with the energy needed to heat or cool a chosen amount
 - `heat-of-vaporization.html`: heat of vaporization of 344 liquids in kJ/kg, kJ/mol, kcal/kg and Btu/lb, with the energy and time needed to evaporate a chosen amount
-- `viscosity.html`: viscosity of 337 liquids in mPa·s, cP, Pa·s, lb/(ft·s) and mm²/s, with the Reynolds number and pressure loss in a pipe
+- `viscosity.html`: viscosity of 337 liquids in mPa·s, Pa·s, mm²/s, cP, cSt and lb/(ft·s), with the Reynolds number and pressure loss in a pipe
 - `thermal-conductivity.html`: thermal conductivity of 340 liquids in W/(m·K), Btu/(h·ft·°F) and kcal/(h·m·°C), with the Prandtl number, thermal diffusivity and heat flow through a still layer
-- `surface-tension.html`: surface tension of 171 liquids in mN/m, dyn/cm, N/m and lbf/ft, with the height each one climbs in a thin tube (VDI Heat Atlas data, not Perry's)
+- `surface-tension.html`: surface tension of 171 liquids in mN/m, N/m, dyn/cm and lbf/ft, with the height each one climbs in a thin tube (VDI Heat Atlas data, not Perry's)
+- `critical-properties.html`: critical temperature, pressure, volume and density, compressibility factor and acentric factor of 345 substances, with a map of liquid, gas and supercritical regions
+
+SI units come first on every page, and temperatures start in kelvin. Other units are listed separately, and you can switch to them for input.
 
 ## Use them
 
 Open any of the files in a browser. There is nothing to install or build, and the pages link to each other.
 
 1. Search for a substance by name, formula or CAS number.
-2. Enter a temperature in °C, K or °F.
+2. Enter a temperature in K, °C or °F.
 3. Read the result, with the worked calculation below it.
 
 You can also enter your own constants.
@@ -53,6 +56,16 @@ The Prandtl number is Cp·μ/k and thermal diffusivity is k/(density × Cp), usi
 **Surface tension:** σ = A × (1 − Tr)^(B + C·Tr + D·Tr² + E·Tr³), with Tr = T/Tc, T in K and σ in N/m
 
 The height in a tube is 4·σ·cos θ / (density × g × inside diameter), where θ is the contact angle and density comes from Perry's density table. It ignores the weight of the vapor, so it reads low near the critical point.
+
+**Critical properties**, worked out from Perry's density and vapor pressure constants:
+
+- Tc is the end point of both equations, and the two tables agree for every substance in both.
+- Critical density is C1/C2 of the density equation (C1 for water), and Vc = 1/critical density.
+- Pc is the vapor pressure equation at Tc.
+- Zc = Pc·Vc/(R·Tc)
+- ω = −1 − log₁₀(P at 0.7·Tc / Pc)
+
+With your own constants, the map estimates the boiling line as log₁₀(P/Pc) = 7/3·(1 + ω)·(1 − Tc/T), and the sealed cell uses the Rackett equation for density.
 
 ## Data
 
@@ -95,8 +108,14 @@ Except for surface tension, the constants follow the 8th edition (Table 2-32 for
 **Surface tension checks**
 
 - 147 substances were compared with one or more other published datasets (Jasper, Mulero and Somayajulu), and 134 agreed within 5% with at least one of them. The page shows a warning for the other 13. The remaining 24 had only basic checks.
-- Water reads about 1% high: 72.8 mN/m at 25 °C, against the standard 72.0.
+- Water reads about 1% high: 72.8 mN/m at 298.15 K (25 °C), against the standard 72.0.
 - Only substances that are also in the density list are included.
+
+**Critical properties checks**
+
+- These values are worked out, not copied from the critical constants table that Perry's prints, so the last digit may differ from it.
+- They were compared with other published data (IUPAC, CRC, Mathews, NIST, PSRK, Passut and Danner). At least one source agreed within 1% on Tc for 283 of 301 substances, within 5% on Pc for 270 of 290, within 10% on Vc for 282 of 295, and within 0.03 on the acentric factor for 236 of 285. The page shows a warning on the 75 substances that differ on something. 43 substances had no second source.
+- 2-butanol, 2-pentanol, 2-hexanol, 2-octanol and 2-nonanol have no Pc, Zc or acentric factor, because the library's copy of the vapor pressure table doesn't include them.
 
 **Other values**
 

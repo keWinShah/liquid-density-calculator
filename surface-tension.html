@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Liquid surface tension calculator</title>
-<meta name="claude:search" content="Calculator for the surface tension of 171 liquids from VDI Heat Atlas constants. Search a substance or tap a common liquid, set a temperature, and read mN/m, dyn/cm, N/m and lbf/ft. An animated thin tube shows how high the liquid climbs by capillary action next to water, for any tube width and contact angle. Bronze and amber page with worked equations.">
+<meta name="claude:search" content="Calculator for the surface tension of 171 liquids from VDI Heat Atlas constants. Search a substance or tap a common liquid, set a temperature, and read mN/m and N/m first, then dyn/cm and lbf/ft. An animated thin tube shows how high the liquid climbs by capillary action next to water, for any tube width and contact angle. Bronze and amber page with worked equations.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#14100a);--ink:light-dark(#2a1c05,#f6efe0);--edge:light-dark(#8a7751,#93825f);--mute:light-dark(#655535,#c9bb9d);--line:light-dark(#e2d9c6,#453820);--deep:light-dark(#694400,#4a3000);--liq:light-dark(#e3a52e,#c98f26);--hot:light-dark(#a83208,#ffb066);--field:light-dark(#fff,#221b10);--soft:light-dark(#f7f3ea,#1c160c)}
@@ -34,7 +34,7 @@ input[type=range]{margin:0;padding:0;border:0;background:none;accent-color:var(-
 #out{margin:32px 0 0;display:flex;flex-wrap:wrap;gap:28px 56px;align-items:end}
 #main{font-size:clamp(56px,10vw,96px);font-weight:700;line-height:1;letter-spacing:-.03em}
 #main b{font-weight:inherit}#main span{font-size:26px;font-weight:500;letter-spacing:0}
-dl{display:flex;flex-wrap:wrap;gap:16px 40px;margin:0}dt{font-size:14px;color:var(--mute)}dd{margin:0;font-size:22px;font-weight:500}
+#oth{margin-top:20px;font-size:15px}#oth:empty{display:none}dl{display:flex;flex-wrap:wrap;gap:16px 40px;margin:0}dt{font-size:14px;color:var(--mute)}dd{margin:0;font-size:22px;font-weight:500}
 #msg{margin:24px 0 0;font-size:18px;color:var(--hot);font-weight:500}#msg:empty{display:none}
 #fix,#copy{width:auto;margin-top:16px}
 svg{display:block;width:100%;height:380px;margin-top:48px;touch-action:pan-y;cursor:crosshair}
@@ -70,14 +70,14 @@ nav{position:relative;display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}na
 @media(max-width:680px){.bench{grid-template-columns:minmax(0,1fr);gap:28px}#scene{max-width:290px;margin:auto}#lab .row>.w{grid-column:1/-1}}
 @media(max-width:680px){header{padding-block:32px 100px}main>section{padding-block:40px}#calc{padding-top:0}#card{padding:20px}.two{grid-template-columns:minmax(0,1fr);gap:24px}svg{height:300px}}
 </style></head><body>
-<header><svg class="wv b" viewBox="0 0 2400 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30Q75 0 150 30Q225 60 300 30Q375 0 450 30Q525 60 600 30Q675 0 750 30Q825 60 900 30Q975 0 1050 30Q1125 60 1200 30Q1275 0 1350 30Q1425 60 1500 30Q1575 0 1650 30Q1725 60 1800 30Q1875 0 1950 30Q2025 60 2100 30Q2175 0 2250 30Q2325 60 2400 30V60H0Z"/></svg><svg class="wv" viewBox="0 0 2400 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30Q75 0 150 30Q225 60 300 30Q375 0 450 30Q525 60 600 30Q675 0 750 30Q825 60 900 30Q975 0 1050 30Q1125 60 1200 30Q1275 0 1350 30Q1425 60 1500 30Q1575 0 1650 30Q1725 60 1800 30Q1875 0 1950 30Q2025 60 2100 30Q2175 0 2250 30Q2325 60 2400 30V60H0Z"/></svg><nav aria-label="Calculators"><a href="index.html">Density</a><a href="vapor-pressure.html">Vapor pressure</a><a href="heat-capacity.html">Heat capacity</a><a href="heat-of-vaporization.html">Heat of vaporization</a><a href="viscosity.html">Viscosity</a><a href="thermal-conductivity.html">Thermal conductivity</a><a href="surface-tension.html" aria-current="page">Surface tension</a></nav><h1>Liquid surface tension calculator</h1><p>Constants from the VDI Heat Atlas. This page is not from Perry’s Handbook, unlike the other six</p></header>
+<header><svg class="wv b" viewBox="0 0 2400 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30Q75 0 150 30Q225 60 300 30Q375 0 450 30Q525 60 600 30Q675 0 750 30Q825 60 900 30Q975 0 1050 30Q1125 60 1200 30Q1275 0 1350 30Q1425 60 1500 30Q1575 0 1650 30Q1725 60 1800 30Q1875 0 1950 30Q2025 60 2100 30Q2175 0 2250 30Q2325 60 2400 30V60H0Z"/></svg><svg class="wv" viewBox="0 0 2400 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30Q75 0 150 30Q225 60 300 30Q375 0 450 30Q525 60 600 30Q675 0 750 30Q825 60 900 30Q975 0 1050 30Q1125 60 1200 30Q1275 0 1350 30Q1425 60 1500 30Q1575 0 1650 30Q1725 60 1800 30Q1875 0 1950 30Q2025 60 2100 30Q2175 0 2250 30Q2325 60 2400 30V60H0Z"/></svg><nav aria-label="Calculators"><a href="index.html">Density</a><a href="vapor-pressure.html">Vapor pressure</a><a href="heat-capacity.html">Heat capacity</a><a href="heat-of-vaporization.html">Heat of vaporization</a><a href="viscosity.html">Viscosity</a><a href="thermal-conductivity.html">Thermal conductivity</a><a href="surface-tension.html" aria-current="page">Surface tension</a><a href="critical-properties.html">Critical properties</a></nav><h1>Liquid surface tension calculator</h1><p>Constants from the VDI Heat Atlas. This page is not from Perry’s Handbook, unlike the other six</p></header>
 <main>
 <section id="calc"><div id="card"><div class="two">
 <div><label for="q">Substance</label><div id="pick"><input id="q" type="text" role="combobox" aria-expanded="false" aria-controls="list" aria-autocomplete="list" placeholder="Name, formula or CAS number" autocomplete="off" spellcheck="false"><div id="list" role="listbox" aria-label="Substances" hidden></div></div></div>
-<div><label for="t">Temperature</label><div class="temp"><input id="t" inputmode="text" autocomplete="off"><select id="u" aria-label="Temperature unit"><option value="C">°C</option><option value="K">K</option><option value="F">°F</option></select></div></div>
+<div><label for="t">Temperature</label><div class="temp"><input id="t" inputmode="text" autocomplete="off"><select id="u" aria-label="Temperature unit"><option value="K">K</option><option value="C">°C</option><option value="F">°F</option></select></div></div>
 </div><div class="chips" id="chips" aria-label="Common liquids"></div></div></section>
 <section style="padding-top:0"><h2 id="name"></h2><p class="mute" id="meta"></p>
-<div id="out"><div id="main"></div><dl id="alt"></dl></div><p id="say"></p><p id="msg" role="status"></p><div id="live" class="sr" aria-live="polite"></div><button id="fix" type="button" hidden></button> <button id="copy" type="button">Copy result</button>
+<div id="out"><div id="main"></div><dl id="alt"></dl></div><p class="mute" id="oth"></p><p id="say"></p><p id="msg" role="status"></p><div id="live" class="sr" aria-live="polite"></div><button id="fix" type="button" hidden></button> <button id="copy" type="button">Copy result</button>
 <svg id="c" role="img" aria-label="Surface tension against temperature"><path id="liq" fill="var(--liq)" opacity=".75"/><g id="ax"></g><path id="edge" fill="none" stroke="var(--ink)" stroke-width="3"/><g id="mk"><line stroke="var(--bg)" stroke-width="2"/><circle class="halo" r="8"/><circle r="8" fill="var(--ink)" stroke="var(--bg)" stroke-width="3"/></g></svg>
 <div style="margin-top:24px"><label for="r">Slide to change the temperature</label><input id="r" type="range" min="0" max="1000"><div class="ends"><span id="lo"></span><span id="hi"></span></div></div></section>
 <section id="lab"><div class="bench"><svg id="scene" viewBox="0 0 400 420" role="img" aria-label="Thin tube standing in the liquid, next to the same tube in water"><g id="rule"></g><g id="g1"></g><g id="g2"></g></svg>
@@ -91,7 +91,7 @@ nav{position:relative;display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}na
 <p class="mute">For a substance not in the list, or values from another source. Same equation: σ = A·(1 − Tr)<sup>B + C·Tr + D·Tr² + E·Tr³</sup>, with Tr = T/Tc, σ and A in N/m and T in K. Enter 0 for constants your table leaves blank. Density is only for the tube and can stay empty. The fields start with the selected substance.</p>
 <form id="f"><div class="grid" id="fg"></div><p id="ferr" role="alert" style="color:var(--hot)"></p><button>Calculate with these</button></form></details></section>
 </main>
-<footer><p>Surface tension is the pull that makes a liquid’s surface act like a stretched skin. It falls as the liquid warms and reaches zero at the critical point, where liquid and gas become the same.</p><p>Constants are from the VDI Heat Atlas, 2nd edition (2010). Water reads about 1% high: 72.8 mN/m at 25 °C, against the standard 72.0. Check any value against your own source before using it for design.</p><p>The tube height uses the liquid’s density from Perry’s table and ignores the weight of the vapor, so it reads low near the critical point.</p><button id="still" type="button" aria-pressed="false">Pause animations</button></footer>
+<footer><p>Surface tension is the pull that makes a liquid’s surface act like a stretched skin. It falls as the liquid warms and reaches zero at the critical point, where liquid and gas become the same.</p><p>Constants are from the VDI Heat Atlas, 2nd edition (2010). Water reads about 1% high: 72.8 mN/m at 298.15 K (25 °C), against the standard 72.0. Check any value against your own source before using it for design.</p><p>The tube height uses the liquid’s density from Perry’s table and ignores the weight of the vapor, so it reads low near the critical point.</p><button id="still" type="button" aria-pressed="false">Pause animations</button></footer>
 <script>{
 const D=[
 ["75-07-0","Acetaldehyde","C2H4O",0.07272,1.22767,0.0,0.0,0.0,150.15,466.05,[44.053,1.6994,0.26167,466.0,0.2913,150.15,466.0]],
@@ -280,10 +280,10 @@ const st=(s,T)=>{const r=T/s[9];return r>=1-1e-9?0:1000*s[3]*(1-r)**ex(s,r)};
 // kg/m3 from Perry's density table, or null outside its range
 const den=(s,T)=>{const d=s[10];if(!Array.isArray(d))return d>0?d:null;const[m,a,b,c,e,lo,hi,h]=d;if(T<lo-1||T>hi)return null;if(h!=null){const y=1-T/hi;return m*(a+b*y**.35+c*y**(2/3)+e*y+h*y**(4/3))}return m*a/b**(1+(1-T/c)**e)};
 const WS=D.find(r=>r[0]=='7732-18-5'),WATER=st(WS,298.15),G=9.80665;
-let S=D.find(r=>r[0]=='64-17-5'),T=298.15,txt='25',unit='C',lab={m:'1',u:'mm',a:'0'};
-let result='';const state=()=>({s:S,T,txt,unit,lab});
+let S=D.find(r=>r[0]=='64-17-5'),T=298.15,txt='298.15',unit='K',lab={m:'1',u:'mm',a:'0'};
+let result='';const state=()=>({s:S,T,txt,unit,lab,si:1});
 const save=()=>{try{localStorage.setItem('surface',JSON.stringify(state()))}catch{}};
-const load=d=>{if(d&&Array.isArray(d.s)&&d.s.length>=11&&U[d.unit]){S=D.find(r=>r[0]&&r[0]==d.s[0])||d.s;T=d.T;txt=String(d.txt);unit=d.unit;if(T==null)T=NaN;if(d.lab)lab={m:String(d.lab.m),u:d.lab.u,a:String(d.lab.a)}}};
+const load=d=>{if(d&&Array.isArray(d.s)&&d.s.length>=11&&U[d.unit]){S=D.find(r=>r[0]&&r[0]==d.s[0])||d.s;T=d.T;txt=String(d.txt);unit=d.unit;if(T==null)T=NaN;if(!d.si&&unit!='K'){unit='K';if(T>0)txt=tidy(T)}if(d.lab&&d.si)lab={m:String(d.lab.m),u:d.lab.u,a:String(d.lab.a)}}};
 let on=-1,typed=false;
 const list=()=>{const q=typed?$('q').value.trim().toLowerCase():'',m=D.filter(r=>!q||(r[1]+' '+r[2]+' '+r[0]).toLowerCase().includes(q));
  if(q)m.sort((a,b)=>{const k=r=>r[1].toLowerCase()==q||r[2].toLowerCase()==q?0:r[1].toLowerCase().startsWith(q)?1:2;return k(a)-k(b)});
@@ -309,10 +309,10 @@ const show=()=>{const f=fromK[unit],n=U[unit],lo=S[8],hi=S[9],e=1e-6;let msg='',
  else if(S.length>11)msg=`Check this one: at ${neg(tidy(f(S[11])))} ${n}, the VDI value is ${Math.abs(S[12])}% ${S[12]>0?'above':'below'} separately published data (${S[13]}).`;
  $('msg').textContent=msg;$('fix').hidden=fix==null;if(fix!=null){$('fix').textContent=`Use ${neg(tidy(f(fix)))} ${n}`;$('fix').onclick=()=>{flow=true;setK(fix)}}
  if(ok){const pc=v/WATER,r=k/hi,K=tidy(k),x=ex(S,r);result=sig(v)+' mN/m';count(v);
-  $('say').textContent=v<1e-9?'At the critical point liquid and gas become the same, so the surface disappears.':`${S[1]} at this temperature has `+(pc>1.03?`${sig(pc,3)} times the surface tension of water at 25 °C.`:pc<.97?`${pc<.01?'less than 1':sig(pc*100,2)}% of the surface tension of water at 25 °C.`:'about the same surface tension as water at 25 °C.');
-  $('alt').innerHTML=[['dyn/cm',sig(v)],['N/m',sig(v/1000)],['lbf/ft',sig(v*6.8521766e-5)]].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+  $('say').textContent=v<1e-9?'At the critical point liquid and gas become the same, so the surface disappears.':`${S[1]} at this temperature has `+(pc>1.03?`${sig(pc,3)} times the surface tension of water at ${neg(tidy(f(298.15)))} ${n}.`:pc<.97?`${pc<.01?'less than 1':sig(pc*100,2)}% of the surface tension of water at ${neg(tidy(f(298.15)))} ${n}.`:`about the same surface tension as water at ${neg(tidy(f(298.15)))} ${n}.`);
+  $('alt').innerHTML=[['N/m',sig(v/1000)]].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');$('oth').textContent='Other units: '+[['dyn/cm',sig(v)],['lbf/ft',sig(v*6.8521766e-5)]].map(([a,b])=>b+' '+a).join(', ');
   $('work').innerHTML=`<p class="eq">σ = A·(1 − Tr)<sup>B + C·Tr + D·Tr² + E·Tr³</sup></p><p class="eq">Tr = T/Tc = ${K}/${hi} = ${sig(r)}</p><p class="eq">B + C·Tr + D·Tr² + E·Tr³ = ${neg(S[4])}${term(S[5],'·Tr')}${term(S[6],'·Tr²')}${term(S[7],'·Tr³')} = ${neg(sig(x))}</p><p class="eq">σ = ${S[3]} × (1 − ${sig(r)})<sup>${neg(sig(x))}</sup> = ${sig(v/1000)} N/m = ${sig(v)} mN/m</p><div id="wk"></div><p class="mute">T is in K. The equation covers the liquid from its melting point, ${lo} K, to its critical point, ${hi} K (${neg(tidy(fromK.C(lo)))} to ${neg(tidy(fromK.C(hi)))} °C).</p>`}
- else{cancelAnimationFrame(nraf);result='';shown=0;$('main').textContent='No result';$('say').textContent='';$('alt').innerHTML=$('work').innerHTML=''}
+ else{cancelAnimationFrame(nraf);result='';shown=0;$('main').textContent='No result';$('say').textContent='';$('oth').textContent='';$('alt').innerHTML=$('work').innerHTML=''}
  clearTimeout(lt);lt=setTimeout(()=>$('live').textContent=result&&S[1]+' '+result,600);draw();flow=false;bench();save()};
 let X,Y=[],raf=0,nraf=0,shown=0,flow=false,still=false,lt;
 try{still=localStorage.getItem('density-still')=='1'}catch{}

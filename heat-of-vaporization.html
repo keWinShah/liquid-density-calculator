@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Heat of vaporization calculator</title>
-<meta name="claude:search" content="Calculator for the heat of vaporization (latent heat) of 344 inorganic and organic liquids from Perry's Handbook constants. Search a substance or tap a common liquid, set a temperature, and read kJ/kg, kJ/mol, kcal/kg and Btu/lb. An animated copper still works out the energy and time to evaporate an amount of liquid. Plum and copper page with worked equations.">
+<meta name="claude:search" content="Calculator for the heat of vaporization (latent heat) of 344 inorganic and organic liquids from Perry's Handbook constants. Search a substance or tap a common liquid, set a temperature, and read kJ/kg and kJ/mol first, then kcal/kg and Btu/lb. An animated copper still works out the energy and time to evaporate an amount of liquid. Plum and copper page with worked equations.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#140b18);--ink:light-dark(#24102b,#f6ecf8);--edge:light-dark(#8b7891,#8a7591);--mute:light-dark(#5f4a67,#bda8c4);--line:light-dark(#ddd0e1,#42304a);--deep:light-dark(#4a1d57,#371342);--liq:light-dark(#c9743c,#c87a45);--hot:light-dark(#b8301a,#ff8a6c);--field:light-dark(#fff,#26172d);--soft:light-dark(#f7eff9,#1f1126)}
@@ -34,7 +34,7 @@ input[type=range]{margin:0;padding:0;border:0;background:none;accent-color:var(-
 #out{margin:32px 0 0;display:flex;flex-wrap:wrap;gap:28px 56px;align-items:end}
 #main{font-size:clamp(56px,10vw,96px);font-weight:700;line-height:1;letter-spacing:-.03em}
 #main b{font-weight:inherit}#main span{font-size:26px;font-weight:500;letter-spacing:0}
-dl{display:flex;flex-wrap:wrap;gap:16px 40px;margin:0}dt{font-size:14px;color:var(--mute)}dd{margin:0;font-size:22px;font-weight:500}
+#oth{margin-top:20px;font-size:15px}#oth:empty{display:none}dl{display:flex;flex-wrap:wrap;gap:16px 40px;margin:0}dt{font-size:14px;color:var(--mute)}dd{margin:0;font-size:22px;font-weight:500}
 #msg{margin:24px 0 0;font-size:18px;color:var(--hot);font-weight:500}#msg:empty{display:none}
 #fix,#copy{width:auto;margin-top:16px}
 svg{display:block;width:100%;height:380px;margin-top:48px;touch-action:pan-y;cursor:crosshair}
@@ -73,14 +73,14 @@ nav{position:relative;display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}na
 @media(max-width:680px){.bench{grid-template-columns:minmax(0,1fr);gap:28px}#scene{max-width:300px;margin:auto}}
 @media(max-width:680px){header{padding-block:32px 100px}main>section{padding-block:40px}#calc{padding-top:0}#card{padding:20px}.two{grid-template-columns:minmax(0,1fr);gap:24px}svg{height:300px}}
 </style></head><body>
-<header><svg class="wv b" viewBox="0 0 2400 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30Q75 0 150 30Q225 60 300 30Q375 0 450 30Q525 60 600 30Q675 0 750 30Q825 60 900 30Q975 0 1050 30Q1125 60 1200 30Q1275 0 1350 30Q1425 60 1500 30Q1575 0 1650 30Q1725 60 1800 30Q1875 0 1950 30Q2025 60 2100 30Q2175 0 2250 30Q2325 60 2400 30V60H0Z"/></svg><svg class="wv" viewBox="0 0 2400 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30Q75 0 150 30Q225 60 300 30Q375 0 450 30Q525 60 600 30Q675 0 750 30Q825 60 900 30Q975 0 1050 30Q1125 60 1200 30Q1275 0 1350 30Q1425 60 1500 30Q1575 0 1650 30Q1725 60 1800 30Q1875 0 1950 30Q2025 60 2100 30Q2175 0 2250 30Q2325 60 2400 30V60H0Z"/></svg><nav aria-label="Calculators"><a href="index.html">Density</a><a href="vapor-pressure.html">Vapor pressure</a><a href="heat-capacity.html">Heat capacity</a><a href="heat-of-vaporization.html" aria-current="page">Heat of vaporization</a><a href="viscosity.html">Viscosity</a><a href="thermal-conductivity.html">Thermal conductivity</a><a href="surface-tension.html">Surface tension</a></nav><h1>Heat of vaporization calculator</h1><p>Constants from Perry’s Chemical Engineers’ Handbook, “Heats of Vaporization of Inorganic and Organic Liquids”</p></header>
+<header><svg class="wv b" viewBox="0 0 2400 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30Q75 0 150 30Q225 60 300 30Q375 0 450 30Q525 60 600 30Q675 0 750 30Q825 60 900 30Q975 0 1050 30Q1125 60 1200 30Q1275 0 1350 30Q1425 60 1500 30Q1575 0 1650 30Q1725 60 1800 30Q1875 0 1950 30Q2025 60 2100 30Q2175 0 2250 30Q2325 60 2400 30V60H0Z"/></svg><svg class="wv" viewBox="0 0 2400 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30Q75 0 150 30Q225 60 300 30Q375 0 450 30Q525 60 600 30Q675 0 750 30Q825 60 900 30Q975 0 1050 30Q1125 60 1200 30Q1275 0 1350 30Q1425 60 1500 30Q1575 0 1650 30Q1725 60 1800 30Q1875 0 1950 30Q2025 60 2100 30Q2175 0 2250 30Q2325 60 2400 30V60H0Z"/></svg><nav aria-label="Calculators"><a href="index.html">Density</a><a href="vapor-pressure.html">Vapor pressure</a><a href="heat-capacity.html">Heat capacity</a><a href="heat-of-vaporization.html" aria-current="page">Heat of vaporization</a><a href="viscosity.html">Viscosity</a><a href="thermal-conductivity.html">Thermal conductivity</a><a href="surface-tension.html">Surface tension</a><a href="critical-properties.html">Critical properties</a></nav><h1>Heat of vaporization calculator</h1><p>Constants from Perry’s Chemical Engineers’ Handbook, “Heats of Vaporization of Inorganic and Organic Liquids”</p></header>
 <main>
 <section id="calc"><div id="card"><div class="two">
 <div><label for="q">Substance</label><div id="pick"><input id="q" type="text" role="combobox" aria-expanded="false" aria-controls="list" aria-autocomplete="list" placeholder="Name, formula or CAS number" autocomplete="off" spellcheck="false"><div id="list" role="listbox" aria-label="Substances" hidden></div></div></div>
-<div><label for="t">Temperature</label><div class="temp"><input id="t" inputmode="text" autocomplete="off"><select id="u" aria-label="Temperature unit"><option value="C">°C</option><option value="K">K</option><option value="F">°F</option></select></div></div>
+<div><label for="t">Temperature</label><div class="temp"><input id="t" inputmode="text" autocomplete="off"><select id="u" aria-label="Temperature unit"><option value="K">K</option><option value="C">°C</option><option value="F">°F</option></select></div></div>
 </div><div class="chips" id="chips" aria-label="Common liquids"></div></div></section>
 <section style="padding-top:0"><h2 id="name"></h2><p class="mute" id="meta"></p>
-<div id="out"><div id="main"></div><dl id="alt"></dl></div><p id="say"></p><p id="msg" role="status"></p><div id="live" class="sr" aria-live="polite"></div><button id="fix" type="button" hidden></button> <button id="copy" type="button">Copy result</button>
+<div id="out"><div id="main"></div><dl id="alt"></dl></div><p class="mute" id="oth"></p><p id="say"></p><p id="msg" role="status"></p><div id="live" class="sr" aria-live="polite"></div><button id="fix" type="button" hidden></button> <button id="copy" type="button">Copy result</button>
 <svg id="c" role="img" aria-label="Heat of vaporization against temperature"><clipPath id="cp"><path id="cl"/></clipPath><path id="liq" fill="var(--liq)" opacity=".85"/><g id="bub" clip-path="url(#cp)"></g><g id="ax"></g><path id="edge" fill="none" stroke="var(--deep)" stroke-width="3"/><g id="mk"><line stroke="var(--bg)" stroke-width="2"/><circle class="halo" r="8"/><circle r="8" fill="var(--hot)" stroke="var(--bg)" stroke-width="3"/></g></svg>
 <div style="margin-top:24px"><label for="r">Slide to change the temperature</label><input id="r" type="range" min="0" max="1000"><div class="ends"><span id="lo"></span><span id="hi"></span></div></div></section>
 <section id="lab"><div class="bench"><svg id="scene" viewBox="0 0 400 430" role="img" aria-label="Copper still: liquid boils in a pot, the vapor cools in a condenser and drips into a flask">
@@ -459,10 +459,10 @@ const tidy=x=>String(+x.toFixed(2)),sig=(x,n=5)=>x.toLocaleString('en-US',{maxim
 // row: CAS, name, formula, MW, C1 (J/mol), C2, C3, C4, Tmin, Tmax, Tc, normal boiling point (0 = none), [check T, % off, source]
 const tc=s=>s[10],hm=(s,T)=>{const r=Math.min(1,T/s[10]);return s[4]*(1-r)**(s[5]+s[6]*r+s[7]*r*r)},kg=(s,T)=>hm(s,T)/s[3];
 const W=D.find(r=>r[0]=='7732-18-5'),WATER=kg(W,W[11]),c1=s=>+(s[4]/1e4).toPrecision(8);
-let S=D.find(r=>r[0]=='64-17-5'),T=298.15,txt='25',unit='C',lab={m:'1',u:'kg',w:'1',at:'tb'};
-let result='';const state=()=>({s:S,T,txt,unit,lab});
+let S=D.find(r=>r[0]=='64-17-5'),T=298.15,txt='298.15',unit='K',lab={m:'1',u:'kg',w:'1',at:'tb'};
+let result='';const state=()=>({s:S,T,txt,unit,lab,si:1});
 const save=()=>{try{localStorage.setItem('latent',JSON.stringify(state()))}catch{}};
-const load=d=>{if(d&&Array.isArray(d.s)&&d.s.length>=12&&U[d.unit]){S=D.find(r=>r[0]&&r[0]==d.s[0])||d.s;T=d.T;txt=String(d.txt);unit=d.unit;if(T==null)T=NaN;if(d.lab)lab={...lab,...d.lab}}};
+const load=d=>{if(d&&Array.isArray(d.s)&&d.s.length>=12&&U[d.unit]){S=D.find(r=>r[0]&&r[0]==d.s[0])||d.s;T=d.T;txt=String(d.txt);unit=d.unit;if(T==null)T=NaN;if(!d.si&&unit!='K'){unit='K';if(T>0)txt=tidy(T)}if(d.lab&&d.si)lab={...lab,...d.lab}}};
 let on=-1,typed=false;
 const list=()=>{const q=typed?$('q').value.trim().toLowerCase():'',m=D.filter(r=>!q||(r[1]+' '+r[2]+' '+r[0]).toLowerCase().includes(q));
  if(q)m.sort((a,b)=>{const k=r=>r[1].toLowerCase()==q||r[2].toLowerCase()==q?0:r[1].toLowerCase().startsWith(q)?1:2;return k(a)-k(b)});
@@ -489,10 +489,10 @@ const show=()=>{const f=fromK[unit],n=U[unit],lo=S[8],hi=S[9],e=1e-6;let msg='',
  $('msg').textContent=msg;$('fix').hidden=fix==null;if(fix!=null){$('fix').textContent=`Use ${tidy(f(fix))} ${n}`;$('fix').onclick=()=>{flow=true;setK(fix)}}
  if(ok){const j=hm(S,k),v=j/S[3],r=k/S[10],ex=S[5]+S[6]*r+S[7]*r*r;result=sig(v)+' kJ/kg';count(v);
   $('say').textContent=v>0?`Turning 1 kg of liquid ${low()} into vapor at this temperature takes ${sig(v,3)} kJ.`:'At the critical temperature, liquid and vapor become the same, so no energy is needed.';
-  $('alt').innerHTML=[['kJ/mol',sig(j/1000)],['kcal/kg',sig(v/4.184)],['Btu/lb',sig(v/2.326)],['Compared with water at 100 °C',Math.round(v/WATER*100)+'%'],...(S[11]?[['Normal boiling point',neg(tidy(f(S[11])))+' '+n]]:[])].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+  $('alt').innerHTML=[['kJ/mol',sig(j/1000)],[`Compared with water at ${neg(tidy(f(373.15)))} ${n}`,Math.round(v/WATER*100)+'%'],...(S[11]?[['Normal boiling point',neg(tidy(f(S[11])))+' '+n]]:[])].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');$('oth').textContent='Other units: '+[['kcal/kg',sig(v/4.184)],['Btu/lb',sig(v/2.326)]].map(([a,b])=>b+' '+a).join(', ');
   const K=tidy(k),R=r.toFixed(5),part=(x,s)=>x?` ${x<0?'−':'+'} ${Math.abs(x)}·${s}`:'';
   $('work').innerHTML=`<p class="eq">ΔHv = C1 × 10⁷ × (1 − Tr)<sup>C2 + C3·Tr + C4·Tr²</sup></p><p class="eq">Tr = T/Tc = ${K}/${S[10]} = ${R}</p><p class="eq">ΔHv = ${c1(S)} × 10⁷ × (1 − ${R})<sup>${neg(S[5])}${part(S[6],R)}${part(S[7],R+'²')}</sup> = ${sig(j/1e4)} × 10⁷ J/kmol</p><p class="eq">${sig(j/1000)} kJ/mol × 1000 ÷ ${S[3]} g/mol = ${sig(v)} kJ/kg</p><p class="mute">T is in K. The combined exponent is ${neg(ex.toFixed(5))}. Constants valid from ${lo} to ${hi} K (${neg(tidy(fromK.C(lo)))} to ${neg(tidy(fromK.C(hi)))} °C).</p>`}
- else{cancelAnimationFrame(nraf);result='';shown=0;$('main').textContent='No result';$('say').textContent='';$('alt').innerHTML=$('work').innerHTML=''}
+ else{cancelAnimationFrame(nraf);result='';shown=0;$('main').textContent='No result';$('say').textContent='';$('oth').textContent='';$('alt').innerHTML=$('work').innerHTML=''}
  clearTimeout(lt);lt=setTimeout(()=>$('live').textContent=result&&S[1]+' '+result,600);draw();flow=false;bench();save()};
 let X,Y=[],raf=0,nraf=0,shown=0,flow=false,still=false,lt;
 try{still=localStorage.getItem('density-still')=='1'}catch{}
@@ -527,8 +527,8 @@ const bench=()=>{cancelAnimationFrame(lraf);$('lab').classList.remove('go');job=
  const m=num(lab.m)*{kg:1,g:.001,lb:.45359237}[lab.u],w=num(lab.w),k=tb?S[11]:T,no=x=>{$('q1').textContent='No result';$('q2').textContent=x;$('q3').textContent='';$('play').hidden=true};
  if(!tb&&!okT){no('Set a temperature above at which this substance is a liquid.');return}if(!(m>0)){no('Enter an amount above zero.');return}if(!(w>0)){no('Enter a heater power above zero.');return}
  const q=m*kg(S,k);job={q};$('play').hidden=!(q>0);$('q1').textContent=sig(q,4)+' kJ';
- $('q2').textContent=`to turn ${lab.m.trim()} ${lab.u} of ${low()} into vapor at ${at(k)}. That is ${sig(q/3600,3)} kWh, ${sig(q/4.184,3)} kcal or ${sig(q/1.055056,3)} Btu. A ${lab.w.trim()} kW heater takes about ${span(q/w)}, with no losses.`;
- $('q3').textContent=`The same energy would heat ${sig(q/WARM,3)} kg of water from ${unit=='F'?'68 to 212 °F':unit=='K'?'293 to 373 K':'20 to 100 °C'}.`};
+ $('q2').textContent=`to turn ${lab.m.trim()} ${lab.u} of ${low()} into vapor at ${at(k)}. A ${lab.w.trim()} kW heater takes about ${span(q/w)}, with no losses. Other units: ${sig(q/3600,3)} kWh, ${sig(q/4.184,3)} kcal, ${sig(q/1.055056,3)} Btu.`;
+ $('q3').textContent=`The same energy would heat ${sig(q/WARM,3)} kg of water from ${unit=='F'?'68 to 212 °F':unit=='K'?'293.15 to 373.15 K':'20 to 100 °C'}.`};
 $('fizz').innerHTML=Array.from({length:8},(_,i)=>`<circle cx="${90+i*12}" cy="${314-i%2*6}" r="${3+i*3%4}" style="animation-delay:-${(i*.29%.9).toFixed(2)}s"/>`).join('');
 $('play').onclick=()=>{if(!job)return;const{q}=job;cancelAnimationFrame(lraf);if(calm()){pot(1);return}$('lab').classList.add('go');const t0=performance.now(),go=t=>{const p=Math.min(1,Math.max(0,(t-t0)/5000));pot(p);$('q1').textContent=sig(p==1?q:Math.max(q*p,q*1e-3),4)+' kJ';if(p<1)lraf=requestAnimationFrame(go);else $('lab').classList.remove('go')};lraf=requestAnimationFrame(go)};
 $('ats').onclick=e=>{const b=e.target.closest('button');if(b){lab.at=b.dataset.a;bench();save()}};
