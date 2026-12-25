@@ -24,7 +24,7 @@
 html{scroll-padding-top:16px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,"Helvetica Neue",Arial,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
 h1,h2,h3,p,dl,dd,table{margin:0}
-h2{font-size:27px;line-height:1.1;font-weight:640;font-stretch:112%;letter-spacing:-.01em}
+h2{font-size:27px;line-height:1.1;font-weight:640;font-stretch:112%;letter-spacing:-.01em;text-wrap:balance}
 .wrap{max-width:1240px;margin:0 auto;padding-inline:20px}
 a{color:inherit;text-underline-offset:3px}
 button,input,select{font:inherit;color:inherit}
@@ -113,27 +113,27 @@ section.b+section.b{padding-top:8px}
 .key{color:var(--soft);font-size:15px;max-width:70ch}
 .est{color:var(--est)}
 
-/* property rows */
-.rows{width:100%;border-collapse:collapse;margin-top:14px}
-.rows th,.rows td{border-top:1px solid var(--line);padding:9px 0;text-align:start;vertical-align:baseline;font-weight:400}
-.rows thead th{border-top:0;color:var(--soft);font-size:15px;padding-block:4px}
-.rows .v{text-align:end;white-space:nowrap;font-weight:600;font-size:18px;padding-inline-start:14px}
-.rows thead .v{font-weight:400;font-size:15px}
-.rows .u{white-space:nowrap;padding-inline-start:4px;color:var(--soft);width:1%}
-.rows small{display:block;color:var(--soft);font-size:14px;line-height:1.35}
-.rows small.est{color:var(--est)}
-.rows th>span{display:block}
-.no{font-weight:400;color:var(--soft);font-size:15px}
+/* result tables: the header takes the phase colour, the column of answers is tinted */
+.box2{container:sheet/inline-size;border:1px solid var(--line);border-radius:6px;overflow-x:auto;overflow-y:hidden;margin-top:14px}
+.sheet{width:100%;border-collapse:collapse}
+.sheet th,.sheet td{padding:9px 14px;text-align:start;vertical-align:baseline;font-weight:400;border-top:1px solid var(--line)}
+.sheet thead th{background:var(--field);color:var(--on);font-weight:600;font-size:15px;border-top:0;transition:background-color .35s}
+.sheet .g th{background:var(--well);font-weight:640;padding-block:8px}
+.sheet th{hyphens:none}.sheet .u>span{padding-inline-start:6px}
+.sheet .v{text-align:end;white-space:nowrap}
+.sheet td.v{font-weight:640;font-size:18px;background:color-mix(in srgb,var(--mark) 9%,var(--bg))}
+.sheet .u{white-space:nowrap;padding-inline:8px 10px;width:1%}.sheet thead .u{padding-inline-start:14px}
+.sheet td.s{font-size:14px;line-height:1.35;color:var(--soft)}
+.sheet small{display:none;color:var(--soft);font-size:14px;line-height:1.35}.sheet.slim small{display:block}
+.sheet .est,.sheet td.s.est{color:var(--est)}
+.sheet td.id{font-weight:560;overflow-wrap:anywhere}.sheet td.id small{display:block;font-weight:400}
+@media(hover:hover){.sheet tbody tr:not(.g):hover>:not(.v){background:var(--well)}}
+.no{font-weight:400;color:var(--soft);font-size:15px;white-space:normal}
 
 .mol{background:var(--well);border-radius:6px;padding:18px;display:grid;place-items:center;min-height:230px;margin-block:14px 6px}
 .mol svg{width:100%;height:250px}
 .mol text{font-weight:560}
-.facts{display:grid;grid-template-columns:auto minmax(0,1fr)}
-.facts dt{color:var(--soft);padding:8px 18px 8px 0;border-top:1px solid var(--line)}
-.facts dd{padding-block:8px;border-top:1px solid var(--line);overflow-wrap:anywhere;font-weight:560}
-.facts dd small{display:block;font-weight:400;color:var(--soft);font-size:14px;line-height:1.35}
 .flow{margin-top:36px}
-.flow .facts dd{font-size:18px}
 
 .plot{position:relative;height:380px;margin-top:10px}
 .plot svg{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
@@ -151,11 +151,13 @@ details>div{padding-bottom:22px}
 .scroll{overflow-x:auto;margin-top:14px;max-height:440px;overflow-y:auto}
 .grid{border-collapse:collapse;width:100%;font-size:15px}
 .grid th,.grid td{padding:7px 10px;text-align:end;white-space:nowrap;border-top:1px solid var(--line);font-weight:400}
-.grid thead th{position:sticky;top:0;background:var(--bg);border-top:0;font-weight:560;vertical-align:bottom;z-index:1}
-.grid thead small{display:block;color:var(--soft);font-weight:400}
-.grid th:first-child{position:sticky;inset-inline-start:0;background:var(--bg);text-align:start;font-weight:560;padding-inline-start:0}
+.grid thead th{position:sticky;top:0;background:var(--field);color:var(--on);border-top:0;font-weight:560;vertical-align:bottom;z-index:1}
+.grid thead small{display:block;font-weight:400}
+.grid th:first-child{position:sticky;inset-inline-start:0;background:var(--bg);text-align:start;font-weight:560}
+.grid thead th:first-child{background:var(--field)}.scroll:has(.grid){border:1px solid var(--line);border-radius:6px}
 .grid thead th:first-child{z-index:2}
-.cols{columns:2;column-gap:56px}.cols .facts{display:block}.cols .facts>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);break-inside:avoid}
+.cols{columns:2;column-gap:32px}.cols .box2{break-inside:avoid;margin:0 0 24px}.cols .sheet td.s{width:34%}
+.cols .sheet :is(td,tbody th){vertical-align:top}.cols .sheet td.v{padding-top:7px}.cols .sheet td.s{padding-top:12px}
 .prose{max-width:72ch}.prose p+p,.prose ul+p{margin-top:12px}.prose ul{margin:12px 0 0;padding-inline-start:20px}.prose li{margin-top:5px}
 .off{opacity:.45}
 footer{padding-block:0 60px}
@@ -173,16 +175,26 @@ footer{padding-block:0 60px}
   .cols{columns:1}
   .big dd{font-size:25px}
   .tank{height:124px}
-  .flow .facts{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
   section.b{padding-block:34px}
-  .rows .v{font-size:17px}
-  /* liquid and vapour side by side: the name takes its own line */
+  .cols .box2{margin-bottom:18px}
   .big em{display:block;margin:4px 0 0}
-  .rows.rowpair,.rows.rowpair thead,.rows.rowpair tbody{display:block}
-  .rows.rowpair tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 132px;align-items:baseline;border-top:1px solid var(--line);padding:9px 0}
-  .rows.rowpair th,.rows.rowpair td{border:0;padding:0}.rows.rowpair tbody th{grid-column:1/-1;padding-bottom:4px}
-  .rows.rowpair thead th:first-child{display:none}.rows.rowpair .v{text-align:start;font-size:16px;white-space:normal}.rows.rowpair .u{width:auto}
   .plot{height:320px}
+}
+/* tables fit themselves to the room they are in, not to the screen */
+@container sheet (max-width:680px){.pair .s{display:none}.pair small{display:block}}
+@container sheet (max-width:540px){
+  .sheet .s{display:none}.sheet small{display:block}
+  .sheet th,.sheet td{padding:9px 10px}.sheet td.v{font-size:17px;padding-inline:8px}.sheet .u{padding-inline:4px 4px}.sheet thead .u{padding-inline-start:10px}.sheet .un{font-size:15px}
+  .cols .sheet td.v{padding-top:8px}
+  /* liquid and vapour side by side: the name takes its own line */
+  .pair,.pair thead,.pair tbody{display:block}
+  .pair tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 126px;border-top:1px solid var(--line)}.pair thead tr{border:0}
+  .pair th,.pair td{border:0}.pair tbody th{grid-column:1/-1}.pair thead th:first-child{display:none}
+  .pair .v,.pair td.v{text-align:start;font-size:16px;white-space:normal;padding-inline:10px 4px}.pair .u{width:auto;background:color-mix(in srgb,var(--mark) 9%,var(--bg))}.pair thead .u{background:var(--field)}
+}
+@container sheet (max-width:370px){
+  .sheet th{hyphens:manual}.sheet th,.sheet .un{font-size:15px}.sheet .un{padding-right:15px}.sheet .u{padding-inline:0 2px}.sheet thead .u{padding-inline-start:6px}
+  .sheet:not(.pair) td.v{font-size:16px;padding-inline:6px}.sheet:not(.pair) tbody th{padding-inline:8px 4px}.sheet:not(.pair) thead th:first-child{padding-inline-start:8px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -222,13 +234,13 @@ footer{padding-block:0 60px}
   <div>
     <div class="top"><h2 id="ph">Properties at this state</h2><button class="btn" id="copy" type="button">Copy all</button></div>
     <p class="key">A value marked <span class="est">≈</span> is an estimate from molecular structure or corresponding states. The rest come from reference equations or fits to measured data. Tap any unit to change it. SI and US at the top reset them all.</p>
-    <table class="rows" id="rows"></table>
+    <div id="rows"></div>
   </div>
   <div>
     <h2>Identity</h2>
     <div class="mol" id="mol"></div>
-    <dl class="facts" id="who"></dl>
-    <div class="flow"><h2>Flow</h2><div id="flow" style="margin-top:14px"></div></div>
+    <div id="who"></div>
+    <div class="flow"><h2>Flow</h2><div id="flow"></div></div>
   </div>
 </div></section>
 
@@ -250,7 +262,7 @@ footer{padding-block:0 60px}
 
 <section class="b"><div class="wrap">
   <h2>Constants and safety data</h2>
-  <div class="cols" style="margin-top:14px"><dl class="facts" id="con"></dl></div>
+  <div class="cols" style="margin-top:18px" id="con"></div>
 </div></section>
 
 <section class="b"><div class="wrap">
@@ -352,8 +364,8 @@ function num(v, n = 4) {
   return v.toLocaleString('en-US', { minimumFractionDigits: a < 1e3 ? Math.min(d, 6) : 0, maximumFractionDigits: Math.min(d, 8) }).replace('-', '−');
 }
 const trim = (v, n) => String(+(+v).toPrecision(n));
-const tS = (T, d = 2) => { const v = TU[S.Tu][0](T); return v.toLocaleString('en-US', { maximumFractionDigits: Math.abs(v) >= 1000 ? 0 : d }).replace('-', '−') + ' ' + S.Tu; };
-const pS = p => { const u = absOf[S.Pu] || S.Pu; return num(PU[u][0](p)) + ' ' + u; };
+const tS = (T, d = 2) => { const v = TU[S.Tu][0](T); return v.toLocaleString('en-US', { maximumFractionDigits: Math.abs(v) >= 1000 ? 0 : d }).replace('-', '−') + '\u00a0' + S.Tu; };
+const pS = p => { const u = absOf[S.Pu] || S.Pu; return num(PU[u][0](p)) + '\u00a0' + u.replace(' ', '\u00a0'); };
 const parse = s => { s = String(s).trim().replace(/[−–]/g, '-').replace(/\s/g, ''); s = /^-?\d+,\d{1,2}$/.test(s) ? s.replace(',', '.') : s.replace(/,/g, ''); return s && isFinite(s) ? +s : null; };
 
 // ---- where a number came from: [label, kind]. ref = reference equation, fit = fitted to measurements, cal = estimate shape through a measured point, est = estimate
@@ -557,44 +569,47 @@ function why(e) {
   if (e.chk && k == 'fit' && e.chk[1]) { const [n, o, m] = e.chk; t += n ? `. ${n == 1 ? 'One other data set agrees' : n + ' other data sets agree'} within ${Math.max(m, .1).toFixed(1)}%` : `. Another data set differs, so check this one`; }
   return [k == 'est' ? 'Estimate: ' + t : t, k == 'est' || e.x == 'ext' || e.x == 'at' || e.chk && e.chk[1] && !e.chk[0]];
 }
+// one table for every kind of result. A row is [name, [values], unit, note, is an estimate]
+const sheetOf = (head, groups, cls = '') => { const n = head.length; return `<div class="box2"><table class="sheet ${cls}"><thead><tr>${head.map((h, i) => `<th scope="col" class="${i && (h == 'Unit' ? 'u' : h == 'Source' ? 's' : 'v')}">${h}</th>`).join('')}</tr></thead>${groups.filter(g => g[1].length).map(([t, rs]) => `<tbody>${t ? `<tr class="g"><th colspan="${n}" scope="rowgroup">${t}</th></tr>` : ''}${rs.map(([a, v, u, s, e]) => `<tr><th scope="row">${a.replace(/ssib|nductiv|mperat|ffusiv|orisat|fficient/g, m => m[0] + '&shy;' + m.slice(1))}${s ? `<small class="${e ? 'est' : ''}">${esc(s)}</small>` : ''}</th>${v.map(q => `<td class="v">${q}</td>`).join('')}<td class="u">${!u || u[0] == '<' ? u : `<span>${u}</span>`}</td>${head[n - 1] == 'Source' ? `<td class="s ${e ? 'est' : ''}">${esc(s || '')}</td>` : ''}</tr>`).join('')}</tbody>`).join('')}</table></div>`; };
+const GROUPS = [['Density and volume', ['rho', 'vm', 'Z']], ['Heat and energy', ['cp', 'cpm', 'cv', 'g', 'h', 's', 'w', 'jt']], ['Flow and heat transfer', ['mu', 'nu', 'k', 'al', 'pr', 'sig']]];
 let sheet = [];
 function rows() {
-  const two = st.list.length > 1, L = st.list, out = []; sheet = [];
-  const line = (n, key, cells, note, flag) => { const u = uOf(key); sheet.push([n, ...cells.map(q => q ? q[1] : ''), u, note]); out.push(`<tr><th scope="row"><span>${n}</span>${note ? `<small class="${flag ? 'est' : ''}">${esc(note)}</small>` : ''}</th>${cells.map(q => `<td class="v">${q ? q[0] : '<span class="no">not on record</span>'}</td>`).join('')}<td class="u">${cells.some(Boolean) ? menu(key) : ''}</td></tr>`); };
+  const two = st.list.length > 1, L = st.list, out = []; let cur; sheet = []; const group = t => out.push([t, cur = []]);
+  const line = (n, key, cells, note, flag) => { const u = uOf(key); sheet.push([n, ...cells.map(q => q ? q[1] : ''), u, note]); cur.push([n, cells.map(q => q ? q[0] : '<span class="no">not on record</span>'), cells.some(Boolean) ? menu(key) : '', note, flag]); };
   const skip = { solid: ['mu', 'nu', 'cv', 'g', 'k', 'pr', 'al', 'sig', 'Z', 'h', 's', 'w', 'jt'], gas: ['sig'], super: ['sig'] };
-  if (L.length) for (const k in PR) {
+  if (L.length) for (const [t, ks] of GROUPS) { group(t); for (const k of ks) {
     const es = L.map(l => get(l, k)); if (!two && skip[st.id]?.includes(k)) continue;
     if (!es.some(Boolean) && ['nu', 'pr', 'al', 'cv', 'g', 'jt', 'w', 'h', 's', 'cpm', 'vm', 'Z'].includes(k)) continue;
     const cells = es.map((e, i) => e ? [(isEst(e) ? '<span class="est">≈</span> ' : '') + num(inU(k, e.v)), +inU(k, e.v).toPrecision(6)] : two && skip[L[i].id]?.includes(k) ? ['', ''] : null);
-    const w = es.filter(Boolean).map(why), ts = [...new Set(w.map(q => q[0]))]; line(PR[k][0], k, cells, k == 'cpm' || k == 'vm' ? '' : ts.join('. Vapour: ') + (k == 'h' || k == 's' ? '. Zero is ideal gas at 25 °C' + (k == 's' ? ', 1 atm' : '') : ''), w.some(q => q[1]));
-  }
+    const w = es.filter(Boolean).map(why), ts = [...new Set(w.map(q => q[0]))]; line(PR[k][0], k, cells, k == 'cpm' || k == 'vm' ? 'Calculated with the molecular weight' : ts.join('. Vapour: ') + (k == 'h' || k == 's' ? '. Zero is ideal gas at 25 °C' + (k == 's' ? ', 1 atm' : '') : ''), w.some(q => q[1]));
+  } }
+  group('Boiling and vapour pressure');
   const n = L.length || 1, span = v => two ? [v, v] : [v];
   const ps = st.id == 'solid' ? L[0]?.p.psat : st.psat;
   if (ps) { const v = inU('psat', ps.v), w = why(ps); line(st.id == 'solid' ? 'Vapour pressure over the solid' : c.h?.pp ? 'Bubble pressure' : 'Vapour pressure', 'psat', span([(isEst(ps) ? '<span class="est">≈</span> ' : '') + num(v), +v.toPrecision(6)]), w[0], w[1]); }
   if (st.tsat && !(st.tmelt && st.tsat < st.tmelt)) { const v = inU('tsat', st.tsat), e = E.psat(c, c.h, st.tsat) || {}, w = why(e); line(c.h?.pp ? 'Bubble point at this pressure' : 'Boiling point at this pressure', 'tsat', span([(isEst(e) ? '<span class="est">≈</span> ' : '') + num(v, 5), +v.toFixed(3)]), w[0], w[1]); }
   if (st.hv) { const v = inU('hv', st.hv.v), w = why(st.hv); line('Heat of vaporisation at this temperature', 'hv', span([(isEst(st.hv) ? '<span class="est">≈</span> ' : '') + num(v), +v.toPrecision(6)]), w[0], w[1]); }
-  $('rows').classList.toggle('rowpair', two);
-  $('rows').innerHTML = (two ? `<thead><tr><th></th><th class="v">Liquid</th><th class="v">Vapour</th><th></th></tr></thead>` : '') + `<tbody>${out.join('') || '<tr><th>No properties are on record at this state.</th></tr>'}</tbody>`;
+  $('rows').innerHTML = sheet.length ? sheetOf(['Property', ...(two ? ['Liquid', 'Vapour'] : ['Value']), 'Unit', 'Source'], out, two ? 'pair' : '') : '<p class="key" style="margin-top:14px">No properties are on record at this state.</p>';
   $('ph').textContent = `${st.list.length > 1 ? 'Liquid and vapour' : PN[st.id] == 'Phase not known' ? 'Properties' : PN[st.id]} at ${tS(S.T)}, ${pS(S.P)}`;
-  $('route').textContent = c.h ? `${c.n} has a published reference equation of state${c.h.ref ? '' : ''}, the most accurate source on this page. Expect density within a few tenths of a percent and viscosity within a few percent.` : `${c.n} has no reference equation of state here, so each property comes from its own best source. The line under each property names it.`;
+  $('route').textContent = c.h ? `${c.n} has a published reference equation of state${c.h.ref ? '' : ''}, the most accurate source on this page. Expect density within a few tenths of a percent and viscosity within a few percent.` : `${c.n} has no reference equation of state here, so each property comes from its own best source. Each row of the table names it.`;
 }
 function flow() {
   const l1 = st.list.length == 1 && st.list[0].p.rho ? st.list[0].p.rho.v : 0;
   $('sum').innerHTML = S.F ? `<span>= ${/mol/.test(S.Fu) ? num(inU('fm', S.F), 5) + menu('fm') : num(inU('fn', S.F / c.m), 5) + menu('fn')}</span>` + (l1 ? ` <span>= ${num(inU('fv', S.F / l1))}${menu('fv')}</span>` : '') : '';
-  if (!S.F) { $('flow').innerHTML = `<p class="key">Enter a flow such as 1,000 kg/h at the top to get kmol/h and m³/h at this state.</p>`; return; }
+  if (!S.F) { $('flow').innerHTML = `<p class="key" style="margin-top:14px">Enter a flow such as 1,000 kg/h at the top to get kmol/h and m³/h at this state.</p>`; return; }
   const kg = S.F, kmol = kg / c.m, r = [], gn = { 'Nm³/h': '0 °C and 1 atm, ideal gas', 'Sm³/h': '15 °C and 1 atm, ideal gas' };
-  r.push(['Mass flow', num(inU('fm', kg), 5) + menu('fm')], ['Molar flow', num(inU('fn', kmol), 5) + menu('fn'), `${num(kg, 5)} kg/h ÷ ${num(c.m, 6)} kg/kmol`]);
-  for (const l of st.list) if (l.p.rho) { const k = l.id == 'gas' && st.list.length > 1 ? 'fv2' : 'fv'; r.push([st.list.length > 1 ? `Actual volume, if all ${l.id == 'gas' ? 'vapour' : 'liquid'}` : 'Actual volume flow', num(inU(k, kg / l.p.rho.v)) + menu(k), `at ${tS(S.T)}, ${pS(S.P)}`]); }
-  if (st.id != 'solid') r.push([uOf('gas') == 'Nm³/h' ? 'Gas volume at normal conditions' : 'Gas volume at standard conditions', num(inU('gas', kmol)) + menu('gas'), gn[uOf('gas')] || '60 °F and 14.696 psi, ideal gas']);
-  if (st.hv && (st.id == 'liquid' || st.id == 'both')) r.push(['Heat to vaporise all of it', num(inU('q', kg * st.hv.v / c.m / 3600)) + menu('q')]);
-  $('flow').innerHTML = `<dl class="facts">${r.map(([a, b, d]) => `<dt>${a}</dt><dd>${b}${d ? `<small>${d}</small>` : ''}</dd>`).join('')}</dl>`;
+  r.push(['Mass flow', num(inU('fm', kg), 5), menu('fm')], ['Molar flow', num(inU('fn', kmol), 5), menu('fn'), `${num(kg, 5)} kg/h ÷ ${num(c.m, 6)} kg/kmol`]);
+  for (const l of st.list) if (l.p.rho) { const k = l.id == 'gas' && st.list.length > 1 ? 'fv2' : 'fv'; r.push([st.list.length > 1 ? `Actual volume, if all ${l.id == 'gas' ? 'vapour' : 'liquid'}` : 'Actual volume flow', num(inU(k, kg / l.p.rho.v)), menu(k), `at ${tS(S.T)}, ${pS(S.P)}`]); }
+  if (st.id != 'solid') r.push([uOf('gas') == 'Nm³/h' ? 'Gas volume at normal conditions' : 'Gas volume at standard conditions', num(inU('gas', kmol)), menu('gas'), gn[uOf('gas')] || '60 °F and 14.696 psi, ideal gas']);
+  if (st.hv && (st.id == 'liquid' || st.id == 'both')) r.push(['Heat to vaporise all of it', num(inU('q', kg * st.hv.v / c.m / 3600)), menu('q')]);
+  $('flow').innerHTML = sheetOf(['Quantity', 'Value', 'Unit'], [['', r.map(([a, v, u, d]) => [a, [v], u, d])]], 'slim');
 }
 function identity() {
   $('name').textContent = c.n; $('name').classList.toggle('long', c.n.length > 26);
   $('ids').innerHTML = [c.f && sub(c.f), num(c.m, 6) + ' kg/kmol', c.c && 'CAS ' + esc(c.c)].filter(Boolean).map(x => `<span>${x}</span>`).join('');
   document.title = c.n + ' – Component properties';
   const r = [['Molecular weight', num(c.m, 7) + menu('mw')], ['CAS number', c.c ? esc(c.c) : 'None, it is a blend'], c.f && ['Formula', sub(c.f) + (c.hf ? `<small>Hill order ${sub(c.hf)}</small>` : '')], c.mix && ['Composition', esc(c.mix)], c.iu && !c.iu.includes(';') && ['IUPAC name', esc(c.iu)], c.al?.length && ['Also called', esc(c.al.join('; '))], c.s && ['SMILES', esc(c.s)], c.ik && ['InChIKey', esc(c.ik)]];
-  $('who').innerHTML = r.filter(Boolean).map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('');
+  $('who').innerHTML = `<div class="box2"><table class="sheet"><thead><tr><th scope="col">Detail</th><th scope="col">${esc(c.n)}</th></tr></thead><tbody>${r.filter(Boolean).map(([a, b]) => `<tr><th scope="row">${a}</th><td class="id">${b}</td></tr>`).join('')}</tbody></table></div>`;
   $('mol').innerHTML = c.d ? molecule(c.d) : `<p class="key">${c.mix ? 'A mixture, so there is no single structure.' : 'No structure drawing for this one.'}</p>`;
 }
 function molecule([A, Bd]) {
@@ -641,16 +656,19 @@ function molecule([A, Bd]) {
   return `<svg viewBox="${mx - w / 2} ${my - hh / 2} ${w} ${hh}" role="img" aria-label="Structure of ${esc(c.n)}">${s}</svg>`;
 }
 function constants() {
-  const k = c.k, un = (key, n) => v => show(key, v, n) + menu(key), burnt = q => q && 'From the heat of formation' + (KE[q[1]] ? ', itself an estimate' : ''), r = [];
-  const add = (n, key, f, x) => { const q = k[key]; if (!q) return; const e = KE[q[1]]; r.push([n, (e ? '<span class="est">≈</span> ' : '') + f(q[0], q), x || (e ? 'Estimate: ' + e : KS[q[1]] || q[1]), !!e]); };
-  add('Melting point', 'Tm', un('c_Tm')); add('Normal boiling point', 'Tb', un('c_Tb')); add('Critical temperature', 'Tc', un('c_Tc')); add('Critical pressure', 'Pc', un('c_Pc')); add('Critical volume', 'Vc', un('c_Vc'));
-  if (k.Tc && k.Pc && k.Vc) r.push(['Critical compressibility', num(k.Pc[0] * k.Vc[0] / 8.314462618 / k.Tc[0], 3), 'Calculated from the three above']);
-  add('Acentric factor', 'w', v => num(v, 4)); add('Triple point temperature', 'Tt', un('c_Tt')); add('Triple point pressure', 'Pt', un('c_Pt'));
-  add('Heat of fusion', 'Hfus', un('c_Hfus')); add('Heat of formation, gas', 'Hfg', un('c_Hfg', 5)); add('Heat of formation, liquid', 'Hfl', un('c_Hfl', 5)); add('Heat of formation, solid', 'Hfs', un('c_Hfs', 5)); add('Standard entropy, gas', 'S0g', un('c_S0g'));
-  add('Higher heating value', 'HHV', un('c_HHV'), burnt(k.HHV)); add('Lower heating value', 'LHV', un('c_LHV'), burnt(k.LHV));
-  add('Flash point', 'Tfl', un('c_Tfl')); add('Autoignition temperature', 'Tai', un('c_Tai')); add('Lower flammable limit', 'LFL', un('c_LFL', 3)); add('Upper flammable limit', 'UFL', un('c_UFL', 3)); add('Workplace exposure limit, 8 h', 'TWA', (v, q) => q[1] == 'ppm' ? un('c_TWA', 3)(v) : num(v, 3) + ' ' + q[1].replace('^3', '³'), 'Time-weighted average. Check your local limit');
-  add('Global warming potential, 100 years', 'GWP', v => num(v, 4)); add('Ozone depletion potential', 'ODP', v => num(v, 3), 'WMO value, CFC-11 = 1'); add('Refractive index', 'RI', (v, q) => num(v, 5) + (q[2] ? ` at ${tS(q[2], 0)}` : '')); add('Dipole moment', 'dip', un('c_dip', 3)); add('Octanol–water, log P', 'logP', v => num(v, 3));
-  $('con').innerHTML = r.map(([a, b, s, e]) => `<div><dt>${a}</dt><dd>${b}<small class="${e ? 'est' : ''}">${esc(s)}</small></dd></div>`).join('') || '<div><dt>None on record</dt><dd></dd></div>';
+  const k = c.k, un = (key, n) => v => [show(key, v, n), menu(key)], burnt = q => q && 'From the heat of formation' + (KE[q[1]] ? ', itself an estimate' : ''), out = []; let r; const group = t => out.push([t, r = []]);
+  const add = (n, key, f, x) => { const q = k[key]; if (!q) return; const e = KE[q[1]]; const [v, u = ''] = [f(q[0], q)].flat(); r.push([n, [(e ? '<span class="est">≈</span> ' : '') + v], u, x || (e ? 'Estimate: ' + e : KS[q[1]] || q[1]), !!e]); };
+  group('Critical point');
+    add('Critical temperature', 'Tc', un('c_Tc')); add('Critical pressure', 'Pc', un('c_Pc')); add('Critical volume', 'Vc', un('c_Vc')); if (k.Tc && k.Pc && k.Vc) r.push(['Critical compressibility', [num(k.Pc[0] * k.Vc[0] / 8.314462618 / k.Tc[0], 3)], '', 'Calculated from the three above']); add('Acentric factor', 'w', v => num(v, 4));
+  group('Melting and boiling');
+    add('Melting point', 'Tm', un('c_Tm')); add('Normal boiling point', 'Tb', un('c_Tb')); add('Triple point temperature', 'Tt', un('c_Tt')); add('Triple point pressure', 'Pt', un('c_Pt')); add('Heat of fusion', 'Hfus', un('c_Hfus'));
+  group('Formation and combustion');
+    add('Heat of formation, gas', 'Hfg', un('c_Hfg', 5)); add('Heat of formation, liquid', 'Hfl', un('c_Hfl', 5)); add('Heat of formation, solid', 'Hfs', un('c_Hfs', 5)); add('Standard entropy, gas', 'S0g', un('c_S0g')); add('Higher heating value', 'HHV', un('c_HHV'), burnt(k.HHV)); add('Lower heating value', 'LHV', un('c_LHV'), burnt(k.LHV));
+  group('Fire and safety');
+    add('Flash point', 'Tfl', un('c_Tfl')); add('Autoignition temperature', 'Tai', un('c_Tai')); add('Lower flammable limit', 'LFL', un('c_LFL', 3)); add('Upper flammable limit', 'UFL', un('c_UFL', 3)); add('Workplace exposure limit, 8 h', 'TWA', (v, q) => q[1] == 'ppm' ? un('c_TWA', 3)(v) : [num(v, 3), esc(q[1].replace('^3', '³'))], 'Time-weighted average. Check your local limit');
+  group('Other');
+    add('Global warming potential, 100 years', 'GWP', v => num(v, 4)); add('Ozone depletion potential', 'ODP', v => num(v, 3), 'WMO value, CFC-11 = 1'); add('Refractive index', 'RI', (v, q) => [num(v, 5), q[2] ? `at ${tS(q[2], 0)}` : '']); add('Dipole moment', 'dip', un('c_dip', 3)); add('Octanol–water, log P', 'logP', v => num(v, 3));
+  $('con').innerHTML = out.filter(g => g[1].length).map(([t, rs]) => sheetOf([t, 'Value', 'Unit', 'Source'], [['', rs]])).join('') || '<p class="key">None on record.</p>';
 }
 
 // ---- phase diagram
@@ -788,7 +806,7 @@ const tsv = a => a.map(r => r.join('\t')).join('\n');
 $('copy').addEventListener('click', e => {
   const two = st.list.length > 1, h = [['Component', c.n], ['CAS number', c.c || '–'], ['Formula', c.f], ['Molecular weight', c.m, uOf('mw')], ['Temperature', +TU[S.Tu][0](S.T).toFixed(3), S.Tu], ['Pressure', +PU[S.Pu][0](S.P).toPrecision(6), S.Pu], ['Phase', PN[st.id]]];
   if (S.F) h.push(['Mass flow', +inU('fm', S.F).toPrecision(7), uOf('fm')], ['Molar flow', +inU('fn', S.F / c.m).toPrecision(7), uOf('fn')], ...st.list.filter(l => l.p.rho).map(l => { const k = l.id == 'gas' && two ? 'fv2' : 'fv'; return [two ? `Actual volume flow, ${l.id == 'gas' ? 'vapour' : 'liquid'}` : 'Actual volume flow', +inU(k, S.F / l.p.rho.v).toPrecision(6), uOf(k)]; }));
-  copy(e.currentTarget, tsv(h) + '\n\n' + tsv([two ? ['Property', 'Liquid', 'Vapour', 'Unit', 'Source'] : ['Property', 'Value', 'Unit', 'Source'], ...sheet]));
+  copy(e.currentTarget, tsv(h) + '\n\n' + tsv([two ? ['Property', 'Liquid', 'Vapour', 'Unit', 'Source'] : ['Property', 'Value', 'Unit', 'Source'], ...sheet]).replace(/\u00a0/g, ' '));
 });
 $('copyt').addEventListener('click', e => { table(); copy(e.currentTarget, tsv(grid)); });
 
