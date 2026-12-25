@@ -1,14 +1,15 @@
 # Liquid property calculators
 
-One lookup page that covers everything, and ten single-property calculators.
+One lookup page that covers everything, and eleven single-property calculators.
 
 **All properties:** `component-properties/` gives the details of 9,929 components (molecular weight, CAS number, structure) and their phase, density, viscosity, heat capacity, thermal conductivity, vapor pressure and more at any temperature and pressure. Enter a mass flow to get molar and volume flow. Every output has its own unit menu.
 
-**Single-property calculators:** ten pages for inorganic and organic substances, mostly as liquids. Nine use constants from Perry's Chemical Engineers' Handbook. Surface tension uses the VDI Heat Atlas instead, because no Perry's table for it was available.
+**Single-property calculators:** eleven pages for inorganic and organic substances, as liquids and vapors. Ten use constants from Perry's Chemical Engineers' Handbook. Surface tension uses the VDI Heat Atlas instead, because no Perry's table for it was available.
 
 - `index.html`: density of 345 liquids in kg/m³, g/cm³, mol/dm³ and lb/ft³, with a volume and weight converter and a float test
 - `vapor-pressure.html`: vapor pressure of 340 liquids in kPa, bar, atm, mmHg and psi, with the boiling point at any pressure the constants cover
-- `heat-capacity.html`: heat capacity of 343 liquids in kJ/(kg·K), J/(mol·K), kcal/(kg·°C) and Btu/(lb·°F), with the energy needed to heat or cool a chosen amount
+- `heat-capacity.html`: liquid heat capacity of 343 liquids in kJ/(kg·K), J/(mol·K), kcal/(kg·°C) and Btu/(lb·°F), with the energy needed to heat or cool a chosen amount
+- `vapor-heat-capacity.html`: ideal gas heat capacity of 345 vapors and gases in kJ/(kg·K), J/(mol·K), kcal/(kg·°C), cal/(mol·°C) and Btu/(lb·°F), with Cv and the Cp/Cv ratio, compared with air and the liquid, and the heat needed to warm a gas under a free or locked piston
 - `heat-of-vaporization.html`: heat of vaporization of 344 liquids in kJ/kg, kJ/mol, kcal/kg and Btu/lb, with the energy and time needed to evaporate a chosen amount
 - `viscosity.html`: viscosity of 337 liquids in mPa·s, Pa·s, mm²/s, cP, cSt and lb/(ft·s), with the Reynolds number and pressure loss in a pipe
 - `vapor-viscosity.html`: viscosity of 345 vapors and gases in µPa·s, Pa·s, cP, µP and lb/(ft·s), with kinematic viscosity, compared with air and the liquid, and a dust-fall test
@@ -17,11 +18,11 @@ One lookup page that covers everything, and ten single-property calculators.
 - `surface-tension.html`: surface tension of 171 liquids in mN/m, N/m, dyn/cm and lbf/ft, with the height each one climbs in a thin tube (VDI Heat Atlas data, not Perry's)
 - `critical-properties.html`: critical temperature, pressure, volume and density, compressibility factor and acentric factor of 345 substances, with a map of liquid, gas and supercritical regions
 
-SI units come first on these ten pages, and temperatures start in kelvin. Other units are listed separately, and you can switch to them for input.
+SI units come first on these eleven pages, and temperatures start in kelvin. Other units are listed separately, and you can switch to them for input.
 
 ## Use them
 
-Open any of the ten calculators in a browser. There is nothing to install or build, and the pages link to each other. The all-properties page loads its data files as you search, so it needs to run from a website or a local server (such as `python3 -m http.server`), not from a double-clicked file.
+Open any of the eleven calculators in a browser. There is nothing to install or build, and the pages link to each other. The all-properties page loads its data files as you search, so it needs to run from a website or a local server (such as `python3 -m http.server`), not from a double-clicked file.
 
 1. Search for a substance by name, formula or CAS number.
 2. Enter a temperature in K, °C or °F.
@@ -31,7 +32,7 @@ You can also enter your own constants.
 
 ## Equations
 
-These are for the ten single-property calculators. The all-properties page explains its own methods at the bottom of the page.
+These are for the eleven single-property calculators. The all-properties page explains its own methods at the bottom of the page.
 
 **Density:** ρ = C1 / C2^[1 + (1 − T/C3)^C4], with T in K and ρ in mol/dm³
 
@@ -43,13 +44,23 @@ Densities are for the saturated liquid and are multiplied by molecular weight to
 
 **Vapor pressure:** ln P = C1 + C2/T + C3·ln T + C4·T^C5, with T in K and P in Pa
 
-**Heat capacity:** Cp = C1 + C2·T + C3·T² + C4·T³ + C5·T⁴, with T in K and Cp in J/(kmol·K)
+**Liquid heat capacity:** Cp = C1 + C2·T + C3·T² + C4·T³ + C5·T⁴, with T in K and Cp in J/(kmol·K)
 
 Eleven substances (such as ammonia, methane and propane) use a second equation, with t = 1 − T/Tc:
 
 Cp = C1²/t + C2 − 2·C1·C3·t − C1·C4·t² − C3²·t³/3 − C3·C4·t⁴/2 − C4²·t⁵/5
 
 The heat needed is Cp added up over the temperature change, for the liquid only. It leaves out the energy for melting and boiling.
+
+**Vapor heat capacity** uses two equations, both with T in K and Cp in J/(kmol·K). Table 2-156 is used wherever it applies:
+
+Cp = C1 + C2·[(C3/T)/sinh(C3/T)]² + C4·[(C5/T)/cosh(C5/T)]²
+
+Table 2-155 covers lower temperatures for some substances, and the whole range for argon, helium-4, neon and nitric oxide:
+
+Cp = C1 + C2·T + C3·T² + C4·T³ + C5·T⁴
+
+Cv is Cp − R. The heat for a temperature change is the integral of Cp for a free piston, or of Cv for a locked one.
 
 **Heat of vaporization:** ΔHv = C1 × 10⁷ × (1 − Tr)^(C2 + C3·Tr + C4·Tr²), with Tr = T/Tc, T in K and ΔHv in J/kmol
 
@@ -94,7 +105,7 @@ With your own constants, the map estimates the boiling line as log₁₀(P/Pc) =
 
 **Single-property calculators**
 
-Except for surface tension, the constants follow the 8th edition (Table 2-32 for density, Table 2-8 for vapor pressure, Table 2-153 for heat capacity, Table 2-150 for heat of vaporization, Table 2-313 for liquid viscosity, Table 2-312 for vapor viscosity, Table 2-315 for liquid thermal conductivity, Table 2-314 for vapor thermal conductivity), taken from the open-source [chemicals](https://github.com/CalebBell/chemicals) library, version 1.5.2 (see `THIRD_PARTY_LICENSES.txt`). Other editions may differ slightly. The surface tension constants come from the VDI Heat Atlas, 2nd edition, through the same library.
+Except for surface tension, the constants follow the 8th edition (Table 2-32 for density, Table 2-8 for vapor pressure, Table 2-153 for liquid heat capacity, Tables 2-155 and 2-156 for vapor heat capacity, Table 2-150 for heat of vaporization, Table 2-313 for liquid viscosity, Table 2-312 for vapor viscosity, Table 2-315 for liquid thermal conductivity, Table 2-314 for vapor thermal conductivity). They were taken from the open-source [chemicals](https://github.com/CalebBell/chemicals) library, version 1.5.2, except the vapor heat capacity constants, which it does not include. Those come from [ThermodynamicsTable.jl](https://github.com/JuliaPackageMirrors/ThermodynamicsTable.jl). Both licenses are in `THIRD_PARTY_LICENSES.txt`. Other editions may differ slightly. The surface tension constants come from the VDI Heat Atlas, 2nd edition, through the same library.
 
 **Density checks**
 
@@ -107,11 +118,18 @@ Except for surface tension, the constants follow the 8th edition (Table 2-32 for
 - 174 substances were compared with VDI at one temperature each, and 171 agreed within 5%. The exceptions are acetaldehyde (−7%), propadiene (+8%) and pentanoic acid (−27%).
 - 2-Butanol, 2-pentanol, 2-hexanol, 2-octanol and 2-nonanol are missing because the library does not include them.
 
-**Heat capacity checks**
+**Liquid heat capacity checks**
 
 - 196 substances were compared with separately published data (CRC and Zábranský) at one temperature each, and 183 agreed within 5%. The page shows a warning for the other 13. The remaining 147 had only basic checks.
 - Tc for the second equation is taken from the density table.
 - Terephthalic acid and deuterium are missing because the library does not include them.
+
+**Vapor heat capacity checks**
+
+- The tables print the heat capacity at both ends of each range. The constants of all 345 substances reproduce those printed values within 0.5%. For hydrogen and nitric oxide, the powers of ten in the source file were wrong and were corrected with the printed values.
+- The constants of Table 2-156 were also compared with a second, separate transcription and were identical.
+- 255 substances were compared with separately published data (TRC, or Poling for three of them) at up to three temperatures: 247 agree within 5%. The page shows a warning on the other 8. The remaining 90 had no second source.
+- Where the page changes from one equation to the other, the two agree within 1%.
 
 **Heat of vaporization checks**
 
