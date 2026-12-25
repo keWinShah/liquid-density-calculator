@@ -1,4 +1,4 @@
-Constants, formulas, molecular weights and boiling points in the three pages come from the
+Constants, formulas, molecular weights and boiling points in these pages come from the
 chemicals library 1.5.2 (https://github.com/CalebBell/chemicals), under this license:
 
 MIT License

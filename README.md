@@ -1,6 +1,6 @@
 # Liquid property calculators
 
-Eight calculators for inorganic and organic liquids. Seven use constants from Perry's Chemical Engineers' Handbook. Surface tension uses the VDI Heat Atlas instead, because no Perry's table for it was available.
+Nine calculators for inorganic and organic substances, mostly as liquids. Eight use constants from Perry's Chemical Engineers' Handbook. Surface tension uses the VDI Heat Atlas instead, because no Perry's table for it was available.
 
 - `index.html`: density of 345 liquids in kg/m³, g/cm³, mol/dm³ and lb/ft³, with a volume and weight converter and a float test
 - `vapor-pressure.html`: vapor pressure of 340 liquids in kPa, bar, atm, mmHg and psi, with the boiling point at any pressure the constants cover
@@ -8,6 +8,7 @@ Eight calculators for inorganic and organic liquids. Seven use constants from Pe
 - `heat-of-vaporization.html`: heat of vaporization of 344 liquids in kJ/kg, kJ/mol, kcal/kg and Btu/lb, with the energy and time needed to evaporate a chosen amount
 - `viscosity.html`: viscosity of 337 liquids in mPa·s, Pa·s, mm²/s, cP, cSt and lb/(ft·s), with the Reynolds number and pressure loss in a pipe
 - `thermal-conductivity.html`: thermal conductivity of 340 liquids in W/(m·K), Btu/(h·ft·°F) and kcal/(h·m·°C), with the Prandtl number, thermal diffusivity and heat flow through a still layer
+- `vapor-thermal-conductivity.html`: thermal conductivity of 345 vapors and gases in W/(m·K), mW/(m·K), Btu/(h·ft·°F) and kcal/(h·m·°C), compared with air and the liquid, with the heat that crosses a window gap filled with each gas
 - `surface-tension.html`: surface tension of 171 liquids in mN/m, N/m, dyn/cm and lbf/ft, with the height each one climbs in a thin tube (VDI Heat Atlas data, not Perry's)
 - `critical-properties.html`: critical temperature, pressure, volume and density, compressibility factor and acentric factor of 345 substances, with a map of liquid, gas and supercritical regions
 
@@ -49,9 +50,13 @@ The heat needed is Cp added up over the temperature change, for the liquid only.
 
 The pipe section uses Re = density × speed × diameter / μ. Flow is treated as laminar below 2,100 and turbulent above 4,000. Pressure loss uses f = 64/Re for laminar flow and the Haaland equation for a smooth pipe in turbulent flow. Density comes from the density table.
 
-**Thermal conductivity:** k = C1 + C2·T + C3·T² + C4·T³ + C5·T⁴, with T in K and k in W/(m·K)
+**Liquid thermal conductivity:** k = C1 + C2·T + C3·T² + C4·T³ + C5·T⁴, with T in K and k in W/(m·K)
 
 The Prandtl number is Cp·μ/k and thermal diffusivity is k/(density × Cp), using the other tables. Heat flow through a layer is area ÷ thickness × k added up over the temperature difference, for conduction only. The settling time is 0.5 × thickness² ÷ diffusivity, when the layer is within about 1% of steady flow.
+
+**Vapor thermal conductivity:** k = C1·T^C2 / (1 + C3/T + C4/T²), with T in K and k in W/(m·K), for gas at low pressure
+
+Heat across the window gap is area ÷ gap × k added up over the temperature difference. It leaves out radiation and circulating gas. The mean molecular speed is √(8RT/(πM)). When you choose a substance whose range doesn't cover the temperature, the page moves to the nearest end of the range and says so.
 
 **Surface tension:** σ = A × (1 − Tr)^(B + C·Tr + D·Tr² + E·Tr³), with Tr = T/Tc, T in K and σ in N/m
 
@@ -69,7 +74,7 @@ With your own constants, the map estimates the boiling line as log₁₀(P/Pc) =
 
 ## Data
 
-Except for surface tension, the constants follow the 8th edition (Table 2-32 for density, Table 2-8 for vapor pressure, Table 2-153 for heat capacity, Table 2-150 for heat of vaporization, Table 2-313 for viscosity, Table 2-315 for thermal conductivity), taken from the open-source [chemicals](https://github.com/CalebBell/chemicals) library, version 1.5.2 (see `THIRD_PARTY_LICENSES.txt`). Other editions may differ slightly. The surface tension constants come from the VDI Heat Atlas, 2nd edition, through the same library.
+Except for surface tension, the constants follow the 8th edition (Table 2-32 for density, Table 2-8 for vapor pressure, Table 2-153 for heat capacity, Table 2-150 for heat of vaporization, Table 2-313 for viscosity, Table 2-315 for liquid thermal conductivity, Table 2-314 for vapor thermal conductivity), taken from the open-source [chemicals](https://github.com/CalebBell/chemicals) library, version 1.5.2 (see `THIRD_PARTY_LICENSES.txt`). Other editions may differ slightly. The surface tension constants come from the VDI Heat Atlas, 2nd edition, through the same library.
 
 **Density checks**
 
@@ -100,7 +105,13 @@ Except for surface tension, the constants follow the 8th edition (Table 2-32 for
 - Where the datasets disagree with each other, a warning is left out if one of them is within 10% of Perry's value. Hydrogen's comparison value was ignored because it is in the wrong units.
 - Missing because the library does not include them: terephthalic acid, oxalic acid, methyl isocyanate, methylsilane, dimethylsilane, deuterium, nitrogen trifluoride and silicon tetrafluoride. Glycerol is also not in the table.
 
-**Thermal conductivity checks**
+**Vapor thermal conductivity checks**
+
+- All 345 substances give positive values across their whole range. Some constants look strange (very large or negative), but they cancel out in the equation.
+- 174 substances have a second source, the VDI Heat Atlas. They were compared at up to three temperatures: 161 agree within 5% and 170 within 10%. The other 171 had no second source.
+- The page shows a warning on the 13 that differ by more than 5%. The largest differences are chloroform (67% above at 600 K), propionic acid (39% below at 414 K), butyric acid (38% above at 436 K) and carbon tetrachloride (30% above at 600 K).
+
+**Liquid thermal conductivity checks**
 
 - 170 substances were compared with VDI at one or two temperatures each, and 164 agreed within 5%. The page shows a warning for the other 6. The remaining 170 had only basic checks.
 - Missing because the library does not include them: terephthalic acid, deuterium, nitrogen trifluoride, silicon tetrafluoride and nitrous oxide.
